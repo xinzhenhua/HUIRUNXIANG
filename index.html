@@ -1,0 +1,3984 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汇润翔ERP系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --primary-dark: #0a0a0a;
+            --primary-gold: #D4AF37;
+            --secondary-gold: #FFD700;
+            --light-bg: #1a1a1a;
+            --card-bg: #222222;
+            --text-light: #f5f5f5;
+            --text-gray: #aaaaaa;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 登录页面 */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(26,26,26,0.95) 100%);
+        }
+
+        .login-box {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-logo .logo-icon {
+            color: var(--primary-gold);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .login-logo .logo-text {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary-gold), var(--secondary-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .login-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .login-form .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+
+        .login-form .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .login-form .form-control:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .role-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .role-option {
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .role-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--primary-gold);
+        }
+
+        .role-option.active {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--primary-gold);
+            color: var(--primary-gold);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            border: none;
+            border-radius: 8px;
+            color: var(--primary-dark);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        /* 主系统 */
+        .main-system {
+            display: none;
+        }
+
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(26,26,26,0.95) 100%);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            color: var(--primary-gold);
+            font-size: 1.8rem;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary-gold), var(--secondary-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .user-details {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .user-role {
+            font-size: 0.85rem;
+            color: var(--primary-gold);
+        }
+
+        /* 设置按钮 */
+        .settings-btn {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .settings-btn:hover {
+            color: var(--primary-gold);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* 设置下拉菜单 */
+        .settings-dropdown {
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1rem;
+            min-width: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            display: none;
+            z-index: 1000;
+        }
+
+        .settings-dropdown.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 6px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary-gold);
+        }
+
+        /* 导航样式 */
+        .nav-tabs {
+            display: flex;
+            gap: 5px;
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 5px;
+            margin: 1.5rem 0;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            color: var(--text-gray);
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-gold);
+            color: var(--primary-dark);
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        /* 内容区域 */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 卡片样式 */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title i {
+            color: var(--primary-gold);
+        }
+
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-gray);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+
+        /* 智能下拉选择框 */
+        .smart-select-container {
+            position: relative;
+        }
+
+        .smart-select-input {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .smart-select-input:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .smart-select-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .smart-select-dropdown.show {
+            display: block;
+        }
+
+        .smart-option {
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .smart-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary-gold);
+        }
+
+        .smart-option.other-option {
+            color: var(--primary-gold);
+            font-style: italic;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .other-input-container {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .other-input-container.show {
+            display: block;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            color: var(--primary-dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: var(--primary-dark);
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        /* 表格样式 */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary-gold);
+            font-weight: 600;
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* 仪表盘样式 */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            border-left: 4px solid var(--primary-gold);
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            line-height: 1;
+            margin: 0.5rem 0;
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* 数据分析样式 */
+        .analysis-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .analysis-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .analysis-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .analysis-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin: 0.5rem 0;
+        }
+
+        .analysis-change {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .analysis-change.positive {
+            color: var(--success);
+        }
+
+        .analysis-change.negative {
+            color: var(--danger);
+        }
+
+        /* 时间范围选择器 */
+        .date-range-selector {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .date-range-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        .date-range-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .quick-date-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .quick-date-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: var(--text-gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quick-date-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--primary-gold);
+        }
+
+        .quick-date-btn.active {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--primary-gold);
+            border-color: var(--primary-gold);
+        }
+
+        /* 通知样式 */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            border-left: 4px solid var(--primary-gold);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transform: translateX(120%);
+            transition: transform 0.4s ease;
+            max-width: 400px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* 模态框样式 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            display: none;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+      /* 修改 modal 样式 */
+.modal {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 500px;
+    max-height: 85vh; /* 添加最大高度 */
+    overflow-y: auto; /* 添加滚动条 */
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+/* 修改 modal-wide 样式 */
+.modal-wide {
+    max-width: 800px;
+    max-height: 85vh; /* 添加最大高度 */
+    overflow-y: auto; /* 添加滚动条 */
+}
+
+/* 修改 detail-modal 的内容区域样式 */
+#detailContent {
+    max-height: 60vh; /* 限制内容高度 */
+    overflow-y: auto; /* 添加滚动条 */
+    padding-right: 5px; /* 给滚动条留出空间 */
+}
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--primary-gold);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+       /* 修改预设选项管理的内容区域 */
+.preset-categories {
+    max-height: 60vh; /* 限制内容高度 */
+    overflow-y: auto; /* 添加滚动条 */
+    padding-right: 5px; /* 给滚动条留出空间 */
+}
+
+/* 为滚动条添加自定义样式 */
+#detailContent::-webkit-scrollbar,
+.preset-categories::-webkit-scrollbar,
+.modal::-webkit-scrollbar {
+    width: 8px;
+}
+
+#detailContent::-webkit-scrollbar-track,
+.preset-categories::-webkit-scrollbar-track,
+.modal::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+#detailContent::-webkit-scrollbar-thumb,
+.preset-categories::-webkit-scrollbar-thumb,
+.modal::-webkit-scrollbar-thumb {
+    background: var(--primary-gold);
+    border-radius: 4px;
+}
+
+        .preset-category {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .preset-category-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-gold);
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .preset-item-count {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--primary-gold);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+        }
+
+        .preset-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 1rem;
+        }
+
+        .preset-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .preset-item .delete-preset {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            cursor: pointer;
+            padding: 2px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .preset-item .delete-preset:hover {
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .add-preset-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .add-preset-form input {
+            flex: 1;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab-btn {
+                flex: 1;
+                min-width: 120px;
+                justify-content: center;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+            
+            .analysis-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .preset-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+
+/* ========== 通用下拉框样式覆盖 ========== */
+/* 修改所有原生<select>下拉框 */
+select.form-control,
+select {
+    width: 100%;
+    padding: 12px 16px;
+    background-color: var(--card-bg); /* 使用系统卡片背景色 */
+    color: var(--text-light); /* 使用系统浅色文字 */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    /* 清除浏览器默认箭头并用自定义图标替换 */
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23aaaaaa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+    transition: var(--transition);
+}
+
+/* 下拉框获得焦点时的样式 */
+select.form-control:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-gold);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+/* 下拉框的选项样式 (部分浏览器有效) */
+select.form-control option,
+select option {
+    background-color: var(--card-bg);
+    color: var(--text-light);
+    padding: 12px;
+}
+
+/* ========== 特定下拉框样式 ========== */
+/* 针对发货表单中的智能下拉框容器 */
+.smart-select-container select.form-control {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* 预设选项管理中，为新增预设项的表单下拉框统一风格 */
+.preset-category select {
+    margin-top: 10px;
+}
+
+/* ========== 解决下拉框白色背景“闪屏”问题 ========== */
+/* 此规则针对某些Chromium内核浏览器，它们在打开下拉列表的瞬间仍可能显示白色背景 */
+select:focus option:checked {
+    background: var(--light-bg) linear-gradient(0deg, var(--light-bg) 0%, var(--light-bg) 100%);
+    color: var(--text-light);
+}
+    </style>
+</head>
+<body>
+    <!-- 登录页面 -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <i class="fas fa-chart-line logo-icon"></i>
+                <div class="logo-text">汇润翔ERP</div>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label class="form-label">用户名</label>
+                    <input type="text" class="form-control" id="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">密码</label>
+                    <input type="password" class="form-control" id="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">选择角色</label>
+                    <div class="role-selector">
+                        <div class="role-option active" data-role="老板">
+                            <i class="fas fa-crown"></i>
+                            <div>老板</div>
+                        </div>
+                        <div class="role-option" data-role="调度">
+                            <i class="fas fa-truck"></i>
+                            <div>调度</div>
+                        </div>
+                        <div class="role-option" data-role="会计">
+                            <i class="fas fa-calculator"></i>
+                            <div>会计</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedRole" value="老板">
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> 登录系统
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 主系统 -->
+    <div id="mainSystem" class="main-system">
+        <!-- 头部 -->
+        <header>
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-chart-line logo-icon"></i>
+                        <div class="logo-text">汇润翔ERP</div>
+                    </div>
+                    
+                    <div class="user-info">
+                        <div class="user-details">
+                            <div class="user-name" id="currentUserName">用户</div>
+                            <div class="user-role" id="currentUserRole">角色</div>
+                        </div>
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <button class="settings-btn" id="settingsBtn">
+                            <i class="fas fa-cog"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 设置下拉菜单 -->
+            <div class="settings-dropdown" id="settingsDropdown">
+                <div class="dropdown-item" id="presetManagementBtn">
+                    <i class="fas fa-list-check"></i> 预设选项管理
+                </div>
+                <div class="dropdown-item" id="importDataBtn">
+                    <i class="fas fa-upload"></i> 导入数据
+                </div>
+                <div class="dropdown-item" id="exportExcelBtn">
+                    <i class="fas fa-file-excel"></i> 导出Excel
+                </div>
+                <div class="dropdown-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> 退出登录
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- 导航选项卡 -->
+            <div class="nav-tabs">
+                <button class="tab-btn active" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> 仪表盘
+                </button>
+                <button class="tab-btn" data-tab="customer">
+                    <i class="fas fa-users"></i> 客户管理
+                </button>
+                <button class="tab-btn" data-tab="delivery">
+                    <i class="fas fa-truck"></i> 发货管理
+                </button>
+                <button class="tab-btn" data-tab="payment">
+                    <i class="fas fa-money-check-alt"></i> 回款管理
+                </button>
+                <button class="tab-btn" data-tab="expense">
+                    <i class="fas fa-hand-holding-usd"></i> 付款管理
+                </button>
+            </div>
+
+            <!-- 仪表盘 -->
+            <div id="dashboard" class="tab-content active">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-chart-bar"></i> 企业运营概览</h2>
+                        <div>
+                            <button class="btn btn-secondary btn-sm" id="refreshDashboard">
+                                <i class="fas fa-sync-alt"></i> 刷新
+                            </button>
+                            <button class="btn btn-primary btn-sm" id="exportDashboardBtn">
+                                <i class="fas fa-file-excel"></i> 导出报表
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 时间范围选择器 -->
+                    <div class="date-range-selector">
+                        <h3 style="margin-bottom: 1rem; color: var(--primary-gold);">选择分析时间范围</h3>
+                        <div class="date-range-row">
+                            <div class="date-range-group">
+                                <label class="form-label">开始日期</label>
+                                <input type="date" class="form-control" id="startDate">
+                            </div>
+                            <div class="date-range-group">
+                                <label class="form-label">结束日期</label>
+                                <input type="date" class="form-control" id="endDate">
+                            </div>
+                            <div class="date-range-group">
+                                <button class="btn btn-primary" id="applyDateRange">
+                                    <i class="fas fa-filter"></i> 应用筛选
+                                </button>
+                                <button class="btn btn-secondary" id="resetDateRange">
+                                    <i class="fas fa-redo"></i> 重置
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="quick-date-buttons">
+                            <button class="quick-date-btn active" data-days="7">最近7天</button>
+                            <button class="quick-date-btn" data-days="30">最近30天</button>
+                            <button class="quick-date-btn" data-days="90">最近90天</button>
+                            <button class="quick-date-btn" data-months="1">本月</button>
+                            <button class="quick-date-btn" data-months="2">上月</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 统计卡片 -->
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-label">总发货金额</div>
+                            <div class="stat-value" id="totalDeliveryAmount">¥0</div>
+                            <div class="stat-label" id="deliveryCount">0 笔订单</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">总回款金额</div>
+                            <div class="stat-value" id="totalPaymentAmount">¥0</div>
+                            <div class="stat-label" id="paymentCount">0 笔回款</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">总欠款金额</div>
+                            <div class="stat-value" id="totalDebtAmount">¥0</div>
+                            <div class="stat-label" id="debtCount">0 个客户欠款</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">客户数量</div>
+                            <div class="stat-value" id="customerCount">0</div>
+                            <div class="stat-label">已录入系统</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 数据分析 -->
+                    <div class="analysis-cards">
+                        <div class="analysis-card">
+                            <div class="analysis-title">
+                                <i class="fas fa-chart-line"></i> 月度销售额对比
+                            </div>
+                            <div class="analysis-value" id="monthlySales">¥0</div>
+                            <div class="analysis-change" id="monthlySalesChange">
+                                <i class="fas fa-caret-up"></i> 0% 同比上月
+                            </div>
+                            <div class="stat-label" id="monthlySalesCount">本月订单: 0 笔</div>
+                        </div>
+                        
+                        <div class="analysis-card">
+                            <div class="analysis-title">
+                                <i class="fas fa-chart-pie"></i> 回款率分析
+                            </div>
+                            <div class="analysis-value" id="paymentRate">0%</div>
+                            <div class="analysis-change" id="paymentRateChange">
+                                <i class="fas fa-caret-up"></i> 0% 同比上月
+                            </div>
+                            <div class="stat-label">总回款/总发货</div>
+                        </div>
+                        
+                        <div class="analysis-card">
+                            <div class="analysis-title">
+                                <i class="fas fa-truck-loading"></i> 发货效率
+                            </div>
+                            <div class="analysis-value" id="deliveryEfficiency">0%</div>
+                            <div class="analysis-change" id="deliveryEfficiencyChange">
+                                <i class="fas fa-caret-up"></i> 0% 同比上月
+                            </div>
+                            <div class="stat-label">已发货/总订单</div>
+                        </div>
+                    </div>
+                    
+                    <!-- 欠款单表格 -->
+                    <div class="card-header" style="margin-top: 2rem;">
+                        <h2 class="card-title"><i class="fas fa-file-invoice-dollar"></i> 工地欠款单</h2>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>客户/工地名称</th>
+                                    <th>发货总金额</th>
+                                    <th>已回款金额</th>
+                                    <th>欠款金额</th>
+                                    <th>欠款状态</th>
+                                    <th>最近发货日期</th>
+                                </tr>
+                            </thead>
+                            <tbody id="debtTableBody">
+                                <!-- 欠款数据将动态加载 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 客户管理 -->
+            <div id="customer" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-user-plus"></i> 新增客户</h2>
+                        <button class="btn btn-primary" id="exportCustomerExcelBtn">
+                            <i class="fas fa-file-excel"></i> 导出Excel
+                        </button>
+                    </div>
+                    <form id="customerForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">客户编号 *</label>
+                                <input type="text" class="form-control" id="customerId" required readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">客户名称 *</label>
+                                <input type="text" class="form-control" id="customerName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">联系人</label>
+                                <input type="text" class="form-control" id="contactPerson">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">联系电话</label>
+                                <input type="text" class="form-control" id="contactPhone">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">地址</label>
+                                <input type="text" class="form-control" id="address">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">对账日期</label>
+                                <input type="date" class="form-control" id="statementDate">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">备注信息</label>
+                            <textarea class="form-control" id="customerNotes" rows="2"></textarea>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; margin-top: 1.5rem;">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> 保存客户
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="resetCustomerForm">
+                                <i class="fas fa-redo"></i> 重置表单
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-list"></i> 客户列表</h2>
+                        <div>
+                            <input type="text" class="form-control" style="width: 200px;" id="searchCustomer" placeholder="搜索客户...">
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>客户编号</th>
+                                    <th>客户名称</th>
+                                    <th>联系人</th>
+                                    <th>联系电话</th>
+                                    <th>对账日期</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customerTableBody">
+                                <!-- 数据将动态加载 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 发货管理 -->
+            <div id="delivery" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-shipping-fast"></i> 新增发货单</h2>
+                        <button class="btn btn-primary" id="exportDeliveryExcelBtn">
+                            <i class="fas fa-file-excel"></i> 导出Excel
+                        </button>
+                    </div>
+                    <form id="deliveryForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">订单编号 *</label>
+                                <input type="text" class="form-control" id="orderId" required readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">发货日期 *</label>
+                                <input type="date" class="form-control" id="deliveryDate" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">客户名称 *</label>
+                                <div class="smart-select-container">
+                                    <input type="text" class="smart-select-input" id="deliveryCustomer" placeholder="输入或选择客户" required>
+                                    <div class="smart-select-dropdown" id="deliveryCustomerDropdown">
+                                        <!-- 客户选项将动态加载 -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">产品型号 *</label>
+                                <div class="smart-select-container">
+                                    <select class="form-control" id="productModel" required>
+                                        <!-- 预设选项将动态加载 -->
+                                    </select>
+                                    <div class="other-input-container" id="productModelOtherContainer">
+                                        <input type="text" class="form-control" id="productModelOther" placeholder="请输入新的产品型号">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">发货地</label>
+                                <div class="smart-select-container">
+                                    <select class="form-control" id="fromLocation">
+                                        <!-- 预设选项将动态加载 -->
+                                    </select>
+                                    <div class="other-input-container" id="fromLocationOtherContainer">
+                                        <input type="text" class="form-control" id="fromLocationOther" placeholder="请输入新的发货地">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">目的地</label>
+                                <div class="smart-select-container">
+                                    <select class="form-control" id="toLocation">
+                                        <!-- 预设选项将动态加载 -->
+                                    </select>
+                                    <div class="other-input-container" id="toLocationOtherContainer">
+                                        <input type="text" class="form-control" id="toLocationOther" placeholder="请输入新的目的地">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">货物单价 (元)</label>
+                                <input type="number" class="form-control" id="productPrice" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">货物数量</label>
+                                <input type="number" class="form-control" id="productQuantity">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">货物金额 (元)</label>
+                                <input type="number" class="form-control" id="productAmount" step="0.01" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">驾驶员</label>
+                                <div class="smart-select-container">
+                                    <select class="form-control" id="driver">
+                                        <!-- 预设选项将动态加载 -->
+                                    </select>
+                                    <div class="other-input-container" id="driverOtherContainer">
+                                        <input type="text" class="form-control" id="driverOther" placeholder="请输入新的驾驶员姓名">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">车牌号</label>
+                                <div class="smart-select-container">
+                                    <select class="form-control" id="plateNumber">
+                                        <!-- 预设选项将动态加载 -->
+                                    </select>
+                                    <div class="other-input-container" id="plateNumberOtherContainer">
+                                        <input type="text" class="form-control" id="plateNumberOther" placeholder="请输入新的车牌号">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">运费单价 (元)</label>
+                                <input type="number" class="form-control" id="shippingPrice" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">运费金额 (元)</label>
+                                <input type="number" class="form-control" id="shippingAmount" step="0.01" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">是否外雇车辆</label>
+                                <select class="form-control" id="externalVehicle">
+                                    <option value="否">否</option>
+                                    <option value="是">是</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">备注信息</label>
+                            <textarea class="form-control" id="deliveryNotes" rows="2"></textarea>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; margin-top: 1.5rem;">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> 保存发货单
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="resetDeliveryForm">
+                                <i class="fas fa-redo"></i> 重置表单
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-clipboard-list"></i> 发货记录</h2>
+                        <div>
+                            <input type="text" class="form-control" style="width: 200px;" id="searchDelivery" placeholder="搜索发货记录...">
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>订单编号</th>
+                                    <th>日期</th>
+                                    <th>客户</th>
+                                    <th>产品型号</th>
+                                    <th>货物金额</th>
+                                    <th>状态</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deliveryTableBody">
+                                <!-- 数据将动态加载 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 回款管理 -->
+            <div id="payment" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-money-bill-wave"></i> 新增回款记录</h2>
+                        <button class="btn btn-primary" id="exportPaymentExcelBtn">
+                            <i class="fas fa-file-excel"></i> 导出Excel
+                        </button>
+                    </div>
+                    <form id="paymentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">客户名称 *</label>
+                                <div class="smart-select-container">
+                                    <input type="text" class="smart-select-input" id="paymentCustomer" placeholder="输入或选择客户" required>
+                                    <div class="smart-select-dropdown" id="paymentCustomerDropdown">
+                                        <!-- 客户选项将动态加载 -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">回款日期 *</label>
+                                <input type="date" class="form-control" id="paymentDate" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">回款金额 (元) *</label>
+                                <input type="number" class="form-control" id="paymentAmount" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">回款方式</label>
+                                <select class="form-control" id="paymentMethod">
+                                    <option value="银行转账">银行转账</option>
+                                    <option value="现金">现金</option>
+                                    <option value="支付宝">支付宝</option>
+                                    <option value="微信支付">微信支付</option>
+                                    <option value="其他">其他</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">备注信息</label>
+                            <textarea class="form-control" id="paymentNotes" rows="2"></textarea>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; margin-top: 1.5rem;">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> 保存回款记录
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="resetPaymentForm">
+                                <i class="fas fa-redo"></i> 重置表单
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-file-invoice-dollar"></i> 回款记录</h2>
+                        <div>
+                            <input type="text" class="form-control" style="width: 200px;" id="searchPayment" placeholder="搜索回款记录...">
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>客户名称</th>
+                                    <th>回款日期</th>
+                                    <th>回款金额</th>
+                                    <th>回款方式</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentTableBody">
+                                <!-- 数据将动态加载 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 付款管理 -->
+            <div id="expense" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-credit-card"></i> 新增付款记录</h2>
+                        <button class="btn btn-primary" id="exportExpenseExcelBtn">
+                            <i class="fas fa-file-excel"></i> 导出Excel
+                        </button>
+                    </div>
+                    <form id="expenseForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">被付款人 *</label>
+                                <input type="text" class="form-control" id="expenseTo" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">付款日期 *</label>
+                                <input type="date" class="form-control" id="expenseDate" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">付款金额 (元) *</label>
+                                <input type="number" class="form-control" id="expenseAmount" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">付款类别</label>
+                                <select class="form-control" id="expenseCategory">
+                                    <option value="运费">运费</option>
+                                    <option value="工资">工资</option>
+                                    <option value="采购">采购</option>
+                                    <option value="办公费用">办公费用</option>
+                                    <option value="其他">其他</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">备注信息</label>
+                            <textarea class="form-control" id="expenseNotes" rows="2"></textarea>
+                        </div>
+                        
+                        <div style="display: flex; gap: 10px; margin-top: 1.5rem;">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> 保存付款记录
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="resetExpenseForm">
+                                <i class="fas fa-redo"></i> 重置表单
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title"><i class="fas fa-receipt"></i> 付款记录</h2>
+                        <div>
+                            <input type="text" class="form-control" style="width: 200px;" id="searchExpense" placeholder="搜索付款记录...">
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>被付款人</th>
+                                    <th>付款日期</th>
+                                    <th>付款金额</th>
+                                    <th>付款类别</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expenseTableBody">
+                                <!-- 数据将动态加载 -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 导出Excel模态框 -->
+    <div class="modal-overlay" id="exportExcelModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title"><i class="fas fa-file-excel"></i> 导出Excel数据</h2>
+                <button class="close-modal" id="closeExportExcelModal">&times;</button>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">选择导出模块</label>
+                <select class="form-control" id="exportModule">
+                    <option value="customer">客户管理</option>
+                    <option value="delivery">发货管理</option>
+                    <option value="payment">回款管理</option>
+                    <option value="expense">付款管理</option>
+                </select>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">开始日期</label>
+                    <input type="date" class="form-control" id="exportStartDate">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">结束日期</label>
+                    <input type="date" class="form-control" id="exportEndDate">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">文件名</label>
+                <input type="text" class="form-control" id="exportFileName" placeholder="请输入文件名">
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 1.5rem;">
+                <button class="btn btn-primary" id="confirmExportExcel">
+                    <i class="fas fa-download"></i> 确认导出
+                </button>
+                <button class="btn btn-secondary" id="cancelExportExcel">
+                    取消
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="presetManagementModal">
+    <div class="modal modal-wide">
+        <div class="modal-header" style="position: sticky; top: 0; background: var(--card-bg); z-index: 10;">
+            <h2 class="modal-title"><i class="fas fa-list-check"></i> 预设选项管理</h2>
+            <button class="close-modal" id="closePresetManagementModal">&times;</button>
+        </div>
+        
+        <div class="preset-categories" style="padding: 0 1rem 1rem 1rem;">
+            <!-- 预设选项将动态加载 -->
+        </div>
+    </div>
+</div>
+
+   <div class="modal-overlay" id="detailModal">
+    <div class="modal modal-wide">
+        <div class="modal-header" style="position: sticky; top: 0; background: var(--card-bg); z-index: 10;">
+            <h2 class="modal-title"><i class="fas fa-edit"></i> 记录详情</h2>
+            <button class="close-modal" id="closeDetailModal">&times;</button>
+        </div>
+        
+        <div id="detailContent" style="padding: 0 1rem;">
+            <!-- 详情内容将动态加载 -->
+        </div>
+        
+        <div style="display: flex; gap: 10px; margin-top: 1.5rem; justify-content: flex-end; padding: 1rem; border-top: 1px solid rgba(255,255,255,0.05); position: sticky; bottom: 0; background: var(--card-bg);">
+            <button class="btn btn-secondary" id="closeDetailBtn">
+                关闭
+            </button>
+            <button class="btn btn-primary" id="saveDetailBtn" style="display: none;">
+                <i class="fas fa-save"></i> 保存修改
+            </button>
+        </div>
+    </div>
+</div>
+
+    <!-- 通知 -->
+    <div id="notification" class="notification">
+        <div id="notificationContent"></div>
+    </div>
+
+    <!-- 文件导入input -->
+    <input type="file" id="fileInput" accept=".json,.xlsx,.xls" style="display: none;">
+
+    <script>
+        // 权限配置
+        const PERMISSIONS = {
+            '老板': {
+                canView: ['dashboard', 'customer', 'delivery', 'payment', 'expense'],
+                canEdit: ['customer', 'delivery', 'payment', 'expense'],
+                canDelete: ['customer', 'delivery', 'payment', 'expense'],
+                canExport: true,
+                canImport: true,
+                canChangeDeliveryStatus: true,
+                canViewAllData: true,
+                canManagePresets: true
+            },
+            '调度': {
+                canView: ['dashboard', 'customer', 'delivery'],
+                canEdit: ['delivery'],
+                canDelete: [],
+                canExport: true,
+                canImport: false,
+                canChangeDeliveryStatus: true,
+                canViewAllData: false,
+                canManagePresets: true
+            },
+            '会计': {
+                canView: ['dashboard', 'customer', 'payment', 'expense'],
+                canEdit: ['customer', 'payment', 'expense'],
+                canDelete: ['payment', 'expense'],
+                canExport: true,
+                canImport: false,
+                canChangeDeliveryStatus: false,
+                canViewAllData: true,
+                canManagePresets: false
+            }
+        };
+
+        // 当前用户信息
+        let currentUser = null;
+        
+        // 时间范围配置
+        let dateRange = {
+            startDate: null,
+            endDate: null,
+            compareStartDate: null,
+            compareEndDate: null
+        };
+
+        // 正在编辑的记录ID
+        let editingRecordId = null;
+        let editingRecordType = null;
+
+        // 预设选项存储
+        const PresetStore = {
+            productModels: [],
+            fromLocations: [],
+            toLocations: [],
+            drivers: [],
+            plateNumbers: [],
+            
+            init() {
+                this.productModels = JSON.parse(localStorage.getItem('erp_presets_productModels') || '["型号A", "型号B", "型号C"]');
+                this.fromLocations = JSON.parse(localStorage.getItem('erp_presets_fromLocations') || '["仓库A", "仓库B"]');
+                this.toLocations = JSON.parse(localStorage.getItem('erp_presets_toLocations') || '["工地A", "工地B"]');
+                this.drivers = JSON.parse(localStorage.getItem('erp_presets_drivers') || '["张三", "李四"]');
+                this.plateNumbers = JSON.parse(localStorage.getItem('erp_presets_plateNumbers') || '["京A12345", "沪B67890"]');
+                
+                this.updatePresetSelects();
+            },
+            
+            save() {
+                localStorage.setItem('erp_presets_productModels', JSON.stringify(this.productModels));
+                localStorage.setItem('erp_presets_fromLocations', JSON.stringify(this.fromLocations));
+                localStorage.setItem('erp_presets_toLocations', JSON.stringify(this.toLocations));
+                localStorage.setItem('erp_presets_drivers', JSON.stringify(this.drivers));
+                localStorage.setItem('erp_presets_plateNumbers', JSON.stringify(this.plateNumbers));
+                
+                this.updatePresetSelects();
+            },
+            
+            updatePresetSelects() {
+                // 更新产品型号下拉框
+                const productModelSelect = document.getElementById('productModel');
+                if (productModelSelect) {
+                    productModelSelect.innerHTML = '<option value="">请选择产品型号</option>';
+                    this.productModels.forEach(model => {
+                        const option = document.createElement('option');
+                        option.value = model;
+                        option.textContent = model;
+                        productModelSelect.appendChild(option);
+                    });
+                    const otherOption = document.createElement('option');
+                    otherOption.value = 'other';
+                    otherOption.textContent = '其他...';
+                    productModelSelect.appendChild(otherOption);
+                }
+                
+                // 更新发货地下拉框
+                const fromLocationSelect = document.getElementById('fromLocation');
+                if (fromLocationSelect) {
+                    fromLocationSelect.innerHTML = '<option value="">请选择发货地</option>';
+                    this.fromLocations.forEach(location => {
+                        const option = document.createElement('option');
+                        option.value = location;
+                        option.textContent = location;
+                        fromLocationSelect.appendChild(option);
+                    });
+                    const otherOption = document.createElement('option');
+                    otherOption.value = 'other';
+                    otherOption.textContent = '其他...';
+                    fromLocationSelect.appendChild(otherOption);
+                }
+                
+                // 更新目的地下拉框
+                const toLocationSelect = document.getElementById('toLocation');
+                if (toLocationSelect) {
+                    toLocationSelect.innerHTML = '<option value="">请选择目的地</option>';
+                    this.toLocations.forEach(location => {
+                        const option = document.createElement('option');
+                        option.value = location;
+                        option.textContent = location;
+                        toLocationSelect.appendChild(option);
+                    });
+                    const otherOption = document.createElement('option');
+                    otherOption.value = 'other';
+                    otherOption.textContent = '其他...';
+                    toLocationSelect.appendChild(otherOption);
+                }
+                
+                // 更新驾驶员下拉框
+                const driverSelect = document.getElementById('driver');
+                if (driverSelect) {
+                    driverSelect.innerHTML = '<option value="">请选择驾驶员</option>';
+                    this.drivers.forEach(driver => {
+                        const option = document.createElement('option');
+                        option.value = driver;
+                        option.textContent = driver;
+                        driverSelect.appendChild(option);
+                    });
+                    const otherOption = document.createElement('option');
+                    otherOption.value = 'other';
+                    otherOption.textContent = '其他...';
+                    driverSelect.appendChild(otherOption);
+                }
+                
+                // 更新车牌号下拉框
+                const plateNumberSelect = document.getElementById('plateNumber');
+                if (plateNumberSelect) {
+                    plateNumberSelect.innerHTML = '<option value="">请选择车牌号</option>';
+                    this.plateNumbers.forEach(plate => {
+                        const option = document.createElement('option');
+                        option.value = plate;
+                        option.textContent = plate;
+                        plateNumberSelect.appendChild(option);
+                    });
+                    const otherOption = document.createElement('option');
+                    otherOption.value = 'other';
+                    otherOption.textContent = '其他...';
+                    plateNumberSelect.appendChild(otherOption);
+                }
+            },
+            
+            addPreset(category, value) {
+                if (!value || value.trim() === '') return;
+                
+                const trimmedValue = value.trim();
+                
+                // 检查是否已存在
+                if (this[category].includes(trimmedValue)) return;
+                
+                this[category].push(trimmedValue);
+                this.save();
+                
+                return trimmedValue;
+            },
+            
+            removePreset(category, value) {
+                this[category] = this[category].filter(item => item !== value);
+                this.save();
+            },
+            
+            getPresetCounts() {
+                return {
+                    productModels: this.productModels.length,
+                    fromLocations: this.fromLocations.length,
+                    toLocations: this.toLocations.length,
+                    drivers: this.drivers.length,
+                    plateNumbers: this.plateNumbers.length
+                };
+            },
+            
+            renderPresetManagement() {
+                const container = document.querySelector('.preset-categories');
+                if (!container) return;
+                
+                const counts = this.getPresetCounts();
+                
+                const categories = [
+                    {
+                        id: 'productModels',
+                        name: '产品型号',
+                        items: this.productModels,
+                        placeholder: '输入新的产品型号',
+                        count: counts.productModels
+                    },
+                    {
+                        id: 'fromLocations',
+                        name: '发货地',
+                        items: this.fromLocations,
+                        placeholder: '输入新的发货地',
+                        count: counts.fromLocations
+                    },
+                    {
+                        id: 'toLocations',
+                        name: '目的地',
+                        items: this.toLocations,
+                        placeholder: '输入新的目的地',
+                        count: counts.toLocations
+                    },
+                    {
+                        id: 'drivers',
+                        name: '驾驶员',
+                        items: this.drivers,
+                        placeholder: '输入新的驾驶员姓名',
+                        count: counts.drivers
+                    },
+                    {
+                        id: 'plateNumbers',
+                        name: '车牌号',
+                        items: this.plateNumbers,
+                        placeholder: '输入新的车牌号',
+                        count: counts.plateNumbers
+                    }
+                ];
+                
+                container.innerHTML = '';
+                
+                categories.forEach(category => {
+                    const categoryDiv = document.createElement('div');
+                    categoryDiv.className = 'preset-category';
+                    
+                    categoryDiv.innerHTML = `
+                        <div class="preset-category-title">
+                            <span>${category.name}</span>
+                            <span class="preset-item-count">${category.count} 项</span>
+                        </div>
+                        
+                        <div class="preset-items">
+                            ${category.items.map(item => `
+                                <div class="preset-item">
+                                    ${item}
+                                    <button class="delete-preset" data-category="${category.id}" data-value="${item}">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <form class="add-preset-form" data-category="${category.id}">
+                            <input type="text" class="form-control" placeholder="${category.placeholder}" required>
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                <i class="fas fa-plus"></i> 添加
+                            </button>
+                        </form>
+                    `;
+                    
+                    container.appendChild(categoryDiv);
+                });
+            }
+        };
+
+        // 数据存储对象
+        const DataStore = {
+            customers: [],
+            deliveries: [],
+            payments: [],
+            expenses: [],
+            
+            // 计数器存储
+            counters: {},
+            
+            init() {
+                // 从本地存储加载数据
+                this.customers = JSON.parse(localStorage.getItem('erp_customers') || '[]');
+                this.deliveries = JSON.parse(localStorage.getItem('erp_deliveries') || '[]');
+                this.payments = JSON.parse(localStorage.getItem('erp_payments') || '[]');
+                this.expenses = JSON.parse(localStorage.getItem('erp_expenses') || '[]');
+                this.counters = JSON.parse(localStorage.getItem('erp_counters') || '{}');
+                
+                // 初始化预设选项
+                PresetStore.init();
+                
+                console.log('数据加载完成:', {
+                    客户数: this.customers.length,
+                    发货单数: this.deliveries.length,
+                    回款数: this.payments.length,
+                    付款数: this.expenses.length
+                });
+            },
+            
+            save() {
+                localStorage.setItem('erp_customers', JSON.stringify(this.customers));
+                localStorage.setItem('erp_deliveries', JSON.stringify(this.deliveries));
+                localStorage.setItem('erp_payments', JSON.stringify(this.payments));
+                localStorage.setItem('erp_expenses', JSON.stringify(this.expenses));
+                localStorage.setItem('erp_counters', JSON.stringify(this.counters));
+                
+                this.updateDashboard();
+                this.updateCustomerSearchSelects();
+                this.updateTables();
+            },
+            
+            // 生成客户编号：KH+日期+3位数字
+            generateCustomerId() {
+                const today = new Date().toISOString().split('T')[0].replace(/-/g, '');
+                const key = `customer_${today}`;
+                
+                if (!this.counters[key]) {
+                    this.counters[key] = 1;
+                } else {
+                    this.counters[key]++;
+                }
+                
+                const sequence = this.counters[key].toString().padStart(3, '0');
+                return `KH${today}${sequence}`;
+            },
+            
+            // 生成订单编号：HRX+日期+3位数字
+            generateOrderId() {
+                const today = new Date().toISOString().split('T')[0].replace(/-/g, '');
+                const key = `order_${today}`;
+                
+                if (!this.counters[key]) {
+                    this.counters[key] = 1;
+                } else {
+                    this.counters[key]++;
+                }
+                
+                const sequence = this.counters[key].toString().padStart(3, '0');
+                return `HRX${today}${sequence}`;
+            },
+            
+            addCustomer(customer) {
+                customer.id = Date.now().toString();
+                customer.createdAt = new Date().toISOString();
+                customer.updatedAt = new Date().toISOString();
+                this.customers.push(customer);
+                this.save();
+                return customer;
+            },
+            
+            addDelivery(delivery) {
+                delivery.id = Date.now().toString();
+                delivery.createdAt = new Date().toISOString();
+                delivery.updatedAt = new Date().toISOString();
+                delivery.status = '未发货'; // 默认状态为未发货
+                this.deliveries.push(delivery);
+                this.save();
+                return delivery;
+            },
+            
+            addPayment(payment) {
+                payment.id = Date.now().toString();
+                payment.createdAt = new Date().toISOString();
+                payment.updatedAt = new Date().toISOString();
+                this.payments.push(payment);
+                this.save();
+                return payment;
+            },
+            
+            addExpense(expense) {
+                expense.id = Date.now().toString();
+                expense.createdAt = new Date().toISOString();
+                expense.updatedAt = new Date().toISOString();
+                this.expenses.push(expense);
+                this.save();
+                return expense;
+            },
+            
+            // 获取记录详情
+            getRecord(type, id) {
+                switch(type) {
+                    case 'customer':
+                        return this.customers.find(c => c.id === id);
+                    case 'delivery':
+                        return this.deliveries.find(d => d.id === id);
+                    case 'payment':
+                        return this.payments.find(p => p.id === id);
+                    case 'expense':
+                        return this.expenses.find(e => e.id === id);
+                    default:
+                        return null;
+                }
+            },
+            
+            // 更新记录
+            updateRecord(type, id, data) {
+                let record = null;
+                let index = -1;
+                
+                switch(type) {
+                    case 'customer':
+                        index = this.customers.findIndex(c => c.id === id);
+                        if (index !== -1) {
+                            data.updatedAt = new Date().toISOString();
+                            this.customers[index] = { ...this.customers[index], ...data };
+                            record = this.customers[index];
+                        }
+                        break;
+                    case 'delivery':
+                        index = this.deliveries.findIndex(d => d.id === id);
+                        if (index !== -1) {
+                            data.updatedAt = new Date().toISOString();
+                            this.deliveries[index] = { ...this.deliveries[index], ...data };
+                            record = this.deliveries[index];
+                        }
+                        break;
+                    case 'payment':
+                        index = this.payments.findIndex(p => p.id === id);
+                        if (index !== -1) {
+                            data.updatedAt = new Date().toISOString();
+                            this.payments[index] = { ...this.payments[index], ...data };
+                            record = this.payments[index];
+                        }
+                        break;
+                    case 'expense':
+                        index = this.expenses.findIndex(e => e.id === id);
+                        if (index !== -1) {
+                            data.updatedAt = new Date().toISOString();
+                            this.expenses[index] = { ...this.expenses[index], ...data };
+                            record = this.expenses[index];
+                        }
+                        break;
+                }
+                
+                if (record) {
+                    this.save();
+                    return record;
+                }
+                
+                return null;
+            },
+            
+            updateDeliveryStatus(id, status) {
+                const delivery = this.deliveries.find(d => d.id === id);
+                if (delivery) {
+                    delivery.status = status;
+                    delivery.updatedAt = new Date().toISOString();
+                    this.save();
+                    return true;
+                }
+                return false;
+            },
+            
+            deleteCustomer(id) {
+                this.customers = this.customers.filter(c => c.id !== id);
+                this.save();
+            },
+            
+            deleteDelivery(id) {
+                this.deliveries = this.deliveries.filter(d => d.id !== id);
+                this.save();
+            },
+            
+            deletePayment(id) {
+                this.payments = this.payments.filter(p => p.id !== id);
+                this.save();
+            },
+            
+            deleteExpense(id) {
+                this.expenses = this.expenses.filter(e => e.id !== id);
+                this.save();
+            },
+            
+            // 获取筛选后的数据
+            getFilteredData(type, startDate, endDate) {
+                let data = [];
+                let dateField = '';
+                
+                switch(type) {
+                    case 'customer':
+                        data = this.customers;
+                        dateField = 'createdAt';
+                        break;
+                    case 'delivery':
+                        data = this.deliveries;
+                        dateField = 'deliveryDate';
+                        break;
+                    case 'payment':
+                        data = this.payments;
+                        dateField = 'paymentDate';
+                        break;
+                    case 'expense':
+                        data = this.expenses;
+                        dateField = 'expenseDate';
+                        break;
+                }
+                
+                if (!startDate && !endDate) {
+                    return data;
+                }
+                
+                return data.filter(item => {
+                    const itemDate = new Date(item[dateField] || item.createdAt);
+                    
+                    if (startDate && itemDate < new Date(startDate)) {
+                        return false;
+                    }
+                    
+                    if (endDate) {
+                        const end = new Date(endDate);
+                        end.setHours(23, 59, 59, 999);
+                        if (itemDate > end) {
+                            return false;
+                        }
+                    }
+                    
+                    return true;
+                });
+            },
+            
+            // 更新仪表盘
+            updateDashboard() {
+                // 获取筛选后的数据
+                const filteredDeliveries = this.getFilteredData('delivery', dateRange.startDate, dateRange.endDate);
+                const filteredPayments = this.getFilteredData('payment', dateRange.startDate, dateRange.endDate);
+                
+                // 计算对比期间的数据
+                const compareDeliveries = this.getFilteredData('delivery', dateRange.compareStartDate, dateRange.compareEndDate);
+                const comparePayments = this.getFilteredData('payment', dateRange.compareStartDate, dateRange.compareEndDate);
+                
+                // 计算总发货金额
+                const totalDeliveryAmount = filteredDeliveries.reduce((sum, d) => sum + (parseFloat(d.productAmount) || 0), 0);
+                const compareDeliveryAmount = compareDeliveries.reduce((sum, d) => sum + (parseFloat(d.productAmount) || 0), 0);
+                
+                // 计算总回款金额
+                const totalPaymentAmount = filteredPayments.reduce((sum, p) => sum + (parseFloat(p.paymentAmount) || 0), 0);
+                const comparePaymentAmount = comparePayments.reduce((sum, p) => sum + (parseFloat(p.paymentAmount) || 0), 0);
+                
+                // 计算总欠款金额
+                const totalDebtAmount = totalDeliveryAmount - totalPaymentAmount;
+                
+                // 计算月度销售额
+                const now = new Date();
+                const currentMonthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+                const lastMonthStart = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+                const lastMonthEnd = new Date(now.getFullYear(), now.getMonth(), 0);
+                
+                const currentMonthDeliveries = this.getFilteredData('delivery', 
+                    currentMonthStart.toISOString().split('T')[0], 
+                    now.toISOString().split('T')[0]
+                );
+                const lastMonthDeliveries = this.getFilteredData('delivery',
+                    lastMonthStart.toISOString().split('T')[0],
+                    lastMonthEnd.toISOString().split('T')[0]
+                );
+                
+                const currentMonthSales = currentMonthDeliveries.reduce((sum, d) => sum + (parseFloat(d.productAmount) || 0), 0);
+                const lastMonthSales = lastMonthDeliveries.reduce((sum, d) => sum + (parseFloat(d.productAmount) || 0), 0);
+                const salesChange = lastMonthSales > 0 ? ((currentMonthSales - lastMonthSales) / lastMonthSales * 100).toFixed(1) : 0;
+                
+                // 计算回款率
+                const paymentRate = totalDeliveryAmount > 0 ? (totalPaymentAmount / totalDeliveryAmount * 100).toFixed(1) : 0;
+                const comparePaymentRate = compareDeliveryAmount > 0 ? (comparePaymentAmount / compareDeliveryAmount * 100).toFixed(1) : 0;
+                const paymentRateChange = comparePaymentRate > 0 ? ((parseFloat(paymentRate) - parseFloat(comparePaymentRate)) / parseFloat(comparePaymentRate) * 100).toFixed(1) : 0;
+                
+                // 计算发货效率
+                const deliveredCount = filteredDeliveries.filter(d => d.status === '已发货').length;
+                const deliveryEfficiency = filteredDeliveries.length > 0 ? (deliveredCount / filteredDeliveries.length * 100).toFixed(1) : 0;
+                const compareDeliveredCount = compareDeliveries.filter(d => d.status === '已发货').length;
+                const compareDeliveryEfficiency = compareDeliveries.length > 0 ? (compareDeliveredCount / compareDeliveries.length * 100).toFixed(1) : 0;
+                const deliveryEfficiencyChange = compareDeliveryEfficiency > 0 ? ((parseFloat(deliveryEfficiency) - parseFloat(compareDeliveryEfficiency)) / parseFloat(compareDeliveryEfficiency) * 100).toFixed(1) : 0;
+                
+                // 更新UI
+                document.getElementById('totalDeliveryAmount').textContent = '¥' + totalDeliveryAmount.toFixed(2);
+                document.getElementById('totalPaymentAmount').textContent = '¥' + totalPaymentAmount.toFixed(2);
+                document.getElementById('totalDebtAmount').textContent = '¥' + Math.max(totalDebtAmount, 0).toFixed(2);
+                document.getElementById('customerCount').textContent = this.customers.length;
+                document.getElementById('deliveryCount').textContent = filteredDeliveries.length + ' 笔订单';
+                document.getElementById('paymentCount').textContent = filteredPayments.length + ' 笔回款';
+                document.getElementById('debtCount').textContent = this.calculateDebtCustomers().length + ' 个客户欠款';
+                
+                // 更新数据分析卡片
+                document.getElementById('monthlySales').textContent = '¥' + currentMonthSales.toFixed(2);
+                document.getElementById('monthlySalesCount').textContent = '本月订单: ' + currentMonthDeliveries.length + ' 笔';
+                const salesChangeElement = document.getElementById('monthlySalesChange');
+                salesChangeElement.textContent = `${salesChange >= 0 ? '↑' : '↓'} ${Math.abs(salesChange)}% 同比上月`;
+                salesChangeElement.className = `analysis-change ${salesChange >= 0 ? 'positive' : 'negative'}`;
+                
+                document.getElementById('paymentRate').textContent = paymentRate + '%';
+                const paymentRateChangeElement = document.getElementById('paymentRateChange');
+                paymentRateChangeElement.textContent = `${paymentRateChange >= 0 ? '↑' : '↓'} ${Math.abs(paymentRateChange)}% 同比上月`;
+                paymentRateChangeElement.className = `analysis-change ${paymentRateChange >= 0 ? 'positive' : 'negative'}`;
+                
+                document.getElementById('deliveryEfficiency').textContent = deliveryEfficiency + '%';
+                const deliveryEfficiencyChangeElement = document.getElementById('deliveryEfficiencyChange');
+                deliveryEfficiencyChangeElement.textContent = `${deliveryEfficiencyChange >= 0 ? '↑' : '↓'} ${Math.abs(deliveryEfficiencyChange)}% 同比上月`;
+                deliveryEfficiencyChangeElement.className = `analysis-change ${deliveryEfficiencyChange >= 0 ? 'positive' : 'negative'}`;
+                
+                // 更新欠款单表格
+                this.updateDebtTable();
+            },
+            
+            calculateDebtCustomers() {
+                const debtCustomers = [];
+                
+                this.customers.forEach(customer => {
+                    const customerName = customer.customerName;
+                    
+                    // 筛选当前时间范围内的发货和回款
+                    const customerDeliveries = this.getFilteredData('delivery', dateRange.startDate, dateRange.endDate)
+                        .filter(d => d.customerName === customerName);
+                    const customerPayments = this.getFilteredData('payment', dateRange.startDate, dateRange.endDate)
+                        .filter(p => p.customerName === customerName);
+                    
+                    const totalDelivery = customerDeliveries.reduce((sum, d) => sum + (parseFloat(d.productAmount) || 0), 0);
+                    const totalPaid = customerPayments.reduce((sum, p) => sum + (parseFloat(p.paymentAmount) || 0), 0);
+                    const debtAmount = totalDelivery - totalPaid;
+                    
+                    if (debtAmount > 0) {
+                        const recentDelivery = customerDeliveries.sort((a, b) => 
+                            new Date(b.deliveryDate) - new Date(a.deliveryDate)
+                        )[0];
+                        
+                        debtCustomers.push({
+                            customerName,
+                            totalDelivery,
+                            totalPaid,
+                            debtAmount,
+                            recentDate: recentDelivery ? recentDelivery.deliveryDate : '暂无',
+                            debtStatus: '有欠款'
+                        });
+                    }
+                });
+                
+                // 按欠款金额从大到小排序
+                return debtCustomers.sort((a, b) => b.debtAmount - a.debtAmount);
+            },
+            
+            updateDebtTable() {
+                const tbody = document.getElementById('debtTableBody');
+                tbody.innerHTML = '';
+                
+                const debtCustomers = this.calculateDebtCustomers();
+                
+                if (debtCustomers.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-gray);">
+                                <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 1rem; display: block; color: var(--success);"></i>
+                                恭喜！当前时间范围内没有客户欠款
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+                
+                debtCustomers.forEach(customer => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${customer.customerName}</td>
+                        <td>¥${customer.totalDelivery.toFixed(2)}</td>
+                        <td>¥${customer.totalPaid.toFixed(2)}</td>
+                        <td style="color: var(--danger); font-weight: 600;">¥${customer.debtAmount.toFixed(2)}</td>
+                        <td><span style="color: var(--danger);">${customer.debtStatus}</span></td>
+                        <td>${customer.recentDate}</td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            },
+            
+            updateCustomerSearchSelects() {
+                // 更新发货管理的客户搜索选择
+                this.updateSearchSelect('deliveryCustomer', 'deliveryCustomerDropdown');
+                
+                // 更新回款管理的客户搜索选择
+                this.updateSearchSelect('paymentCustomer', 'paymentCustomerDropdown');
+            },
+            
+            updateSearchSelect(inputId, dropdownId) {
+                const input = document.getElementById(inputId);
+                const dropdown = document.getElementById(dropdownId);
+                
+                if (!input || !dropdown) return;
+                
+                dropdown.innerHTML = '';
+                
+                this.customers.forEach(customer => {
+                    const option = document.createElement('div');
+                    option.className = 'smart-option';
+                    option.textContent = customer.customerName;
+                    option.dataset.value = customer.customerName;
+                    
+                    option.addEventListener('click', function() {
+                        input.value = this.textContent;
+                        dropdown.classList.remove('show');
+                    });
+                    
+                    dropdown.appendChild(option);
+                });
+            },
+            
+            updateTables() {
+                this.updateCustomerTable();
+                this.updateDeliveryTable();
+                this.updatePaymentTable();
+                this.updateExpenseTable();
+            },
+            
+            updateCustomerTable() {
+                const tbody = document.getElementById('customerTableBody');
+                tbody.innerHTML = '';
+                
+                const searchTerm = document.getElementById('searchCustomer')?.value.toLowerCase() || '';
+                
+                this.customers.filter(customer => {
+                    return customer.customerName.toLowerCase().includes(searchTerm) || 
+                           customer.customerId.toLowerCase().includes(searchTerm) ||
+                           (customer.contactPerson && customer.contactPerson.toLowerCase().includes(searchTerm));
+                }).forEach(customer => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${customer.customerId}</td>
+                        <td>${customer.customerName}</td>
+                        <td>${customer.contactPerson || ''}</td>
+                        <td>${customer.contactPhone || ''}</td>
+                        <td>${customer.statementDate || ''}</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning view-detail" data-type="customer" data-id="${customer.id}">
+                                <i class="fas fa-eye"></i> 查看
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-customer" data-id="${customer.id}" 
+                                style="display: ${currentUser && PERMISSIONS[currentUser.role]?.canDelete.includes('customer') ? 'inline-block' : 'none'}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            },
+            
+            updateDeliveryTable() {
+                const tbody = document.getElementById('deliveryTableBody');
+                tbody.innerHTML = '';
+                
+                const searchTerm = document.getElementById('searchDelivery')?.value.toLowerCase() || '';
+                const filteredDeliveries = this.getFilteredData('delivery', dateRange.startDate, dateRange.endDate);
+                
+                filteredDeliveries.filter(delivery => {
+                    return delivery.orderId.toLowerCase().includes(searchTerm) || 
+                           delivery.customerName.toLowerCase().includes(searchTerm) ||
+                           delivery.productModel.toLowerCase().includes(searchTerm);
+                }).forEach(delivery => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${delivery.orderId}</td>
+                        <td>${delivery.deliveryDate}</td>
+                        <td>${delivery.customerName}</td>
+                        <td>${delivery.productModel}</td>
+                        <td>¥${parseFloat(delivery.productAmount || 0).toFixed(2)}</td>
+                        <td>
+                            <span style="
+                                padding: 4px 8px;
+                                border-radius: 12px;
+                                font-size: 0.85rem;
+                                font-weight: 600;
+                                background: ${delivery.status === '已发货' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(245, 158, 11, 0.2)'};
+                                color: ${delivery.status === '已发货' ? '#10b981' : '#f59e0b'};
+                            ">
+                                ${delivery.status}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-sm btn-warning view-detail" data-type="delivery" data-id="${delivery.id}">
+                                <i class="fas fa-eye"></i> 查看
+                            </button>
+                            ${delivery.status === '未发货' && currentUser && PERMISSIONS[currentUser.role]?.canChangeDeliveryStatus ? 
+                                `<button class="btn btn-sm btn-success mark-delivered" data-id="${delivery.id}">
+                                    <i class="fas fa-check"></i> 发货
+                                </button>` : ''}
+                            <button class="btn btn-sm btn-danger delete-delivery" data-id="${delivery.id}" 
+                                style="display: ${currentUser && PERMISSIONS[currentUser.role]?.canDelete.includes('delivery') ? 'inline-block' : 'none'}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            },
+            
+            updatePaymentTable() {
+                const tbody = document.getElementById('paymentTableBody');
+                tbody.innerHTML = '';
+                
+                const searchTerm = document.getElementById('searchPayment')?.value.toLowerCase() || '';
+                const filteredPayments = this.getFilteredData('payment', dateRange.startDate, dateRange.endDate);
+                
+                filteredPayments.filter(payment => {
+                    return payment.customerName.toLowerCase().includes(searchTerm) || 
+                           payment.paymentMethod.toLowerCase().includes(searchTerm);
+                }).forEach(payment => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${payment.customerName}</td>
+                        <td>${payment.paymentDate}</td>
+                        <td>¥${parseFloat(payment.paymentAmount || 0).toFixed(2)}</td>
+                        <td>${payment.paymentMethod}</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning view-detail" data-type="payment" data-id="${payment.id}">
+                                <i class="fas fa-eye"></i> 查看
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-payment" data-id="${payment.id}" 
+                                style="display: ${currentUser && PERMISSIONS[currentUser.role]?.canDelete.includes('payment') ? 'inline-block' : 'none'}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            },
+            
+            updateExpenseTable() {
+                const tbody = document.getElementById('expenseTableBody');
+                tbody.innerHTML = '';
+                
+                const searchTerm = document.getElementById('searchExpense')?.value.toLowerCase() || '';
+                const filteredExpenses = this.getFilteredData('expense', dateRange.startDate, dateRange.endDate);
+                
+                filteredExpenses.filter(expense => {
+                    return expense.expenseTo.toLowerCase().includes(searchTerm) || 
+                           expense.expenseCategory.toLowerCase().includes(searchTerm);
+                }).forEach(expense => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${expense.expenseTo}</td>
+                        <td>${expense.expenseDate}</td>
+                        <td>¥${parseFloat(expense.expenseAmount || 0).toFixed(2)}</td>
+                        <td>${expense.expenseCategory}</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning view-detail" data-type="expense" data-id="${expense.id}">
+                                <i class="fas fa-eye"></i> 查看
+                            </button>
+                            <button class="btn btn-sm btn-danger delete-expense" data-id="${expense.id}" 
+                                style="display: ${currentUser && PERMISSIONS[currentUser.role]?.canDelete.includes('expense') ? 'inline-block' : 'none'}">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            },
+            
+            // Excel导出功能
+            exportToExcel(module, startDate, endDate, fileName) {
+                let data = [];
+                let headers = [];
+                
+                switch(module) {
+                    case 'customer':
+                        data = this.getFilteredData('customer', startDate, endDate);
+                        headers = ['客户编号', '客户名称', '联系人', '联系电话', '地址', '对账日期', '备注', '创建时间', '更新时间'];
+                        break;
+                    case 'delivery':
+                        data = this.getFilteredData('delivery', startDate, endDate);
+                        headers = ['订单编号', '发货日期', '客户名称', '产品型号', '发货地', '目的地', '货物单价', '货物数量', '货物金额', '驾驶员', '车牌号', '运费单价', '运费金额', '是否外雇车辆', '状态', '备注', '创建时间', '更新时间'];
+                        break;
+                    case 'payment':
+                        data = this.getFilteredData('payment', startDate, endDate);
+                        headers = ['客户名称', '回款日期', '回款金额', '回款方式', '备注', '创建时间', '更新时间'];
+                        break;
+                    case 'expense':
+                        data = this.getFilteredData('expense', startDate, endDate);
+                        headers = ['被付款人', '付款日期', '付款金额', '付款类别', '备注', '创建时间', '更新时间'];
+                        break;
+                }
+                
+                // 转换为工作表数据
+                const wsData = [headers];
+                data.forEach(item => {
+                    const row = [];
+                    for (const key in item) {
+                        if (key !== 'id' && key !== 'createdAt' && key !== 'updatedAt') {
+                            row.push(item[key]);
+                        }
+                    }
+                    row.push(new Date(item.createdAt).toLocaleDateString('zh-CN'));
+                    row.push(new Date(item.updatedAt).toLocaleDateString('zh-CN'));
+                    wsData.push(row);
+                });
+                
+                const ws = XLSX.utils.aoa_to_sheet(wsData);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Sheet1');
+                
+                // 生成文件名
+                const defaultFileName = `${this.getModuleName(module)}_${new Date().toISOString().split('T')[0]}`;
+                const finalFileName = fileName || defaultFileName;
+                
+                // 导出Excel文件
+                XLSX.writeFile(wb, `${finalFileName}.xlsx`);
+                
+                return true;
+            },
+            
+            getModuleName(module) {
+                const moduleNames = {
+                    'customer': '客户管理',
+                    'delivery': '发货管理',
+                    'payment': '回款管理',
+                    'expense': '付款管理'
+                };
+                return moduleNames[module] || module;
+            },
+            
+            // 设置时间范围
+            setDateRange(startDate, endDate) {
+                dateRange.startDate = startDate;
+                dateRange.endDate = endDate;
+                
+                // 计算对比期间（上月同期）
+                if (startDate && endDate) {
+                    const start = new Date(startDate);
+                    const end = new Date(endDate);
+                    const diffTime = end - start;
+                    
+                    // 计算上月同期
+                    const compareStart = new Date(start);
+                    compareStart.setMonth(compareStart.getMonth() - 1);
+                    
+                    const compareEnd = new Date(end);
+                    compareEnd.setMonth(compareEnd.getMonth() - 1);
+                    
+                    dateRange.compareStartDate = compareStart.toISOString().split('T')[0];
+                    dateRange.compareEndDate = compareEnd.toISOString().split('T')[0];
+                } else {
+                    dateRange.compareStartDate = null;
+                    dateRange.compareEndDate = null;
+                }
+            }
+        };
+
+        // UI工具函数
+        const UI = {
+            showNotification(message, type = 'info') {
+                const notification = document.getElementById('notification');
+                const content = document.getElementById('notificationContent');
+                
+                let icon = 'fas fa-info-circle';
+                if (type === 'success') icon = 'fas fa-check-circle';
+                if (type === 'error') icon = 'fas fa-exclamation-circle';
+                if (type === 'warning') icon = 'fas fa-exclamation-triangle';
+                
+                content.innerHTML = `<i class="${icon}" style="margin-right: 10px; color: var(--primary-gold);"></i> ${message}`;
+                
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            },
+            
+            formatDate(dateStr) {
+                if (!dateStr) return '';
+                const date = new Date(dateStr);
+                return date.toLocaleDateString('zh-CN');
+            },
+            
+            updateUIForUserRole() {
+                const role = currentUser.role;
+                const permissions = PERMISSIONS[role];
+                
+                // 更新用户界面显示
+                document.getElementById('currentUserName').textContent = currentUser.name;
+                document.getElementById('currentUserRole').textContent = currentUser.role;
+                document.getElementById('userAvatar').textContent = currentUser.name.charAt(0).toUpperCase();
+                document.getElementById('userAvatar').style.background = currentUser.avatarColor;
+                
+                // 显示/隐藏选项卡
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    const tabId = btn.getAttribute('data-tab');
+                    if (permissions.canView.includes(tabId)) {
+                        btn.style.display = 'flex';
+                    } else {
+                        btn.style.display = 'none';
+                    }
+                });
+                
+                // 激活第一个可见的选项卡
+                const visibleTabs = document.querySelectorAll('.tab-btn[style*="display: flex"], .tab-btn[style=""]');
+                if (visibleTabs.length > 0) {
+                    visibleTabs[0].click();
+                }
+                
+                // 显示主系统
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('mainSystem').style.display = 'block';
+                
+                UI.showNotification(`欢迎回来，${currentUser.name} (${currentUser.role})`, 'success');
+            },
+            
+            // 显示记录详情
+            showRecordDetail(type, id) {
+                const record = DataStore.getRecord(type, id);
+                if (!record) {
+                    UI.showNotification('记录不存在', 'error');
+                    return;
+                }
+                
+                editingRecordId = id;
+                editingRecordType = type;
+                
+                const modal = document.getElementById('detailModal');
+                const content = document.getElementById('detailContent');
+                const saveBtn = document.getElementById('saveDetailBtn');
+                
+                // 根据记录类型生成详情内容
+                let html = '';
+                let isEditable = false;
+                
+                // 检查当前用户是否有编辑权限
+                if (currentUser && PERMISSIONS[currentUser.role]?.canEdit.includes(type)) {
+                    isEditable = true;
+                    saveBtn.style.display = 'inline-flex';
+                } else {
+                    saveBtn.style.display = 'none';
+                }
+                
+                switch(type) {
+                    case 'customer':
+                        html = `
+                            <h3 style="margin-bottom: 1.5rem; color: var(--primary-gold);">客户详情</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">客户编号</label>
+                                    <input type="text" class="form-control" id="detail-customerId" value="${record.customerId || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">客户名称</label>
+                                    <input type="text" class="form-control" id="detail-customerName" value="${record.customerName || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">联系人</label>
+                                    <input type="text" class="form-control" id="detail-contactPerson" value="${record.contactPerson || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">联系电话</label>
+                                    <input type="text" class="form-control" id="detail-contactPhone" value="${record.contactPhone || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">地址</label>
+                                    <input type="text" class="form-control" id="detail-address" value="${record.address || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">对账日期</label>
+                                    <input type="date" class="form-control" id="detail-statementDate" value="${record.statementDate || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">备注信息</label>
+                                <textarea class="form-control" id="detail-notes" rows="2" ${isEditable ? '' : 'readonly'}>${record.notes || ''}</textarea>
+                            </div>
+                            
+                            <div class="form-group" style="margin-top: 1.5rem;">
+                                <label class="form-label">创建时间</label>
+                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.createdAt)}</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">更新时间</label>
+                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.updatedAt)}</div>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'delivery':
+                        html = `
+                            <h3 style="margin-bottom: 1.5rem; color: var(--primary-gold);">发货单详情</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">订单编号</label>
+                                    <input type="text" class="form-control" id="detail-orderId" value="${record.orderId || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">发货日期</label>
+                                    <input type="date" class="form-control" id="detail-deliveryDate" value="${record.deliveryDate || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">客户名称</label>
+                                    <input type="text" class="form-control" id="detail-customerName" value="${record.customerName || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">产品型号</label>
+                                    <input type="text" class="form-control" id="detail-productModel" value="${record.productModel || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">发货地</label>
+                                    <input type="text" class="form-control" id="detail-fromLocation" value="${record.fromLocation || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">目的地</label>
+                                    <input type="text" class="form-control" id="detail-toLocation" value="${record.toLocation || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">货物单价 (元)</label>
+                                    <input type="number" class="form-control" id="detail-productPrice" value="${record.productPrice || ''}" step="0.01" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">货物数量</label>
+                                    <input type="number" class="form-control" id="detail-productQuantity" value="${record.productQuantity || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">货物金额 (元)</label>
+                                    <input type="number" class="form-control" id="detail-productAmount" value="${record.productAmount || ''}" step="0.01" readonly>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">驾驶员</label>
+                                    <input type="text" class="form-control" id="detail-driver" value="${record.driver || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">车牌号</label>
+                                    <input type="text" class="form-control" id="detail-plateNumber" value="${record.plateNumber || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">运费单价 (元)</label>
+                                    <input type="number" class="form-control" id="detail-shippingPrice" value="${record.shippingPrice || ''}" step="0.01" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">运费金额 (元)</label>
+                                    <input type="number" class="form-control" id="detail-shippingAmount" value="${record.shippingAmount || ''}" step="0.01" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">是否外雇车辆</label>
+                                    <select class="form-control" id="detail-externalVehicle" ${isEditable ? '' : 'disabled'}>
+                                        <option value="否" ${record.externalVehicle === '否' ? 'selected' : ''}>否</option>
+                                        <option value="是" ${record.externalVehicle === '是' ? 'selected' : ''}>是</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">备注信息</label>
+                                <textarea class="form-control" id="detail-notes" rows="2" ${isEditable ? '' : 'readonly'}>${record.notes || ''}</textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">状态</label>
+                                <select class="form-control" id="detail-status" ${isEditable && currentUser && PERMISSIONS[currentUser.role]?.canChangeDeliveryStatus ? '' : 'disabled'}>
+                                    <option value="未发货" ${record.status === '未发货' ? 'selected' : ''}>未发货</option>
+                                    <option value="已发货" ${record.status === '已发货' ? 'selected' : ''}>已发货</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group" style="margin-top: 1.5rem;">
+                                <label class="form-label">创建时间</label>
+                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.createdAt)}</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">更新时间</label>
+                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.updatedAt)}</div>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'payment':
+                        html = `
+                            <h3 style="margin-bottom: 1.5rem; color: var(--primary-gold);">回款记录详情</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">客户名称</label>
+                                    <input type="text" class="form-control" id="detail-customerName" value="${record.customerName || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">回款日期</label>
+                                    <input type="date" class="form-control" id="detail-paymentDate" value="${record.paymentDate || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">回款金额 (元)</label>
+                                    <input type="number" class="form-control" id="detail-paymentAmount" value="${record.paymentAmount || ''}" step="0.01" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">回款方式</label>
+                                    <select class="form-control" id="detail-paymentMethod" ${isEditable ? '' : 'disabled'}>
+                                        <option value="银行转账" ${record.paymentMethod === '银行转账' ? 'selected' : ''}>银行转账</option>
+                                        <option value="现金" ${record.paymentMethod === '现金' ? 'selected' : ''}>现金</option>
+                                        <option value="支付宝" ${record.paymentMethod === '支付宝' ? 'selected' : ''}>支付宝</option>
+                                        <option value="微信支付" ${record.paymentMethod === '微信支付' ? 'selected' : ''}>微信支付</option>
+                                        <option value="其他" ${record.paymentMethod === '其他' ? 'selected' : ''}>其他</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">备注信息</label>
+                                <textarea class="form-control" id="detail-notes" rows="2" ${isEditable ? '' : 'readonly'}>${record.notes || ''}</textarea>
+                            </div>
+                            
+                            <div class="form-group" style="margin-top: 1.5rem;">
+                                <label class="form-label">创建时间</label>
+                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.createdAt)}</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">更新时间</label>
+                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.updatedAt)}</div>
+                            </div>
+                        `;
+                        break;
+                        
+                    case 'expense':
+                        html = `
+                            <h3 style="margin-bottom: 1.5rem; color: var(--primary-gold);">付款记录详情</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">被付款人</label>
+                                    <input type="text" class="form-control" id="detail-expenseTo" value="${record.expenseTo || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">付款日期</label>
+                                    <input type="date" class="form-control" id="detail-expenseDate" value="${record.expenseDate || ''}" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">付款金额 (元)</label>
+                                    <input type="number" class="form-control" id="detail-expenseAmount" value="${record.expenseAmount || ''}" step="0.01" ${isEditable ? '' : 'readonly'}>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">付款类别</label>
+                                    <select class="form-control" id="detail-expenseCategory" ${isEditable ? '' : 'disabled'}>
+                                        <option value="运费" ${record.expenseCategory === '运费' ? 'selected' : ''}>运费</option>
+                                        <option value="工资" ${record.expenseCategory === '工资' ? 'selected' : ''}>工资</option>
+                                        <option value="采购" ${record.expenseCategory === '采购' ? 'selected' : ''}>采购</option>
+                                        <option value="办公费用" ${record.expenseCategory === '办公费用' ? 'selected' : ''}>办公费用</option>
+                                        <option value="其他" ${record.expenseCategory === '其他' ? 'selected' : ''}>其他</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">备注信息</label>
+                                <textarea class="form-control" id="detail-notes" rows="2" ${isEditable ? '' : 'readonly'}>${record.notes || ''}</textarea>
+                            </div>
+                            
+                            <div class="form-group" style="margin-top: 1.5rem;">
+                                <label class="form-label">创建时间</label>
+                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.createdAt)}</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">更新时间</label>
+                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.updatedAt)}</div>
+                            </div>
+                        `;
+                        break;
+                }
+                
+                content.innerHTML = html;
+                modal.classList.add('show');
+                
+                // 如果可编辑，添加金额自动计算
+                if (isEditable && type === 'delivery') {
+                    // 货物金额自动计算
+                    const productPriceInput = document.getElementById('detail-productPrice');
+                    const productQuantityInput = document.getElementById('detail-productQuantity');
+                    const productAmountInput = document.getElementById('detail-productAmount');
+                    
+                    const updateProductAmount = () => {
+                        const price = parseFloat(productPriceInput.value) || 0;
+                        const quantity = parseFloat(productQuantityInput.value) || 0;
+                        productAmountInput.value = (price * quantity).toFixed(2);
+                    };
+                    
+                    productPriceInput.addEventListener('input', updateProductAmount);
+                    productQuantityInput.addEventListener('input', updateProductAmount);
+                    
+                    // 运费金额自动计算
+                    const shippingPriceInput = document.getElementById('detail-shippingPrice');
+                    const shippingAmountInput = document.getElementById('detail-shippingAmount');
+                    
+                    const updateShippingAmount = () => {
+                        const price = parseFloat(shippingPriceInput.value) || 0;
+                        const quantity = parseFloat(productQuantityInput.value) || 0;
+                        shippingAmountInput.value = (price * quantity).toFixed(2);
+                    };
+                    
+                    shippingPriceInput.addEventListener('input', updateShippingAmount);
+                    productQuantityInput.addEventListener('input', updateShippingAmount);
+                }
+            },
+            
+            // 保存详情修改
+            saveRecordDetail() {
+                if (!editingRecordId || !editingRecordType) return;
+                
+                let data = {};
+                
+                switch(editingRecordType) {
+                    case 'customer':
+                        data = {
+                            customerId: document.getElementById('detail-customerId').value,
+                            customerName: document.getElementById('detail-customerName').value,
+                            contactPerson: document.getElementById('detail-contactPerson').value,
+                            contactPhone: document.getElementById('detail-contactPhone').value,
+                            address: document.getElementById('detail-address').value,
+                            statementDate: document.getElementById('detail-statementDate').value,
+                            notes: document.getElementById('detail-notes').value
+                        };
+                        break;
+                        
+                    case 'delivery':
+                        // 计算货物金额
+                        const productPrice = parseFloat(document.getElementById('detail-productPrice').value) || 0;
+                        const productQuantity = parseFloat(document.getElementById('detail-productQuantity').value) || 0;
+                        const productAmount = productPrice * productQuantity;
+                        
+                        // 计算运费金额
+                        const shippingPrice = parseFloat(document.getElementById('detail-shippingPrice').value) || 0;
+                        const shippingAmount = shippingPrice * productQuantity;
+                        
+                        data = {
+                            orderId: document.getElementById('detail-orderId').value,
+                            deliveryDate: document.getElementById('detail-deliveryDate').value,
+                            customerName: document.getElementById('detail-customerName').value,
+                            productModel: document.getElementById('detail-productModel').value,
+                            fromLocation: document.getElementById('detail-fromLocation').value,
+                            toLocation: document.getElementById('detail-toLocation').value,
+                            productPrice: productPrice,
+                            productQuantity: productQuantity,
+                            productAmount: productAmount,
+                            driver: document.getElementById('detail-driver').value,
+                            plateNumber: document.getElementById('detail-plateNumber').value,
+                            shippingPrice: shippingPrice,
+                            shippingAmount: shippingAmount,
+                            externalVehicle: document.getElementById('detail-externalVehicle').value,
+                            notes: document.getElementById('detail-notes').value,
+                            status: document.getElementById('detail-status').value
+                        };
+                        break;
+                        
+                    case 'payment':
+                        data = {
+                            customerName: document.getElementById('detail-customerName').value,
+                            paymentDate: document.getElementById('detail-paymentDate').value,
+                            paymentAmount: parseFloat(document.getElementById('detail-paymentAmount').value) || 0,
+                            paymentMethod: document.getElementById('detail-paymentMethod').value,
+                            notes: document.getElementById('detail-notes').value
+                        };
+                        break;
+                        
+                    case 'expense':
+                        data = {
+                            expenseTo: document.getElementById('detail-expenseTo').value,
+                            expenseDate: document.getElementById('detail-expenseDate').value,
+                            expenseAmount: parseFloat(document.getElementById('detail-expenseAmount').value) || 0,
+                            expenseCategory: document.getElementById('detail-expenseCategory').value,
+                            notes: document.getElementById('detail-notes').value
+                        };
+                        break;
+                }
+                
+                const updatedRecord = DataStore.updateRecord(editingRecordType, editingRecordId, data);
+                
+                if (updatedRecord) {
+                    UI.showNotification('记录更新成功', 'success');
+                    
+                    // 关闭模态框
+                    document.getElementById('detailModal').classList.remove('show');
+                    
+                    // 切换到对应的选项卡
+                    const tabBtn = document.querySelector(`.tab-btn[data-tab="${editingRecordType}"]`);
+                    if (tabBtn) {
+                        tabBtn.click();
+                    }
+                } else {
+                    UI.showNotification('更新失败', 'error');
+                }
+            }
+        };
+
+        // 初始化应用
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化数据存储
+            DataStore.init();
+            
+            // 设置默认日期
+            const today = new Date().toISOString().split('T')[0];
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            const defaultStartDate = thirtyDaysAgo.toISOString().split('T')[0];
+            
+            document.getElementById('deliveryDate').value = today;
+            document.getElementById('paymentDate').value = today;
+            document.getElementById('expenseDate').value = today;
+            document.getElementById('statementDate').value = today;
+            document.getElementById('startDate').value = defaultStartDate;
+            document.getElementById('endDate').value = today;
+            document.getElementById('exportStartDate').value = defaultStartDate;
+            document.getElementById('exportEndDate').value = today;
+            
+            // 设置默认时间范围
+            DataStore.setDateRange(defaultStartDate, today);
+            
+            // 生成初始ID
+            document.getElementById('customerId').value = DataStore.generateCustomerId();
+            document.getElementById('orderId').value = DataStore.generateOrderId();
+            
+            // 角色选择
+            document.querySelectorAll('.role-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.role-option').forEach(o => o.classList.remove('active'));
+                    this.classList.add('active');
+                    document.getElementById('selectedRole').value = this.getAttribute('data-role');
+                });
+            });
+            
+            // 设置默认选中老板角色
+            document.querySelector('.role-option[data-role="老板"]').classList.add('active');
+            
+            // 登录表单提交
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                const role = document.getElementById('selectedRole').value;
+                
+                // 简单验证（实际应用中应该从服务器验证）
+                if (username && password) {
+                    // 登录成功
+                    currentUser = {
+                        name: username,
+                        role: role,
+                        avatarColor: `hsl(${Math.floor(Math.random() * 360)}, 70%, 50%)`
+                    };
+                    
+                    UI.updateUIForUserRole();
+                    
+                    // 更新所有表格
+                    DataStore.updateDashboard();
+                    DataStore.updateTables();
+                    DataStore.updateCustomerSearchSelects();
+                    
+                    UI.showNotification('登录成功！', 'success');
+                } else {
+                    UI.showNotification('请填写用户名和密码', 'error');
+                }
+            });
+            
+            // 设置按钮点击
+            document.getElementById('settingsBtn').addEventListener('click', function() {
+                const dropdown = document.getElementById('settingsDropdown');
+                dropdown.classList.toggle('show');
+            });
+            
+            // 点击其他地方关闭设置下拉菜单
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('#settingsBtn') && !e.target.closest('#settingsDropdown')) {
+                    document.getElementById('settingsDropdown').classList.remove('show');
+                }
+            });
+            
+            // 退出登录
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                currentUser = null;
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('mainSystem').style.display = 'none';
+                document.getElementById('settingsDropdown').classList.remove('show');
+                document.getElementById('loginForm').reset();
+                UI.showNotification('已退出登录', 'info');
+            });
+            
+            // 预设选项管理
+            document.getElementById('presetManagementBtn').addEventListener('click', function() {
+                document.getElementById('settingsDropdown').classList.remove('show');
+                
+                if (!currentUser) {
+                    UI.showNotification('请先登录', 'error');
+                    return;
+                }
+                
+                if (!PERMISSIONS[currentUser.role]?.canManagePresets) {
+                    UI.showNotification('您没有权限管理预设选项', 'error');
+                    return;
+                }
+                
+                PresetStore.renderPresetManagement();
+                document.getElementById('presetManagementModal').classList.add('show');
+            });
+            
+            // 关闭预设管理模态框
+            document.getElementById('closePresetManagementModal').addEventListener('click', function() {
+                document.getElementById('presetManagementModal').classList.remove('show');
+            });
+            
+            // 添加预设选项
+            document.addEventListener('submit', function(e) {
+                if (e.target.closest('.add-preset-form')) {
+                    e.preventDefault();
+                    
+                    const form = e.target.closest('.add-preset-form');
+                    const category = form.getAttribute('data-category');
+                    const input = form.querySelector('input');
+                    const value = input.value.trim();
+                    
+                    if (!value) {
+                        UI.showNotification('请输入预设项内容', 'error');
+                        return;
+                    }
+                    
+                    PresetStore.addPreset(category, value);
+                    PresetStore.renderPresetManagement();
+                    input.value = '';
+                    
+                    UI.showNotification('预设项添加成功', 'success');
+                }
+            });
+            
+            // 删除预设选项
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.delete-preset')) {
+                    const button = e.target.closest('.delete-preset');
+                    const category = button.getAttribute('data-category');
+                    const value = button.getAttribute('data-value');
+                    
+                    if (confirm(`确定要删除预设项 "${value}" 吗？`)) {
+                        PresetStore.removePreset(category, value);
+                        PresetStore.renderPresetManagement();
+                        UI.showNotification('预设项删除成功', 'success');
+                    }
+                }
+            });
+            
+            // 导入数据
+            document.getElementById('importDataBtn').addEventListener('click', function() {
+                document.getElementById('settingsDropdown').classList.remove('show');
+                document.getElementById('fileInput').click();
+            });
+            
+            // 导出Excel
+            document.getElementById('exportExcelBtn').addEventListener('click', function() {
+                document.getElementById('settingsDropdown').classList.remove('show');
+                document.getElementById('exportExcelModal').classList.add('show');
+                
+                // 设置默认文件名
+                const today = new Date().toISOString().split('T')[0];
+                const module = document.getElementById('exportModule').value;
+                const moduleName = DataStore.getModuleName(module);
+                document.getElementById('exportFileName').value = `${moduleName}_${today}`;
+            });
+            
+            // 关闭导出Excel模态框
+            document.getElementById('closeExportExcelModal').addEventListener('click', function() {
+                document.getElementById('exportExcelModal').classList.remove('show');
+            });
+            
+            document.getElementById('cancelExportExcel').addEventListener('click', function() {
+                document.getElementById('exportExcelModal').classList.remove('show');
+            });
+            
+            // 确认导出Excel
+            document.getElementById('confirmExportExcel').addEventListener('click', function() {
+                const module = document.getElementById('exportModule').value;
+                const startDate = document.getElementById('exportStartDate').value;
+                const endDate = document.getElementById('exportEndDate').value;
+                const fileName = document.getElementById('exportFileName').value;
+                
+                if (startDate && endDate && new Date(startDate) > new Date(endDate)) {
+                    UI.showNotification('开始日期不能晚于结束日期', 'error');
+                    return;
+                }
+                
+                const success = DataStore.exportToExcel(module, startDate, endDate, fileName);
+                
+                if (success) {
+                    document.getElementById('exportExcelModal').classList.remove('show');
+                    UI.showNotification('Excel数据导出成功', 'success');
+                } else {
+                    UI.showNotification('数据导出失败', 'error');
+                }
+            });
+            
+            // 模块导出Excel按钮
+            document.getElementById('exportCustomerExcelBtn').addEventListener('click', function() {
+                document.getElementById('exportModule').value = 'customer';
+                document.getElementById('exportFileName').value = `客户管理_${today}`;
+                document.getElementById('exportExcelModal').classList.add('show');
+            });
+            
+            document.getElementById('exportDeliveryExcelBtn').addEventListener('click', function() {
+                document.getElementById('exportModule').value = 'delivery';
+                document.getElementById('exportFileName').value = `发货管理_${today}`;
+                document.getElementById('exportExcelModal').classList.add('show');
+            });
+            
+            document.getElementById('exportPaymentExcelBtn').addEventListener('click', function() {
+                document.getElementById('exportModule').value = 'payment';
+                document.getElementById('exportFileName').value = `回款管理_${today}`;
+                document.getElementById('exportExcelModal').classList.add('show');
+            });
+            
+            document.getElementById('exportExpenseExcelBtn').addEventListener('click', function() {
+                document.getElementById('exportModule').value = 'expense';
+                document.getElementById('exportFileName').value = `付款管理_${today}`;
+                document.getElementById('exportExcelModal').classList.add('show');
+            });
+            
+            // 导出仪表盘报表
+            document.getElementById('exportDashboardBtn').addEventListener('click', function() {
+                // 导出仪表盘数据
+                const wb = XLSX.utils.book_new();
+                
+                // 创建欠款单工作表
+                const debtCustomers = DataStore.calculateDebtCustomers();
+                const debtData = [
+                    ['客户/工地名称', '发货总金额', '已回款金额', '欠款金额', '欠款状态', '最近发货日期']
+                ];
+                
+                debtCustomers.forEach(customer => {
+                    debtData.push([
+                        customer.customerName,
+                        customer.totalDelivery.toFixed(2),
+                        customer.totalPaid.toFixed(2),
+                        customer.debtAmount.toFixed(2),
+                        customer.debtStatus,
+                        customer.recentDate
+                    ]);
+                });
+                
+                const debtWs = XLSX.utils.aoa_to_sheet(debtData);
+                XLSX.utils.book_append_sheet(wb, debtWs, '欠款单');
+                
+                // 创建统计数据工作表
+                const statsData = [
+                    ['统计项目', '数值'],
+                    ['总发货金额', document.getElementById('totalDeliveryAmount').textContent],
+                    ['总回款金额', document.getElementById('totalPaymentAmount').textContent],
+                    ['总欠款金额', document.getElementById('totalDebtAmount').textContent],
+                    ['客户数量', document.getElementById('customerCount').textContent],
+                    ['发货订单数', document.getElementById('deliveryCount').textContent],
+                    ['回款记录数', document.getElementById('paymentCount').textContent],
+                    ['欠款客户数', document.getElementById('debtCount').textContent]
+                ];
+                
+                const statsWs = XLSX.utils.aoa_to_sheet(statsData);
+                XLSX.utils.book_append_sheet(wb, statsWs, '统计数据');
+                
+                // 导出Excel文件
+                const fileName = `仪表盘报表_${today}.xlsx`;
+                XLSX.writeFile(wb, fileName);
+                
+                UI.showNotification('仪表盘报表导出成功', 'success');
+            });
+            
+            // 文件导入
+            document.getElementById('fileInput').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    try {
+                        const data = JSON.parse(event.target.result);
+                        
+                        if (data.customers) DataStore.customers = data.customers;
+                        if (data.deliveries) DataStore.deliveries = data.deliveries;
+                        if (data.payments) DataStore.payments = data.payments;
+                        if (data.expenses) DataStore.expenses = data.expenses;
+                        
+                        DataStore.save();
+                        UI.showNotification('数据导入成功', 'success');
+                    } catch (error) {
+                        UI.showNotification('导入失败：文件格式不正确', 'error');
+                        console.error('导入错误:', error);
+                    }
+                };
+                
+                reader.readAsText(file);
+                this.value = ''; // 重置文件输入
+            });
+            
+            // 智能下拉选择框
+            document.querySelectorAll('.smart-select-input').forEach(input => {
+                input.addEventListener('input', function() {
+                    const dropdownId = this.id + 'Dropdown';
+                    const dropdown = document.getElementById(dropdownId);
+                    const searchTerm = this.value.toLowerCase();
+                    
+                    dropdown.innerHTML = '';
+                    
+                    DataStore.customers.forEach(customer => {
+                        if (customer.customerName.toLowerCase().includes(searchTerm)) {
+                            const option = document.createElement('div');
+                            option.className = 'smart-option';
+                            option.textContent = customer.customerName;
+                            option.dataset.value = customer.customerName;
+                            
+                            option.addEventListener('click', function() {
+                                input.value = this.textContent;
+                                dropdown.classList.remove('show');
+                            });
+                            
+                            dropdown.appendChild(option);
+                        }
+                    });
+                    
+                    if (dropdown.children.length > 0) {
+                        dropdown.classList.add('show');
+                    } else {
+                        dropdown.classList.remove('show');
+                    }
+                });
+                
+                input.addEventListener('focus', function() {
+                    const dropdownId = this.id + 'Dropdown';
+                    const dropdown = document.getElementById(dropdownId);
+                    const searchTerm = this.value.toLowerCase();
+                    
+                    dropdown.innerHTML = '';
+                    
+                    DataStore.customers.forEach(customer => {
+                        if (!searchTerm || customer.customerName.toLowerCase().includes(searchTerm)) {
+                            const option = document.createElement('div');
+                            option.className = 'smart-option';
+                            option.textContent = customer.customerName;
+                            option.dataset.value = customer.customerName;
+                            
+                            option.addEventListener('click', function() {
+                                input.value = this.textContent;
+                                dropdown.classList.remove('show');
+                            });
+                            
+                            dropdown.appendChild(option);
+                        }
+                    });
+                    
+                    if (dropdown.children.length > 0) {
+                        dropdown.classList.add('show');
+                    }
+                });
+                
+                // 点击其他地方关闭下拉框
+                document.addEventListener('click', function(e) {
+                    if (!e.target.closest('.smart-select-container')) {
+                        document.querySelectorAll('.smart-select-dropdown').forEach(dropdown => {
+                            dropdown.classList.remove('show');
+                        });
+                    }
+                });
+            });
+            
+            // 预设选项下拉框的"其他"选项处理
+            document.querySelectorAll('select[id$="Model"], select[id$="Location"], select[id$="river"], select[id$="plateNumber"]').forEach(select => {
+                select.addEventListener('change', function() {
+                    const containerId = this.id + 'OtherContainer';
+                    const container = document.getElementById(containerId);
+                    
+                    if (this.value === 'other') {
+                        container.classList.add('show');
+                    } else {
+                        container.classList.remove('show');
+                    }
+                });
+            });
+            
+            // 时间范围选择
+            document.getElementById('applyDateRange').addEventListener('click', function() {
+                const startDate = document.getElementById('startDate').value;
+                const endDate = document.getElementById('endDate').value;
+                
+                if (startDate && endDate && new Date(startDate) > new Date(endDate)) {
+                    UI.showNotification('开始日期不能晚于结束日期', 'error');
+                    return;
+                }
+                
+                DataStore.setDateRange(startDate, endDate);
+                DataStore.updateDashboard();
+                DataStore.updateTables();
+                
+                UI.showNotification('时间范围筛选已应用', 'success');
+            });
+            
+            document.getElementById('resetDateRange').addEventListener('click', function() {
+                const thirtyDaysAgo = new Date();
+                thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+                const defaultStartDate = thirtyDaysAgo.toISOString().split('T')[0];
+                const today = new Date().toISOString().split('T')[0];
+                
+                document.getElementById('startDate').value = defaultStartDate;
+                document.getElementById('endDate').value = today;
+                
+                DataStore.setDateRange(defaultStartDate, today);
+                DataStore.updateDashboard();
+                DataStore.updateTables();
+                
+                // 重置快速日期按钮
+                document.querySelectorAll('.quick-date-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                document.querySelector('.quick-date-btn[data-days="30"]').classList.add('active');
+                
+                UI.showNotification('时间范围已重置', 'info');
+            });
+            
+            // 快速日期按钮
+            document.querySelectorAll('.quick-date-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const days = this.dataset.days;
+                    const months = this.dataset.months;
+                    const endDate = new Date();
+                    let startDate = new Date();
+                    
+                    if (days) {
+                        startDate.setDate(endDate.getDate() - parseInt(days));
+                    } else if (months) {
+                        if (parseInt(months) === 1) {
+                            // 本月
+                            startDate = new Date(endDate.getFullYear(), endDate.getMonth(), 1);
+                        } else if (parseInt(months) === 2) {
+                            // 上月
+                            startDate = new Date(endDate.getFullYear(), endDate.getMonth() - 1, 1);
+                            endDate.setDate(0); // 上个月的最后一天
+                        }
+                    }
+                    
+                    document.getElementById('startDate').value = startDate.toISOString().split('T')[0];
+                    document.getElementById('endDate').value = endDate.toISOString().split('T')[0];
+                    
+                    DataStore.setDateRange(startDate.toISOString().split('T')[0], endDate.toISOString().split('T')[0]);
+                    DataStore.updateDashboard();
+                    DataStore.updateTables();
+                    
+                    // 更新快速日期按钮状态
+                    document.querySelectorAll('.quick-date-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    UI.showNotification('时间范围已更新', 'success');
+                });
+            });
+            
+            // 选项卡切换
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (!currentUser) {
+                        UI.showNotification('请先登录', 'error');
+                        return;
+                    }
+                    
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // 检查权限
+                    if (!PERMISSIONS[currentUser.role].canView.includes(tabId)) {
+                        UI.showNotification('您没有权限查看此模块', 'error');
+                        return;
+                    }
+                    
+                    // 更新活动选项卡
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // 显示对应内容
+                    document.querySelectorAll('.tab-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // 客户表单提交
+            document.getElementById('customerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!currentUser) {
+                    UI.showNotification('请先登录', 'error');
+                    return;
+                }
+                
+                if (!PERMISSIONS[currentUser.role].canEdit.includes('customer')) {
+                    UI.showNotification('您没有权限添加客户', 'error');
+                    return;
+                }
+                
+                const customer = {
+                    customerId: document.getElementById('customerId').value,
+                    customerName: document.getElementById('customerName').value,
+                    contactPerson: document.getElementById('contactPerson').value,
+                    contactPhone: document.getElementById('contactPhone').value,
+                    address: document.getElementById('address').value,
+                    statementDate: document.getElementById('statementDate').value,
+                    notes: document.getElementById('customerNotes').value
+                };
+                
+                DataStore.addCustomer(customer);
+                this.reset();
+                
+                // 自动生成客户编号
+                document.getElementById('customerId').value = DataStore.generateCustomerId();
+                
+                // 切换到客户列表
+                document.querySelector('.tab-btn[data-tab="customer"]').click();
+                UI.showNotification('客户添加成功', 'success');
+            });
+            
+            // 发货表单提交
+            document.getElementById('deliveryForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!currentUser) {
+                    UI.showNotification('请先登录', 'error');
+                    return;
+                }
+                
+                if (!PERMISSIONS[currentUser.role].canEdit.includes('delivery')) {
+                    UI.showNotification('您没有权限添加发货单', 'error');
+                    return;
+                }
+                
+                // 处理预设选项
+                let productModel = document.getElementById('productModel').value;
+                if (productModel === 'other') {
+                    productModel = document.getElementById('productModelOther').value;
+                    if (productModel) {
+                        PresetStore.addPreset('productModels', productModel);
+                    }
+                }
+                
+                let fromLocation = document.getElementById('fromLocation').value;
+                if (fromLocation === 'other') {
+                    fromLocation = document.getElementById('fromLocationOther').value;
+                    if (fromLocation) {
+                        PresetStore.addPreset('fromLocations', fromLocation);
+                    }
+                }
+                
+                let toLocation = document.getElementById('toLocation').value;
+                if (toLocation === 'other') {
+                    toLocation = document.getElementById('toLocationOther').value;
+                    if (toLocation) {
+                        PresetStore.addPreset('toLocations', toLocation);
+                    }
+                }
+                
+                let driver = document.getElementById('driver').value;
+                if (driver === 'other') {
+                    driver = document.getElementById('driverOther').value;
+                    if (driver) {
+                        PresetStore.addPreset('drivers', driver);
+                    }
+                }
+                
+                let plateNumber = document.getElementById('plateNumber').value;
+                if (plateNumber === 'other') {
+                    plateNumber = document.getElementById('plateNumberOther').value;
+                    if (plateNumber) {
+                        PresetStore.addPreset('plateNumbers', plateNumber);
+                    }
+                }
+                
+                // 自动计算货物金额
+                const price = parseFloat(document.getElementById('productPrice').value) || 0;
+                const quantity = parseFloat(document.getElementById('productQuantity').value) || 0;
+                const productAmount = price * quantity;
+                document.getElementById('productAmount').value = productAmount.toFixed(2);
+                
+                // 自动计算运费金额（运费单价 * 货物数量）
+                const shippingPrice = parseFloat(document.getElementById('shippingPrice').value) || 0;
+                const shippingAmount = shippingPrice * quantity;
+                document.getElementById('shippingAmount').value = shippingAmount.toFixed(2);
+                
+                const delivery = {
+                    orderId: document.getElementById('orderId').value,
+                    deliveryDate: document.getElementById('deliveryDate').value,
+                    customerName: document.getElementById('deliveryCustomer').value,
+                    productModel: productModel,
+                    fromLocation: fromLocation,
+                    toLocation: toLocation,
+                    productPrice: price,
+                    productQuantity: quantity,
+                    productAmount: productAmount,
+                    driver: driver,
+                    plateNumber: plateNumber,
+                    shippingPrice: shippingPrice,
+                    shippingAmount: shippingAmount,
+                    externalVehicle: document.getElementById('externalVehicle').value,
+                    notes: document.getElementById('deliveryNotes').value
+                };
+                
+                if (!delivery.customerName) {
+                    UI.showNotification('请选择客户', 'error');
+                    return;
+                }
+                
+                if (!delivery.productModel) {
+                    UI.showNotification('请输入产品型号', 'error');
+                    return;
+                }
+                
+                DataStore.addDelivery(delivery);
+                this.reset();
+                
+                // 重置日期为今天
+                document.getElementById('deliveryDate').value = today;
+                
+                // 重置预设选项下拉框
+                PresetStore.updatePresetSelects();
+                
+                // 自动生成订单编号
+                document.getElementById('orderId').value = DataStore.generateOrderId();
+                
+                // 切换到发货记录
+                document.querySelector('.tab-btn[data-tab="delivery"]').click();
+                UI.showNotification('发货单添加成功', 'success');
+            });
+            
+            // 回款表单提交
+            document.getElementById('paymentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!currentUser) {
+                    UI.showNotification('请先登录', 'error');
+                    return;
+                }
+                
+                if (!PERMISSIONS[currentUser.role].canEdit.includes('payment')) {
+                    UI.showNotification('您没有权限添加回款记录', 'error');
+                    return;
+                }
+                
+                const payment = {
+                    customerName: document.getElementById('paymentCustomer').value,
+                    paymentDate: document.getElementById('paymentDate').value,
+                    paymentAmount: parseFloat(document.getElementById('paymentAmount').value) || 0,
+                    paymentMethod: document.getElementById('paymentMethod').value,
+                    notes: document.getElementById('paymentNotes').value
+                };
+                
+                if (!payment.customerName) {
+                    UI.showNotification('请选择客户', 'error');
+                    return;
+                }
+                
+                DataStore.addPayment(payment);
+                this.reset();
+                
+                // 重置日期为今天
+                document.getElementById('paymentDate').value = today;
+                
+                // 切换到回款记录
+                document.querySelector('.tab-btn[data-tab="payment"]').click();
+                UI.showNotification('回款记录添加成功', 'success');
+            });
+            
+            // 付款表单提交
+            document.getElementById('expenseForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                if (!currentUser) {
+                    UI.showNotification('请先登录', 'error');
+                    return;
+                }
+                
+                if (!PERMISSIONS[currentUser.role].canEdit.includes('expense')) {
+                    UI.showNotification('您没有权限添加付款记录', 'error');
+                    return;
+                }
+                
+                const expense = {
+                    expenseTo: document.getElementById('expenseTo').value,
+                    expenseDate: document.getElementById('expenseDate').value,
+                    expenseAmount: parseFloat(document.getElementById('expenseAmount').value) || 0,
+                    expenseCategory: document.getElementById('expenseCategory').value,
+                    notes: document.getElementById('expenseNotes').value
+                };
+                
+                DataStore.addExpense(expense);
+                this.reset();
+                
+                // 重置日期为今天
+                document.getElementById('expenseDate').value = today;
+                
+                // 切换到付款记录
+                document.querySelector('.tab-btn[data-tab="expense"]').click();
+                UI.showNotification('付款记录添加成功', 'success');
+            });
+            
+            // 自动计算货物金额
+            document.getElementById('productPrice').addEventListener('input', function() {
+                const price = parseFloat(this.value) || 0;
+                const quantity = parseFloat(document.getElementById('productQuantity').value) || 0;
+                document.getElementById('productAmount').value = (price * quantity).toFixed(2);
+            });
+            
+            document.getElementById('productQuantity').addEventListener('input', function() {
+                const quantity = parseFloat(this.value) || 0;
+                const price = parseFloat(document.getElementById('productPrice').value) || 0;
+                document.getElementById('productAmount').value = (price * quantity).toFixed(2);
+                
+                // 同时更新运费金额
+                const shippingPrice = parseFloat(document.getElementById('shippingPrice').value) || 0;
+                document.getElementById('shippingAmount').value = (shippingPrice * quantity).toFixed(2);
+            });
+            
+            // 自动计算运费金额
+            document.getElementById('shippingPrice').addEventListener('input', function() {
+                const price = parseFloat(this.value) || 0;
+                const quantity = parseFloat(document.getElementById('productQuantity').value) || 0;
+                document.getElementById('shippingAmount').value = (price * quantity).toFixed(2);
+            });
+            
+            // 搜索功能
+            document.getElementById('searchCustomer').addEventListener('input', function() {
+                DataStore.updateCustomerTable();
+            });
+            
+            document.getElementById('searchDelivery').addEventListener('input', function() {
+                DataStore.updateDeliveryTable();
+            });
+            
+            document.getElementById('searchPayment').addEventListener('input', function() {
+                DataStore.updatePaymentTable();
+            });
+            
+            document.getElementById('searchExpense').addEventListener('input', function() {
+                DataStore.updateExpenseTable();
+            });
+            
+            // 刷新仪表盘
+            document.getElementById('refreshDashboard').addEventListener('click', function() {
+                DataStore.updateDashboard();
+                UI.showNotification('仪表盘数据已刷新', 'success');
+            });
+            
+            // 重置表单按钮
+            document.getElementById('resetCustomerForm').addEventListener('click', function() {
+                document.getElementById('customerForm').reset();
+                document.getElementById('customerId').value = DataStore.generateCustomerId();
+            });
+            
+            document.getElementById('resetDeliveryForm').addEventListener('click', function() {
+                document.getElementById('deliveryForm').reset();
+                document.getElementById('deliveryDate').value = today;
+                document.getElementById('orderId').value = DataStore.generateOrderId();
+                
+                // 重置预设选项下拉框
+                PresetStore.updatePresetSelects();
+            });
+            
+            document.getElementById('resetPaymentForm').addEventListener('click', function() {
+                document.getElementById('paymentForm').reset();
+                document.getElementById('paymentDate').value = today;
+            });
+            
+            document.getElementById('resetExpenseForm').addEventListener('click', function() {
+                document.getElementById('expenseForm').reset();
+                document.getElementById('expenseDate').value = today;
+            });
+            
+            // 查看详情功能
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('.view-detail')) {
+                    const button = e.target.closest('.view-detail');
+                    const type = button.getAttribute('data-type');
+                    const id = button.getAttribute('data-id');
+                    
+                    UI.showRecordDetail(type, id);
+                }
+            });
+            
+            // 关闭详情模态框
+            document.getElementById('closeDetailModal').addEventListener('click', function() {
+                document.getElementById('detailModal').classList.remove('show');
+            });
+            
+            document.getElementById('closeDetailBtn').addEventListener('click', function() {
+                document.getElementById('detailModal').classList.remove('show');
+            });
+            
+            // 保存详情修改
+            document.getElementById('saveDetailBtn').addEventListener('click', function() {
+                UI.saveRecordDetail();
+            });
+            
+            // 删除功能和标记发货功能（事件委托）
+            document.addEventListener('click', function(e) {
+                if (!currentUser) return;
+                
+                // 删除客户
+                if (e.target.closest('.delete-customer')) {
+                    const id = e.target.closest('.delete-customer').getAttribute('data-id');
+                    if (confirm('确定要删除这个客户吗？')) {
+                        DataStore.deleteCustomer(id);
+                        UI.showNotification('客户删除成功', 'success');
+                    }
+                }
+                
+                // 删除发货单
+                if (e.target.closest('.delete-delivery')) {
+                    const id = e.target.closest('.delete-delivery').getAttribute('data-id');
+                    if (confirm('确定要删除这个发货单吗？')) {
+                        DataStore.deleteDelivery(id);
+                        UI.showNotification('发货单删除成功', 'success');
+                    }
+                }
+                
+                // 标记已发货
+                if (e.target.closest('.mark-delivered')) {
+                    const id = e.target.closest('.mark-delivered').getAttribute('data-id');
+                    if (confirm('确定要标记为已发货吗？')) {
+                        DataStore.updateDeliveryStatus(id, '已发货');
+                        UI.showNotification('发货状态更新成功', 'success');
+                    }
+                }
+                
+                // 删除回款记录
+                if (e.target.closest('.delete-payment')) {
+                    const id = e.target.closest('.delete-payment').getAttribute('data-id');
+                    if (confirm('确定要删除这个回款记录吗？')) {
+                        DataStore.deletePayment(id);
+                        UI.showNotification('回款记录删除成功', 'success');
+                    }
+                }
+                
+                // 删除付款记录
+                if (e.target.closest('.delete-expense')) {
+                    const id = e.target.closest('.delete-expense').getAttribute('data-id');
+                    if (confirm('确定要删除这个付款记录吗？')) {
+                        DataStore.deleteExpense(id);
+                        UI.showNotification('付款记录删除成功', 'success');
+                    }
+                }
+            });
+            
+            console.log('ERP系统初始化完成');
+        });
+    </script>
+</body>
+</html>
