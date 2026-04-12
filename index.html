@@ -2,112 +2,227 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>汇润翔ERP系统</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <style>
         :root {
-            --primary-dark: #0a0a0a;
-            --primary-gold: #D4AF37;
-            --secondary-gold: #FFD700;
-            --light-bg: #1a1a1a;
-            --card-bg: #222222;
-            --text-light: #f5f5f5;
-            --text-gray: #aaaaaa;
-            --success: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --transition: all 0.3s ease;
+            --primary:        #2563eb;
+            --primary-light:  #3b82f6;
+            --primary-dark:   #1d4ed8;
+            --accent:         #0ea5e9;
+            --accent-light:   #e0f2fe;
+            --bg:             #f0f5ff;
+            --bg2:            #e8f0fe;
+            --card:           #ffffff;
+            --card-hover:     #fafcff;
+            --text:           #0f172a;
+            --text-muted:     #64748b;
+            --text-light:     #94a3b8;
+            --border:         rgba(37,99,235,0.12);
+            --border-strong:  rgba(37,99,235,0.25);
+            --success:        #10b981;
+            --warning:        #f59e0b;
+            --danger:         #ef4444;
+            --shadow-sm:      0 1px 3px rgba(37,99,235,0.08), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow:         0 4px 16px rgba(37,99,235,0.10), 0 2px 6px rgba(0,0,0,0.04);
+            --shadow-lg:      0 12px 40px rgba(37,99,235,0.15), 0 4px 12px rgba(0,0,0,0.06);
+            --shadow-xl:      0 24px 64px rgba(37,99,235,0.18), 0 8px 20px rgba(0,0,0,0.08);
+            --radius:         14px;
+            --radius-sm:      8px;
+            --radius-lg:      20px;
+            --transition:     all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            --gradient:       linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+            --gradient-soft:  linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        *, *::before, *::after {
+            margin: 0; padding: 0; box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--primary-dark);
-            color: var(--text-light);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.6;
             min-height: 100vh;
+            font-size: 15px;
+            overflow-x: hidden;
         }
 
+        /* ─── SCROLLBAR ─────────────────────────────── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(37,99,235,0.25); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* ─── PAGE ENTER ANIMATION ──────────────────── */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; } to { opacity: 1; }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        @keyframes shimmer {
+            0%   { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        @keyframes pulse-ring {
+            0%   { transform: scale(0.8); opacity: 1; }
+            100% { transform: scale(2.4); opacity: 0; }
+        }
+        @keyframes float {
+            0%,100% { transform: translateY(0px); }
+            50%      { transform: translateY(-12px); }
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes gradient-shift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+        @keyframes slide-in-right {
+            from { transform: translateX(120%); opacity: 0; }
+            to   { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes calendarIn {
+            from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ─── CONTAINER ──────────────────────────────── */
         .container {
             max-width: 1400px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        /* 登录页面 */
+        /* ═══════════════════════════════════════════════
+           LOGIN PAGE
+        ═══════════════════════════════════════════════ */
         .login-container {
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            background: linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(26,26,26,0.95) 100%);
+            background: var(--gradient);
+            background-size: 400% 400%;
+            animation: gradient-shift 8s ease infinite;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
         }
 
+        .login-container::before {
+            content: '';
+            position: absolute; inset: 0;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(14,165,233,0.25) 0%, transparent 50%);
+        }
+
+        /* floating blobs */
+        .login-blob {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            animation: float 6s ease-in-out infinite;
+        }
+        .login-blob:nth-child(1) { width: 200px; height: 200px; top: 10%; left: 5%; animation-delay: 0s; }
+        .login-blob:nth-child(2) { width: 140px; height: 140px; top: 60%; right: 8%; animation-delay: 2s; }
+        .login-blob:nth-child(3) { width: 90px; height: 90px; bottom: 15%; left: 20%; animation-delay: 4s; }
+
         .login-box {
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 2.5rem;
+            background: rgba(255,255,255,0.97);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: clamp(1.8rem, 5vw, 3rem);
             width: 100%;
-            max-width: 420px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            max-width: 440px;
+            box-shadow: var(--shadow-xl), 0 0 0 1px rgba(255,255,255,0.5);
+            position: relative;
+            z-index: 1;
+            animation: scaleIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .login-logo {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 2.2rem;
         }
 
         .login-logo .logo-icon {
-            color: var(--primary-gold);
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 72px; height: 72px;
+            border-radius: 22px;
+            background: var(--gradient);
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 8px 24px rgba(37,99,235,0.35);
+            animation: float 4s ease-in-out infinite;
         }
 
         .login-logo .logo-text {
-            font-size: 2rem;
-            font-weight: 700;
-            background: linear-gradient(90deg, var(--primary-gold), var(--secondary-gold));
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: var(--gradient);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
         }
 
-        .login-form .form-group {
-            margin-bottom: 1.5rem;
+        .login-logo .logo-sub {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 4px;
         }
+
+        .login-form .form-group { margin-bottom: 1.3rem; }
 
         .login-form .form-label {
             display: block;
             margin-bottom: 0.5rem;
-            font-weight: 500;
-            color: var(--text-gray);
+            font-weight: 600;
+            font-size: 0.88rem;
+            color: var(--text);
+            letter-spacing: 0.3px;
         }
 
         .login-form .form-control {
             width: 100%;
-            padding: 14px 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            color: var(--text-light);
-            font-size: 1rem;
+            padding: 13px 16px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-size: 0.97rem;
+            font-family: inherit;
             transition: var(--transition);
         }
 
         .login-form .form-control:focus {
             outline: none;
-            border-color: var(--primary-gold);
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.08);
         }
 
         .role-selector {
@@ -118,228 +233,301 @@
         }
 
         .role-option {
-            padding: 12px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
+            padding: 14px 10px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
             text-align: center;
             cursor: pointer;
             transition: var(--transition);
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--text-muted);
         }
 
+        .role-option i { display: block; font-size: 1.3rem; margin-bottom: 6px; }
+
         .role-option:hover {
-            background: rgba(212, 175, 55, 0.1);
-            border-color: var(--primary-gold);
+            border-color: var(--primary-light);
+            background: var(--accent-light);
+            color: var(--primary);
+            transform: translateY(-2px);
         }
 
         .role-option.active {
-            background: rgba(212, 175, 55, 0.2);
-            border-color: var(--primary-gold);
-            color: var(--primary-gold);
+            background: var(--gradient);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 6px 20px rgba(37,99,235,0.3);
+            transform: translateY(-2px);
         }
 
         .login-btn {
             width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
+            padding: 15px;
+            background: var(--gradient);
             border: none;
-            border-radius: 8px;
-            color: var(--primary-dark);
-            font-weight: 600;
+            border-radius: 12px;
+            color: white;
+            font-weight: 700;
             font-size: 1rem;
             cursor: pointer;
             transition: var(--transition);
-            margin-top: 1rem;
+            margin-top: 0.5rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(37,99,235,0.3);
         }
 
         .login-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+            box-shadow: 0 10px 30px rgba(37,99,235,0.4);
         }
 
-        /* 主系统 */
-        .main-system {
-            display: none;
+        .login-btn:active { transform: translateY(0); }
+
+        /* ─── RIPPLE ─────────────────────────────────── */
+        .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            transform: scale(0);
+            animation: ripple 0.6s linear;
+            pointer-events: none;
         }
 
-        /* 头部样式 */
+        /* ═══════════════════════════════════════════════
+           MAIN SYSTEM
+        ═══════════════════════════════════════════════ */
+        .main-system { display: none; animation: fadeIn 0.4s ease; }
+
+        /* ─── HEADER ─────────────────────────────────── */
         header {
-            background: linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(26,26,26,0.95) 100%);
-            padding: 1.2rem 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 0;
             position: sticky;
             top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            z-index: 200;
+            border-bottom: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
         }
 
-        .header-content {
+        .header-inner {
+            height: 64px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            max-width: 1400px;
+            margin: 0 auto;
         }
 
         .logo {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
+            text-decoration: none;
         }
 
-        .logo-icon {
-            color: var(--primary-gold);
-            font-size: 1.8rem;
+        .logo-icon-wrap {
+            width: 36px; height: 36px;
+            border-radius: 10px;
+            background: var(--gradient);
+            display: flex; align-items: center; justify-content: center;
+            color: white;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.3);
         }
 
         .logo-text {
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: linear-gradient(90deg, var(--primary-gold), var(--secondary-gold));
+            font-size: 1.25rem;
+            font-weight: 800;
+            background: var(--gradient);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            letter-spacing: 1px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
         }
 
         .user-info {
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 10px;
         }
 
-        .user-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-            color: var(--primary-dark);
-        }
-
-        .user-details {
-            text-align: right;
-        }
+        .user-details { text-align: right; line-height: 1.3; }
 
         .user-name {
-            font-weight: 600;
-            color: var(--text-light);
+            font-weight: 700;
+            font-size: 0.92rem;
+            color: var(--text);
         }
 
         .user-role {
-            font-size: 0.85rem;
-            color: var(--primary-gold);
+            font-size: 0.78rem;
+            color: var(--primary);
+            font-weight: 500;
         }
 
-        /* 设置按钮 */
+        .user-avatar {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 0.95rem;
+            box-shadow: 0 3px 10px rgba(37,99,235,0.3);
+            flex-shrink: 0;
+        }
+
         .settings-btn {
-            background: none;
-            border: none;
-            color: var(--text-gray);
-            font-size: 1.2rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 1.05rem;
             cursor: pointer;
             padding: 8px;
-            border-radius: 50%;
+            border-radius: 10px;
             transition: var(--transition);
+            width: 38px; height: 38px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
         }
 
         .settings-btn:hover {
-            color: var(--primary-gold);
-            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary);
+            background: var(--accent-light);
+            border-color: var(--primary);
         }
 
-        /* 设置下拉菜单 */
+        /* ─── DROPDOWN ───────────────────────────────── */
         .settings-dropdown {
             position: absolute;
-            top: 70px;
+            top: 68px;
             right: 20px;
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 1rem;
+            background: white;
+            border-radius: var(--radius);
+            padding: 8px;
             min-width: 200px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
             display: none;
             z-index: 1000;
+            animation: calendarIn 0.2s ease;
         }
 
-        .settings-dropdown.show {
-            display: block;
-        }
+        .settings-dropdown.show { display: block; }
 
         .dropdown-item {
             display: flex;
             align-items: center;
             gap: 10px;
-            padding: 10px;
-            color: var(--text-light);
+            padding: 10px 12px;
+            color: var(--text);
             text-decoration: none;
-            border-radius: 6px;
+            border-radius: var(--radius-sm);
             transition: var(--transition);
             cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
         }
+
+        .dropdown-item i { color: var(--primary); width: 16px; text-align: center; }
 
         .dropdown-item:hover {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--primary-gold);
+            background: var(--accent-light);
+            color: var(--primary);
         }
 
-        /* 导航样式 */
+        .dropdown-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 6px 0;
+        }
+
+        /* ─── NAV TABS ───────────────────────────────── */
         .nav-tabs {
             display: flex;
-            gap: 5px;
-            background: var(--light-bg);
-            border-radius: 12px;
+            gap: 4px;
+            background: white;
+            border-radius: var(--radius);
             padding: 5px;
-            margin: 1.5rem 0;
+            margin: 1.2rem 0;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
         }
 
+        .nav-tabs::-webkit-scrollbar { display: none; }
+
         .tab-btn {
-            padding: 12px 24px;
+            padding: 10px 18px;
             border: none;
             background: transparent;
-            color: var(--text-gray);
+            color: var(--text-muted);
             font-weight: 500;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
             transition: var(--transition);
             display: flex;
             align-items: center;
-            gap: 8px;
-            font-size: 0.95rem;
+            gap: 7px;
+            font-size: 0.88rem;
+            white-space: nowrap;
+            font-family: inherit;
+            flex-shrink: 0;
         }
 
         .tab-btn:hover {
-            color: var(--text-light);
-            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary);
+            background: var(--accent-light);
         }
 
         .tab-btn.active {
-            background: var(--primary-gold);
-            color: var(--primary-dark);
+            background: var(--gradient);
+            color: white;
             font-weight: 600;
-            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 4px 14px rgba(37,99,235,0.3);
         }
 
-        /* 内容区域 */
-        .tab-content {
-            display: none;
-        }
+        /* ─── CONTENT AREA ───────────────────────────── */
+        .tab-content { display: none; animation: fadeInUp 0.35s ease; }
+        .tab-content.active { display: block; }
 
-        .tab-content.active {
-            display: block;
-        }
-
-        /* 卡片样式 */
+        /* ─── CARD ───────────────────────────────────── */
         .card {
-            background: var(--card-bg);
-            border-radius: 16px;
-            padding: 1.5rem;
+            background: var(--card);
+            border-radius: var(--radius-lg);
+            padding: clamp(1rem, 3vw, 1.8rem);
             margin-bottom: 1.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
         }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .card:hover { box-shadow: var(--shadow-lg); }
+        .card:hover::before { opacity: 1; }
 
         .card-header {
             display: flex;
@@ -347,300 +535,161 @@
             align-items: center;
             margin-bottom: 1.5rem;
             padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 0.75rem;
         }
 
         .card-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--text-light);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
         }
 
         .card-title i {
-            color: var(--primary-gold);
-        }
-
-        /* 表单样式 */
-        .form-group {
-            margin-bottom: 1.2rem;
-        }
-
-        .form-label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-            color: var(--text-gray);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--primary);
+            width: 32px; height: 32px;
+            background: var(--accent-light);
             border-radius: 8px;
-            color: var(--text-light);
-            font-size: 1rem;
-            transition: var(--transition);
-        }
-
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-gold);
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
-        }
-
-        .form-row {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 1.2rem;
-        }
-
-        .form-row .form-group {
-            flex: 1;
-            margin-bottom: 0;
-        }
-
-        /* 智能下拉选择框 */
-        .smart-select-container {
-            position: relative;
-        }
-
-        .smart-select-input {
-            width: 100%;
-            padding: 12px 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            color: var(--text-light);
-            font-size: 1rem;
-            transition: var(--transition);
-        }
-
-        .smart-select-input:focus {
-            outline: none;
-            border-color: var(--primary-gold);
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
-        }
-
-        .smart-select-dropdown {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            right: 0;
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 8px;
-            max-height: 200px;
-            overflow-y: auto;
-            z-index: 1000;
-            display: none;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-        }
-
-        .smart-select-dropdown.show {
-            display: block;
-        }
-
-        .smart-option {
-            padding: 10px 16px;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .smart-option:hover {
-            background: rgba(212, 175, 55, 0.1);
-            color: var(--primary-gold);
-        }
-
-        .smart-option.other-option {
-            color: var(--primary-gold);
-            font-style: italic;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .other-input-container {
-            display: none;
-            margin-top: 10px;
-        }
-
-        .other-input-container.show {
-            display: block;
-        }
-
-        /* 按钮样式 */
-        .btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            cursor: pointer;
-            transition: var(--transition);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            font-size: 0.9rem;
+            flex-shrink: 0;
         }
 
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-gold), var(--secondary-gold));
-            color: var(--primary-dark);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(212, 175, 55, 0.4);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.1);
-            color: var(--text-light);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-success {
-            background: var(--success);
-            color: white;
-        }
-
-        .btn-danger {
-            background: var(--danger);
-            color: white;
-        }
-
-        .btn-warning {
-            background: var(--warning);
-            color: var(--primary-dark);
-        }
-
-        .btn-sm {
-            padding: 8px 16px;
-            font-size: 0.85rem;
-        }
-
-        /* 表格样式 */
-        .table-container {
-            overflow-x: auto;
-            border-radius: 12px;
-            margin-top: 1.5rem;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 800px;
-        }
-
-        th {
-            background: rgba(212, 175, 55, 0.1);
-            color: var(--primary-gold);
-            font-weight: 600;
-            text-align: left;
-            padding: 1rem;
-            border-bottom: 2px solid rgba(212, 175, 55, 0.2);
-        }
-
-        td {
-            padding: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        tr:hover td {
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        /* 仪表盘样式 */
+        /* ─── DASHBOARD STATS ────────────────────────── */
         .dashboard-stats {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
         }
 
         .stat-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            border-left: 4px solid var(--primary-gold);
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.4rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            bottom: -20px; right: -20px;
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: var(--gradient-soft);
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-strong);
+        }
+
+        .stat-card:hover::after { transform: scale(1.5); }
+
+        .stat-card:nth-child(1) .stat-value { background: linear-gradient(135deg,#2563eb,#0ea5e9); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        .stat-card:nth-child(2) .stat-value { background: linear-gradient(135deg,#10b981,#34d399); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        .stat-card:nth-child(3) .stat-value { background: linear-gradient(135deg,#f59e0b,#fbbf24); -webkit-background-clip:text; background-clip:text; color:transparent; }
+        .stat-card:nth-child(4) .stat-value { background: linear-gradient(135deg,#8b5cf6,#a78bfa); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+        .stat-label {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .stat-value {
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: var(--primary-gold);
-            line-height: 1;
-            margin: 0.5rem 0;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.1;
+            margin: 0.5rem 0 0.3rem;
         }
 
-        .stat-label {
-            color: var(--text-gray);
-            font-size: 0.9rem;
-        }
-
-        /* 数据分析样式 */
+        /* ─── ANALYSIS CARDS ─────────────────────────── */
         .analysis-cards {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
         }
 
         .analysis-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 1.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 1.4rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
         }
+
+        .analysis-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 
         .analysis-title {
-            font-size: 1.1rem;
+            font-size: 0.88rem;
             font-weight: 600;
-            color: var(--primary-gold);
-            margin-bottom: 1rem;
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
+        .analysis-title i { color: var(--primary); }
+
         .analysis-value {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--text-light);
-            margin: 0.5rem 0;
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--text);
+            margin: 0.4rem 0;
+            line-height: 1;
         }
 
         .analysis-change {
-            font-size: 0.9rem;
-            color: var(--text-gray);
+            font-size: 0.85rem;
+            color: var(--text-muted);
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
+            margin-bottom: 4px;
         }
 
-        .analysis-change.positive {
-            color: var(--success);
-        }
+        .analysis-change.positive { color: var(--success); }
+        .analysis-change.negative { color: var(--danger); }
 
-        .analysis-change.negative {
-            color: var(--danger);
-        }
-
-        /* 时间范围选择器 */
+        /* ─── DATE RANGE SELECTOR ────────────────────── */
         .date-range-selector {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
+            background: var(--gradient-soft);
+            border-radius: var(--radius);
+            padding: 1.4rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .date-range-selector h3 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .date-range-row {
@@ -652,331 +701,1333 @@
 
         .date-range-group {
             flex: 1;
-            min-width: 200px;
+            min-width: 160px;
         }
 
         .quick-date-buttons {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             margin-top: 1rem;
+            flex-wrap: wrap;
         }
 
         .quick-date-btn {
-            padding: 8px 16px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 6px;
-            color: var(--text-gray);
+            padding: 7px 16px;
+            background: white;
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            color: var(--text-muted);
             cursor: pointer;
             transition: var(--transition);
+            font-size: 0.82rem;
+            font-weight: 500;
+            font-family: inherit;
         }
 
         .quick-date-btn:hover {
-            background: rgba(212, 175, 55, 0.1);
-            color: var(--primary-gold);
+            background: var(--accent-light);
+            color: var(--primary);
+            border-color: var(--primary-light);
         }
 
         .quick-date-btn.active {
-            background: rgba(212, 175, 55, 0.2);
-            color: var(--primary-gold);
-            border-color: var(--primary-gold);
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 3px 10px rgba(37,99,235,0.25);
         }
 
-        /* 通知样式 */
+        /* ─── FORM ELEMENTS ──────────────────────────── */
+        .form-group { margin-bottom: 1.1rem; }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.45rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text);
+            letter-spacing: 0.2px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-size: 0.93rem;
+            font-family: inherit;
+            transition: var(--transition);
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.08);
+        }
+
+        .form-control:read-only {
+            background: var(--bg2);
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 0;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+            min-width: 0;
+            margin-bottom: 1.1rem;
+        }
+
+        textarea.form-control { resize: vertical; min-height: 70px; }
+
+        /* ─── SELECT ─────────────────────────────────── */
+        select.form-control, select {
+            width: 100%;
+            padding: 11px 40px 11px 14px;
+            background-color: var(--bg);
+            color: var(--text);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.93rem;
+            font-family: inherit;
+            cursor: pointer;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 14px;
+            transition: var(--transition);
+        }
+
+        select.form-control:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.08);
+        }
+
+        select option { background: white; color: var(--text); }
+
+        /* ─── SMART SELECT ───────────────────────────── */
+        .smart-select-container { position: relative; }
+
+        .smart-select-input {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-size: 0.93rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .smart-select-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.08);
+        }
+
+        .smart-select-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0; right: 0;
+            background: white;
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            max-height: 220px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: var(--shadow-lg);
+            animation: calendarIn 0.15s ease;
+        }
+
+        .smart-select-dropdown.show { display: block; }
+
+        .smart-option {
+            padding: 10px 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .smart-option:hover {
+            background: var(--accent-light);
+            color: var(--primary);
+        }
+
+        .smart-option.other-option {
+            color: var(--primary);
+            font-style: italic;
+            border-top: 1px solid var(--border);
+        }
+
+        .other-input-container { display: none; margin-top: 8px; }
+        .other-input-container.show { display: block; }
+
+        /* ─── BUTTONS ────────────────────────────────── */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            font-family: inherit;
+            letter-spacing: 0.2px;
+            position: relative;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .btn:active { transform: scale(0.97); }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37,99,235,0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--text);
+            border: 1.5px solid var(--border-strong);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg);
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg,#10b981,#34d399);
+            color: white;
+            box-shadow: 0 4px 14px rgba(16,185,129,0.3);
+        }
+
+        .btn-success:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(16,185,129,0.4); }
+
+        .btn-danger {
+            background: linear-gradient(135deg,#ef4444,#f87171);
+            color: white;
+            box-shadow: 0 4px 14px rgba(239,68,68,0.25);
+        }
+
+        .btn-danger:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(239,68,68,0.35); }
+
+        .btn-warning {
+            background: linear-gradient(135deg,#f59e0b,#fbbf24);
+            color: white;
+            box-shadow: 0 4px 14px rgba(245,158,11,0.25);
+        }
+
+        .btn-warning:hover { transform: translateY(-2px); }
+
+        .btn-sm { padding: 7px 14px; font-size: 0.82rem; border-radius: 8px; gap: 5px; }
+
+        /* ─── TABLE ──────────────────────────────────── */
+        .table-container {
+            overflow-x: auto;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+            min-width: 500px;
+        }
+
+        thead { background: linear-gradient(135deg, #eff6ff, #e0f2fe); }
+
+        th {
+            padding: 12px 14px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 11px 14px;
+            border-bottom: 1px solid rgba(37,99,235,0.06);
+            color: var(--text);
+            vertical-align: middle;
+        }
+
+        tr:last-child td { border-bottom: none; }
+
+        tbody tr {
+            transition: var(--transition);
+        }
+
+        tbody tr:hover {
+            background: var(--accent-light);
+        }
+
+        /* ─── STATUS BADGES ──────────────────────────── */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-success { background: rgba(16,185,129,0.12); color: #059669; }
+        .badge-warning { background: rgba(245,158,11,0.12); color: #d97706; }
+        .badge-danger  { background: rgba(239,68,68,0.12);  color: #dc2626; }
+
+        /* ─── NOTIFICATION ───────────────────────────── */
         .notification {
             position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background: var(--card-bg);
-            border-left: 4px solid var(--primary-gold);
-            padding: 1rem 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-            z-index: 1000;
-            transform: translateX(120%);
-            transition: transform 0.4s ease;
-            max-width: 400px;
+            bottom: 24px;
+            right: 24px;
+            background: white;
+            border-radius: 14px;
+            padding: 14px 20px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border);
+            z-index: 9000;
+            transform: translateX(calc(100% + 40px));
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            max-width: 380px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 500;
         }
 
         .notification.show {
             transform: translateX(0);
         }
 
-        /* 模态框样式 */
+        .notification.success { border-left: 4px solid var(--success); }
+        .notification.error   { border-left: 4px solid var(--danger); }
+        .notification.warning { border-left: 4px solid var(--warning); }
+        .notification.info    { border-left: 4px solid var(--primary); }
+
+        /* ─── MODAL ──────────────────────────────────── */
         .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.7);
-            display: flex;
+            position: fixed; inset: 0;
+            background: rgba(15,23,42,0.5);
+            backdrop-filter: blur(4px);
+            display: none;
             justify-content: center;
             align-items: center;
-            z-index: 2000;
-            display: none;
+            z-index: 5000;
+            padding: 20px;
         }
 
-        .modal-overlay.show {
-            display: flex;
+        .modal-overlay.show { display: flex; }
+
+        .modal {
+            background: white;
+            border-radius: 22px;
+            padding: clamp(1.2rem, 4vw, 2rem);
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border);
+            animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
-      /* 修改 modal 样式 */
-.modal {
-    background: var(--card-bg);
-    border-radius: 16px;
-    padding: 2rem;
-    width: 90%;
-    max-width: 500px;
-    max-height: 85vh; /* 添加最大高度 */
-    overflow-y: auto; /* 添加滚动条 */
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-    border: 1px solid rgba(212, 175, 55, 0.2);
-}
+        .modal-wide { max-width: 780px; }
 
-/* 修改 modal-wide 样式 */
-.modal-wide {
-    max-width: 800px;
-    max-height: 85vh; /* 添加最大高度 */
-    overflow-y: auto; /* 添加滚动条 */
-}
-
-/* 修改 detail-modal 的内容区域样式 */
-#detailContent {
-    max-height: 60vh; /* 限制内容高度 */
-    overflow-y: auto; /* 添加滚动条 */
-    padding-right: 5px; /* 给滚动条留出空间 */
-}
         .modal-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 1.5rem;
             padding-bottom: 1rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid var(--border);
         }
 
         .modal-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--text-light);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
+
+        .modal-title i { color: var(--primary); }
 
         .close-modal {
-            background: none;
-            border: none;
-            color: var(--text-gray);
-            font-size: 1.5rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 1.1rem;
             cursor: pointer;
-            padding: 5px;
-            border-radius: 50%;
+            padding: 6px;
+            border-radius: 8px;
             transition: var(--transition);
+            width: 32px; height: 32px;
+            display: flex; align-items: center; justify-content: center;
         }
 
-        .close-modal:hover {
-            color: var(--primary-gold);
-            background: rgba(255, 255, 255, 0.05);
+        .close-modal:hover { background: var(--danger); color: white; border-color: var(--danger); }
+
+        #detailContent {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 4px;
         }
 
-       /* 修改预设选项管理的内容区域 */
-.preset-categories {
-    max-height: 60vh; /* 限制内容高度 */
-    overflow-y: auto; /* 添加滚动条 */
-    padding-right: 5px; /* 给滚动条留出空间 */
-}
-
-/* 为滚动条添加自定义样式 */
-#detailContent::-webkit-scrollbar,
-.preset-categories::-webkit-scrollbar,
-.modal::-webkit-scrollbar {
-    width: 8px;
-}
-
-#detailContent::-webkit-scrollbar-track,
-.preset-categories::-webkit-scrollbar-track,
-.modal::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 4px;
-}
-
-#detailContent::-webkit-scrollbar-thumb,
-.preset-categories::-webkit-scrollbar-thumb,
-.modal::-webkit-scrollbar-thumb {
-    background: var(--primary-gold);
-    border-radius: 4px;
-}
+        .preset-categories {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
 
         .preset-category {
-            background: rgba(255, 255, 255, 0.03);
-            border-radius: 12px;
-            padding: 1.5rem;
+            background: var(--bg);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
         }
 
         .preset-category-title {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--primary-gold);
-            margin-bottom: 1rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .preset-item-count {
-            background: rgba(212, 175, 55, 0.2);
-            color: var(--primary-gold);
-            padding: 4px 12px;
+            background: var(--accent-light);
+            color: var(--primary);
+            padding: 3px 10px;
             border-radius: 20px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
+            font-weight: 600;
         }
 
         .preset-items {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-top: 1rem;
+            margin-top: 0.8rem;
         }
 
         .preset-item {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 6px 12px;
+            background: white;
+            padding: 5px 10px;
             border-radius: 6px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 7px;
+            border: 1px solid var(--border);
+            color: var(--text);
         }
 
         .preset-item .delete-preset {
             background: none;
             border: none;
-            color: var(--text-gray);
+            color: var(--text-light);
             cursor: pointer;
             padding: 2px;
             border-radius: 4px;
             transition: var(--transition);
+            display: flex; align-items: center;
         }
 
-        .preset-item .delete-preset:hover {
-            color: var(--danger);
-            background: rgba(239, 68, 68, 0.1);
-        }
+        .preset-item .delete-preset:hover { color: var(--danger); }
 
         .add-preset-form {
             display: flex;
+            gap: 8px;
+            margin-top: 0.8rem;
+        }
+
+        .add-preset-form input { flex: 1; }
+
+        /* ─── CUSTOM DATE PICKER ─────────────────────── */
+        .datepicker-wrapper {
+            position: relative;
+            display: block;
+        }
+
+        .datepicker-input-wrap {
+            position: relative;
+        }
+
+        .datepicker-input-wrap .form-control {
+            padding-right: 40px;
+            cursor: pointer;
+            caret-color: transparent;
+        }
+
+        .datepicker-input-wrap .calendar-icon {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            pointer-events: none;
+            font-size: 0.95rem;
+        }
+
+        .datepicker-popup {
+            position: absolute;
+            top: calc(100% + 6px);
+            left: 0;
+            z-index: 8000;
+            background: white;
+            border-radius: 18px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border);
+            width: 310px;
+            padding: 16px;
+            display: none;
+            animation: calendarIn 0.2s ease;
+            user-select: none;
+        }
+
+        .datepicker-popup.open { display: block; }
+
+        /* on mobile, center it */
+        @media (max-width: 480px) {
+            .datepicker-popup {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 300px;
+                z-index: 9999;
+                animation: scaleIn 0.25s ease;
+            }
+            .datepicker-popup.open { display: block; }
+        }
+
+        .dp-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 7999;
+            background: transparent;
+        }
+
+        .dp-overlay.open { display: block; }
+
+        .dp-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .dp-nav-btn {
+            width: 32px; height: 32px;
+            border: none;
+            background: var(--bg);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary);
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .dp-nav-btn:hover { background: var(--accent-light); }
+
+        .dp-month-year {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text);
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex; align-items: center; gap: 5px;
+        }
+
+        .dp-month-year:hover { background: var(--accent-light); color: var(--primary); }
+
+        .dp-weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            margin-bottom: 6px;
+        }
+
+        .dp-weekday {
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            padding: 4px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .dp-weekday.weekend { color: var(--danger); }
+
+        .dp-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+        }
+
+        .dp-day {
+            aspect-ratio: 1;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            background: none;
+            color: var(--text);
+            font-family: inherit;
+        }
+
+        .dp-day:hover:not(.dp-empty):not(.dp-selected) {
+            background: var(--accent-light);
+            color: var(--primary);
+        }
+
+        .dp-day.dp-empty { cursor: default; pointer-events: none; }
+
+        .dp-day.dp-today:not(.dp-selected) {
+            background: var(--bg2);
+            color: var(--primary);
+            font-weight: 700;
+            border: 2px solid var(--primary-light);
+        }
+
+        .dp-day.dp-weekend:not(.dp-selected) { color: var(--danger); }
+
+        .dp-day.dp-selected {
+            background: var(--gradient);
+            color: white;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+            transform: scale(1.08);
+        }
+
+        .dp-day.dp-other-month { color: var(--text-light); }
+
+        .dp-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            gap: 8px;
+        }
+
+        .dp-today-btn {
+            background: var(--accent-light);
+            border: none;
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .dp-today-btn:hover { background: var(--primary); color: white; }
+
+        .dp-clear-btn {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .dp-clear-btn:hover { background: var(--danger); color: white; border-color: var(--danger); }
+
+        /* Month/Year picker overlay */
+        .dp-my-picker {
+            position: absolute;
+            inset: 0;
+            background: white;
+            border-radius: 16px;
+            padding: 14px;
+            display: none;
+            flex-direction: column;
             gap: 10px;
-            margin-top: 1rem;
+            z-index: 1;
         }
 
-        .add-preset-form input {
-            flex: 1;
+        .dp-my-picker.open { display: flex; }
+
+        .dp-my-picker h4 {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        /* 响应式设计 */
+        .dp-months-grid, .dp-years-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+        }
+
+        .dp-years-grid { grid-template-columns: repeat(3, 1fr); }
+
+        .dp-my-btn {
+            padding: 8px 4px;
+            border: none;
+            background: var(--bg);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text);
+            font-family: inherit;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .dp-my-btn:hover { background: var(--accent-light); color: var(--primary); }
+        .dp-my-btn.active { background: var(--gradient); color: white; }
+
+        .dp-my-close {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 0.82rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: inherit;
+            align-self: flex-start;
+        }
+
+        .dp-my-close:hover { color: var(--primary); background: var(--bg); }
+
+        /* ─── MOBILE RESPONSIVE ──────────────────────── */
         @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                gap: 1rem;
-                text-align: center;
-            }
-            
+            body { font-size: 14px; }
+
+            .header-inner { height: 56px; padding: 0 12px; }
+
+            .user-details { display: none; }
+
+            .logo-text { font-size: 1.1rem; }
+
+            .container { padding: 0 12px; }
+
             .nav-tabs {
-                flex-wrap: wrap;
+                margin: 0.8rem 0;
+                padding: 4px;
+                border-radius: 12px;
             }
-            
+
             .tab-btn {
-                flex: 1;
-                min-width: 120px;
-                justify-content: center;
+                padding: 8px 12px;
+                font-size: 0.8rem;
+                gap: 5px;
             }
-            
-            .form-row {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            
+
+            .tab-btn span { display: none; }
+
+            .card { padding: 1rem; border-radius: 14px; }
+
+            .card-header { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+
             .dashboard-stats {
-                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.8rem;
             }
-            
+
+            .stat-card { padding: 1rem; }
+
+            .stat-value { font-size: 1.4rem; }
+
             .analysis-cards {
                 grid-template-columns: 1fr;
+                gap: 0.8rem;
             }
-            
-            .preset-categories {
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .form-row .form-group { margin-bottom: 1.1rem; }
+
+            .date-range-row { flex-direction: column; }
+
+            .date-range-group { min-width: 100%; }
+
+            .quick-date-buttons { gap: 6px; }
+
+            .quick-date-btn { padding: 6px 12px; font-size: 0.78rem; }
+
+            .btn { padding: 10px 14px; font-size: 0.85rem; }
+
+            .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+            table { font-size: 0.82rem; }
+
+            th, td { padding: 9px 10px; }
+
+            .notification { bottom: 12px; right: 12px; left: 12px; max-width: none; }
+
+            .modal { border-radius: 18px; padding: 1.2rem; }
+
+            .settings-dropdown { right: 12px; }
+
+            .datepicker-popup { width: 288px; }
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stat-value { font-size: 1.2rem; }
+            .card-header .btn { font-size: 0.78rem; padding: 8px 10px; }
+        }
+
+        /* ─── HELPERS ────────────────────────────────── */
+        .text-success { color: var(--success) !important; }
+        .text-danger  { color: var(--danger)  !important; }
+        .text-warning { color: var(--warning) !important; }
+        .text-primary { color: var(--primary) !important; }
+        .text-muted   { color: var(--text-muted) !important; }
+
+        /* Loading spinner */
+        .spinner {
+            width: 20px; height: 20px;
+            border: 2.5px solid rgba(37,99,235,0.2);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+        }
+
+        /* ─── ANIMATED ENTRY FOR CARDS ───────────────── */
+        .card { animation: fadeInUp 0.4s ease both; }
+        .card:nth-child(1) { animation-delay: 0.05s; }
+        .card:nth-child(2) { animation-delay: 0.10s; }
+        .card:nth-child(3) { animation-delay: 0.15s; }
+
+        .stat-card { animation: fadeInUp 0.4s ease both; }
+        .stat-card:nth-child(1) { animation-delay: 0.05s; }
+        .stat-card:nth-child(2) { animation-delay: 0.10s; }
+        .stat-card:nth-child(3) { animation-delay: 0.15s; }
+        .stat-card:nth-child(4) { animation-delay: 0.20s; }
+
+        tbody tr { animation: fadeInUp 0.3s ease both; }
+
+        /* ═══════════════════════════════════════════════
+           SETTLEMENT DASHBOARD
+        ═══════════════════════════════════════════════ */
+
+        /* Search bar */
+        .settlement-search-bar {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .settlement-search-wrap {
+            flex: 1;
+            min-width: 220px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .settlement-search-icon {
+            position: absolute;
+            left: 14px;
+            color: var(--primary);
+            font-size: 1rem;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .settlement-search-input {
+            width: 100%;
+            padding: 13px 44px 13px 44px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            color: var(--text);
+            font-size: 1rem;
+            font-family: inherit;
+            font-weight: 500;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .settlement-search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.10), var(--shadow);
+        }
+
+        .settlement-clear-btn {
+            position: absolute;
+            right: 12px;
+            background: var(--bg);
+            border: none;
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .settlement-clear-btn:hover { background: var(--danger); color: white; }
+
+        .settlement-actions { display: flex; gap: 8px; }
+
+        /* Empty state */
+        .settlement-empty {
+            text-align: center;
+            padding: 5rem 2rem;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .settlement-empty-icon {
+            width: 90px; height: 90px;
+            border-radius: 50%;
+            background: var(--gradient-soft);
+            border: 2px solid var(--border);
+            display: inline-flex;
+            align-items: center; justify-content: center;
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.2rem;
+        }
+
+        .settlement-empty h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .settlement-empty p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Customer banner */
+        .settlement-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--gradient);
+            border-radius: var(--radius-lg);
+            padding: 1.4rem 1.8rem;
+            margin-bottom: 1.4rem;
+            color: white;
+            box-shadow: 0 8px 28px rgba(37,99,235,0.3);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .settlement-banner-left {
+            display: flex; align-items: center; gap: 1rem;
+        }
+
+        .settlement-customer-avatar {
+            width: 52px; height: 52px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(4px);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .settlement-customer-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .settlement-customer-sub {
+            font-size: 0.82rem;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .settlement-banner-date {
+            font-size: 0.85rem;
+            opacity: 0.85;
+            font-weight: 500;
+        }
+
+        /* KPI grid */
+        .stl-kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr) 1.4fr;
+            gap: 1rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .stl-kpi-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 1.3rem 1.2rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stl-kpi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+
+        .stl-kpi-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 4px;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .stl-kpi-blue::before   { background: linear-gradient(90deg,#2563eb,#60a5fa); }
+        .stl-kpi-cyan::before   { background: linear-gradient(90deg,#0ea5e9,#38bdf8); }
+        .stl-kpi-green::before  { background: linear-gradient(90deg,#10b981,#34d399); }
+        .stl-kpi-purple::before { background: linear-gradient(90deg,#8b5cf6,#a78bfa); }
+        .stl-kpi-debt::before   { background: linear-gradient(90deg,#ef4444,#fb923c); }
+
+        .stl-kpi-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            display: flex; align-items: center; gap: 5px;
+        }
+
+        .stl-kpi-blue   .stl-kpi-label i { color: #2563eb; }
+        .stl-kpi-cyan   .stl-kpi-label i { color: #0ea5e9; }
+        .stl-kpi-green  .stl-kpi-label i { color: #10b981; }
+        .stl-kpi-purple .stl-kpi-label i { color: #8b5cf6; }
+
+        .stl-kpi-value {
+            font-size: clamp(1.4rem, 3vw, 1.9rem);
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .stl-kpi-sub {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* Progress bar */
+        .stl-progress-bar {
+            height: 6px;
+            background: var(--bg2);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 6px;
+            width: 100%;
+        }
+
+        .stl-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg,#8b5cf6,#a78bfa);
+            border-radius: 3px;
+            transition: width 1s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        /* Debt card special */
+        .stl-kpi-debt {
+            background: linear-gradient(135deg, #fff5f5, #fff0f0);
+            border-color: rgba(239,68,68,0.2);
+        }
+
+        .stl-kpi-debt-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #dc2626;
+            background: rgba(239,68,68,0.1);
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 0.6rem;
+        }
+
+        .stl-kpi-debt-amount {
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 900;
+            color: #dc2626;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stl-kpi-debt-hint {
+            font-size: 0.78rem;
+            color: #ef4444;
+            opacity: 0.7;
+        }
+
+        /* Tables row */
+        .stl-tables-row {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 1.2rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .stl-table-card { margin-bottom: 0 !important; }
+
+        .stl-count-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            background: var(--accent-light);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .stl-count-badge.stl-count-green {
+            background: rgba(16,185,129,0.1);
+            color: var(--success);
+        }
+
+        /* Table footer row */
+        .stl-tfoot-row td {
+            background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+            border-top: 2px solid var(--border-strong);
+            padding: 11px 14px;
+            font-size: 0.88rem;
+        }
+
+        /* Signature area */
+        .stl-signature-area {
+            display: flex;
+            gap: 2rem;
+            padding: 1.5rem 2rem;
+            background: white;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+        }
+
+        .stl-sign-block {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .stl-sign-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .stl-sign-line {
+            height: 1px;
+            background: var(--border-strong);
+            border-top: 1px dashed #94a3b8;
+        }
+
+        /* ─── MOBILE RESPONSIVE ──────────────────────── */
+        @media (max-width: 900px) {
+            .stl-kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stl-kpi-debt {
+                grid-column: span 2;
+            }
+            .stl-tables-row {
                 grid-template-columns: 1fr;
             }
         }
 
-/* ========== 通用下拉框样式覆盖 ========== */
-/* 修改所有原生<select>下拉框 */
-select.form-control,
-select {
-    width: 100%;
-    padding: 12px 16px;
-    background-color: var(--card-bg); /* 使用系统卡片背景色 */
-    color: var(--text-light); /* 使用系统浅色文字 */
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 8px;
-    font-size: 1rem;
-    font-family: 'Inter', sans-serif;
-    cursor: pointer;
-    /* 清除浏览器默认箭头并用自定义图标替换 */
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23aaaaaa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 16px center;
-    background-size: 16px;
-    transition: var(--transition);
-}
+        @media (max-width: 480px) {
+            .stl-kpi-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.7rem;
+            }
+            .stl-kpi-card { padding: 1rem 0.9rem; }
+            .settlement-search-bar { flex-direction: column; align-items: stretch; }
+            .settlement-actions { justify-content: flex-end; }
+        }
 
-/* 下拉框获得焦点时的样式 */
-select.form-control:focus,
-select:focus {
-    outline: none;
-    border-color: var(--primary-gold);
-    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
-}
+        /* ════════════════════════════════════════════════
+           PRINT STYLES
+        ════════════════════════════════════════════════ */
+        @media print {
+            /* Hide everything except settlement content */
+            body > *:not(#mainSystem) { display: none !important; }
+            header, .nav-tabs,
+            .settlement-search-bar,
+            .tab-content:not(#settlement),
+            #settlement .settlement-empty,
+            button, .btn,
+            .modal-overlay,
+            #notification { display: none !important; }
 
-/* 下拉框的选项样式 (部分浏览器有效) */
-select.form-control option,
-select option {
-    background-color: var(--card-bg);
-    color: var(--text-light);
-    padding: 12px;
-}
+            #settlement { display: block !important; }
+            #settlementContent { display: block !important; }
 
-/* ========== 特定下拉框样式 ========== */
-/* 针对发货表单中的智能下拉框容器 */
-.smart-select-container select.form-control {
-    background-color: rgba(255, 255, 255, 0.05);
-}
+            body {
+                background: white !important;
+                font-size: 11pt;
+                color: #000 !important;
+            }
 
-/* 预设选项管理中，为新增预设项的表单下拉框统一风格 */
-.preset-category select {
-    margin-top: 10px;
-}
+            /* Remove fancy shadows/animations */
+            .card, .stl-kpi-card {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+                break-inside: avoid;
+            }
 
-/* ========== 解决下拉框白色背景“闪屏”问题 ========== */
-/* 此规则针对某些Chromium内核浏览器，它们在打开下拉列表的瞬间仍可能显示白色背景 */
-select:focus option:checked {
-    background: var(--light-bg) linear-gradient(0deg, var(--light-bg) 0%, var(--light-bg) 100%);
-    color: var(--text-light);
-}
+            .settlement-banner {
+                background: #1d4ed8 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                box-shadow: none !important;
+            }
+
+            .stl-kpi-grid {
+                grid-template-columns: repeat(4, 1fr) 1.4fr;
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+
+            .stl-kpi-card::before {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .stl-kpi-debt {
+                background: #fff5f5 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .stl-tables-row {
+                grid-template-columns: 1.2fr 1fr;
+                gap: 10px;
+            }
+
+            thead {
+                background: #eff6ff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .stl-tfoot-row td {
+                background: #eff6ff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            table { min-width: unset; font-size: 9pt; }
+            th, td { padding: 7px 9px !important; }
+
+            .stl-progress-fill {
+                background: #8b5cf6 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .stl-signature-area {
+                margin-top: 20px;
+                border: 1px solid #ddd !important;
+                page-break-inside: avoid;
+            }
+
+            @page {
+                margin: 15mm 12mm;
+                size: A4;
+            }
+        }
+
     </style>
 </head>
+
 <body>
     <!-- 登录页面 -->
     <div id="loginPage" class="login-container">
+        <div class="login-blob"></div>
+        <div class="login-blob"></div>
+        <div class="login-blob"></div>
         <div class="login-box">
             <div class="login-logo">
-                <i class="fas fa-chart-line logo-icon"></i>
+                <div class="logo-icon"><i class="fas fa-chart-line"></i></div>
                 <div class="logo-text">汇润翔ERP</div>
+                <div class="logo-sub">企业资源管理系统</div>
             </div>
             
             <form id="loginForm" class="login-form">
@@ -1020,10 +2071,9 @@ select:focus option:checked {
     <div id="mainSystem" class="main-system">
         <!-- 头部 -->
         <header>
-            <div class="container">
-                <div class="header-content">
+            <div class="header-inner">
                     <div class="logo">
-                        <i class="fas fa-chart-line logo-icon"></i>
+                        <div class="logo-icon-wrap"><i class="fas fa-chart-line"></i></div>
                         <div class="logo-text">汇润翔ERP</div>
                     </div>
                     
@@ -1037,7 +2087,6 @@ select:focus option:checked {
                             <i class="fas fa-cog"></i>
                         </button>
                     </div>
-                </div>
             </div>
             
             <!-- 设置下拉菜单 -->
@@ -1075,6 +2124,9 @@ select:focus option:checked {
                 <button class="tab-btn" data-tab="expense">
                     <i class="fas fa-hand-holding-usd"></i> 付款管理
                 </button>
+                <button class="tab-btn" data-tab="settlement">
+                    <i class="fas fa-file-invoice-dollar"></i> 结算单
+                </button>
             </div>
 
             <!-- 仪表盘 -->
@@ -1094,15 +2146,15 @@ select:focus option:checked {
                     
                     <!-- 时间范围选择器 -->
                     <div class="date-range-selector">
-                        <h3 style="margin-bottom: 1rem; color: var(--primary-gold);">选择分析时间范围</h3>
+                        <h3 style="margin-bottom: 1rem; color: var(--primary);">选择分析时间范围</h3>
                         <div class="date-range-row">
                             <div class="date-range-group">
                                 <label class="form-label">开始日期</label>
-                                <input type="date" class="form-control" id="startDate">
+                                <div class="datepicker-wrapper"><div class="datepicker-input-wrap"><input type="text" class="form-control dp-input" id="startDate" data-datepicker="true" placeholder="选择日期" autocomplete="off" readonly><i class="fas fa-calendar-alt calendar-icon"></i></div><div class="datepicker-popup" data-for="startDate"><div class="dp-my-picker"><button class="dp-my-close" onclick="dpClosePicker(this)"><i class="fas fa-arrow-left"></i> 返回</button><h4>选择月份</h4><div class="dp-months-grid"></div><h4>选择年份</h4><div class="dp-years-grid"></div></div><div class="dp-header"><button class="dp-nav-btn dp-prev"><i class="fas fa-chevron-left"></i></button><div class="dp-month-year"></div><button class="dp-nav-btn dp-next"><i class="fas fa-chevron-right"></i></button></div><div class="dp-weekdays"><div class="dp-weekday">日</div><div class="dp-weekday">一</div><div class="dp-weekday">二</div><div class="dp-weekday">三</div><div class="dp-weekday">四</div><div class="dp-weekday">五</div><div class="dp-weekday weekend">六</div></div><div class="dp-days"></div><div class="dp-footer"><button class="dp-today-btn">今天</button><button class="dp-clear-btn">清除</button></div></div><div class="dp-overlay"></div></div>
                             </div>
                             <div class="date-range-group">
                                 <label class="form-label">结束日期</label>
-                                <input type="date" class="form-control" id="endDate">
+                                <div class="datepicker-wrapper"><div class="datepicker-input-wrap"><input type="text" class="form-control dp-input" id="endDate" data-datepicker="true" placeholder="选择日期" autocomplete="off" readonly><i class="fas fa-calendar-alt calendar-icon"></i></div><div class="datepicker-popup" data-for="endDate"><div class="dp-my-picker"><button class="dp-my-close" onclick="dpClosePicker(this)"><i class="fas fa-arrow-left"></i> 返回</button><h4>选择月份</h4><div class="dp-months-grid"></div><h4>选择年份</h4><div class="dp-years-grid"></div></div><div class="dp-header"><button class="dp-nav-btn dp-prev"><i class="fas fa-chevron-left"></i></button><div class="dp-month-year"></div><button class="dp-nav-btn dp-next"><i class="fas fa-chevron-right"></i></button></div><div class="dp-weekdays"><div class="dp-weekday">日</div><div class="dp-weekday">一</div><div class="dp-weekday">二</div><div class="dp-weekday">三</div><div class="dp-weekday">四</div><div class="dp-weekday">五</div><div class="dp-weekday weekend">六</div></div><div class="dp-days"></div><div class="dp-footer"><button class="dp-today-btn">今天</button><button class="dp-clear-btn">清除</button></div></div><div class="dp-overlay"></div></div>
                             </div>
                             <div class="date-range-group">
                                 <button class="btn btn-primary" id="applyDateRange">
@@ -1246,7 +2298,7 @@ select:focus option:checked {
                             </div>
                             <div class="form-group">
                                 <label class="form-label">对账日期</label>
-                                <input type="date" class="form-control" id="statementDate">
+                                <div class="datepicker-wrapper"><div class="datepicker-input-wrap"><input type="text" class="form-control dp-input" id="statementDate" data-datepicker="true" placeholder="选择日期" autocomplete="off" readonly><i class="fas fa-calendar-alt calendar-icon"></i></div><div class="datepicker-popup" data-for="statementDate"><div class="dp-my-picker"><button class="dp-my-close" onclick="dpClosePicker(this)"><i class="fas fa-arrow-left"></i> 返回</button><h4>选择月份</h4><div class="dp-months-grid"></div><h4>选择年份</h4><div class="dp-years-grid"></div></div><div class="dp-header"><button class="dp-nav-btn dp-prev"><i class="fas fa-chevron-left"></i></button><div class="dp-month-year"></div><button class="dp-nav-btn dp-next"><i class="fas fa-chevron-right"></i></button></div><div class="dp-weekdays"><div class="dp-weekday">日</div><div class="dp-weekday">一</div><div class="dp-weekday">二</div><div class="dp-weekday">三</div><div class="dp-weekday">四</div><div class="dp-weekday">五</div><div class="dp-weekday weekend">六</div></div><div class="dp-days"></div><div class="dp-footer"><button class="dp-today-btn">今天</button><button class="dp-clear-btn">清除</button></div></div><div class="dp-overlay"></div></div>
                             </div>
                         </div>
                         
@@ -1310,7 +2362,7 @@ select:focus option:checked {
                             </div>
                             <div class="form-group">
                                 <label class="form-label">发货日期 *</label>
-                                <input type="date" class="form-control" id="deliveryDate" required>
+                                <div class="datepicker-wrapper"><div class="datepicker-input-wrap"><input type="text" class="form-control dp-input" id="deliveryDate" required data-datepicker="true" placeholder="选择日期" autocomplete="off" readonly><i class="fas fa-calendar-alt calendar-icon"></i></div><div class="datepicker-popup" data-for="deliveryDate"><div class="dp-my-picker"><button class="dp-my-close" onclick="dpClosePicker(this)"><i class="fas fa-arrow-left"></i> 返回</button><h4>选择月份</h4><div class="dp-months-grid"></div><h4>选择年份</h4><div class="dp-years-grid"></div></div><div class="dp-header"><button class="dp-nav-btn dp-prev"><i class="fas fa-chevron-left"></i></button><div class="dp-month-year"></div><button class="dp-nav-btn dp-next"><i class="fas fa-chevron-right"></i></button></div><div class="dp-weekdays"><div class="dp-weekday">日</div><div class="dp-weekday">一</div><div class="dp-weekday">二</div><div class="dp-weekday">三</div><div class="dp-weekday">四</div><div class="dp-weekday">五</div><div class="dp-weekday weekend">六</div></div><div class="dp-days"></div><div class="dp-footer"><button class="dp-today-btn">今天</button><button class="dp-clear-btn">清除</button></div></div><div class="dp-overlay"></div></div>
                             </div>
                         </div>
                         
@@ -1362,20 +2414,25 @@ select:focus option:checked {
                             </div>
                         </div>
                         
+                        <!-- 货物数量及是否外雇车辆（价格字段已隐藏） -->
                         <div class="form-row">
                             <div class="form-group">
-                                <label class="form-label">货物单价 (元)</label>
-                                <input type="number" class="form-control" id="productPrice" step="0.01">
-                            </div>
-                            <div class="form-group">
                                 <label class="form-label">货物数量</label>
-                                <input type="number" class="form-control" id="productQuantity">
+                                <input type="number" class="form-control" id="productQuantity" value="1">
                             </div>
                             <div class="form-group">
-                                <label class="form-label">货物金额 (元)</label>
-                                <input type="number" class="form-control" id="productAmount" step="0.01" readonly>
+                                <label class="form-label">是否外雇车辆</label>
+                                <select class="form-control" id="externalVehicle">
+                                    <option value="否">否</option>
+                                    <option value="是">是</option>
+                                </select>
                             </div>
                         </div>
+                        <!-- 隐藏的价格字段，默认值为0 -->
+                        <input type="hidden" id="productPrice" value="0">
+                        <input type="hidden" id="productAmount" value="0">
+                        <input type="hidden" id="shippingPrice" value="0">
+                        <input type="hidden" id="shippingAmount" value="0">
                         
                         <div class="form-row">
                             <div class="form-group">
@@ -1399,24 +2456,6 @@ select:focus option:checked {
                                         <input type="text" class="form-control" id="plateNumberOther" placeholder="请输入新的车牌号">
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label class="form-label">运费单价 (元)</label>
-                                <input type="number" class="form-control" id="shippingPrice" step="0.01">
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">运费金额 (元)</label>
-                                <input type="number" class="form-control" id="shippingAmount" step="0.01" readonly>
-                            </div>
-                            <div class="form-group">
-                                <label class="form-label">是否外雇车辆</label>
-                                <select class="form-control" id="externalVehicle">
-                                    <option value="否">否</option>
-                                    <option value="是">是</option>
-                                </select>
                             </div>
                         </div>
                         
@@ -1451,7 +2490,11 @@ select:focus option:checked {
                                     <th>日期</th>
                                     <th>客户</th>
                                     <th>产品型号</th>
-                                    <th>货物金额</th>
+                                    <th class="price-column">货物单价</th>
+                                    <th>货物数量</th>
+                                    <th class="price-column">货物金额</th>
+                                    <th class="price-column">运费单价</th>
+                                    <th class="price-column">运费金额</th>
                                     <th>状态</th>
                                     <th>操作</th>
                                 </tr>
@@ -1486,7 +2529,7 @@ select:focus option:checked {
                             </div>
                             <div class="form-group">
                                 <label class="form-label">回款日期 *</label>
-                                <input type="date" class="form-control" id="paymentDate" required>
+                                <div class="datepicker-wrapper"><div class="datepicker-input-wrap"><input type="text" class="form-control dp-input" id="paymentDate" required data-datepicker="true" placeholder="选择日期" autocomplete="off" readonly><i class="fas fa-calendar-alt calendar-icon"></i></div><div class="datepicker-popup" data-for="paymentDate"><div class="dp-my-picker"><button class="dp-my-close" onclick="dpClosePicker(this)"><i class="fas fa-arrow-left"></i> 返回</button><h4>选择月份</h4><div class="dp-months-grid"></div><h4>选择年份</h4><div class="dp-years-grid"></div></div><div class="dp-header"><button class="dp-nav-btn dp-prev"><i class="fas fa-chevron-left"></i></button><div class="dp-month-year"></div><button class="dp-nav-btn dp-next"><i class="fas fa-chevron-right"></i></button></div><div class="dp-weekdays"><div class="dp-weekday">日</div><div class="dp-weekday">一</div><div class="dp-weekday">二</div><div class="dp-weekday">三</div><div class="dp-weekday">四</div><div class="dp-weekday">五</div><div class="dp-weekday weekend">六</div></div><div class="dp-days"></div><div class="dp-footer"><button class="dp-today-btn">今天</button><button class="dp-clear-btn">清除</button></div></div><div class="dp-overlay"></div></div>
                             </div>
                         </div>
                         
@@ -1566,7 +2609,7 @@ select:focus option:checked {
                             </div>
                             <div class="form-group">
                                 <label class="form-label">付款日期 *</label>
-                                <input type="date" class="form-control" id="expenseDate" required>
+                                <div class="datepicker-wrapper"><div class="datepicker-input-wrap"><input type="text" class="form-control dp-input" id="expenseDate" required data-datepicker="true" placeholder="选择日期" autocomplete="off" readonly><i class="fas fa-calendar-alt calendar-icon"></i></div><div class="datepicker-popup" data-for="expenseDate"><div class="dp-my-picker"><button class="dp-my-close" onclick="dpClosePicker(this)"><i class="fas fa-arrow-left"></i> 返回</button><h4>选择月份</h4><div class="dp-months-grid"></div><h4>选择年份</h4><div class="dp-years-grid"></div></div><div class="dp-header"><button class="dp-nav-btn dp-prev"><i class="fas fa-chevron-left"></i></button><div class="dp-month-year"></div><button class="dp-nav-btn dp-next"><i class="fas fa-chevron-right"></i></button></div><div class="dp-weekdays"><div class="dp-weekday">日</div><div class="dp-weekday">一</div><div class="dp-weekday">二</div><div class="dp-weekday">三</div><div class="dp-weekday">四</div><div class="dp-weekday">五</div><div class="dp-weekday weekend">六</div></div><div class="dp-days"></div><div class="dp-footer"><button class="dp-today-btn">今天</button><button class="dp-clear-btn">清除</button></div></div><div class="dp-overlay"></div></div>
                             </div>
                         </div>
                         
@@ -1628,6 +2671,164 @@ select:focus option:checked {
                     </div>
                 </div>
             </div>
+
+            <!-- 结算单 -->
+            <div id="settlement" class="tab-content">
+
+                <!-- Search + Actions Bar -->
+                <div class="settlement-search-bar">
+                    <div class="settlement-search-wrap">
+                        <i class="fas fa-search settlement-search-icon"></i>
+                        <input type="text" id="settlementSearch"
+                               class="settlement-search-input"
+                               placeholder="输入客户名称搜索结算信息…">
+                        <button class="settlement-clear-btn" id="settlementClearBtn" style="display:none;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="settlement-actions">
+                        <button class="btn btn-primary" id="settlementPrintBtn">
+                            <i class="fas fa-print"></i> 打印结算单
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Empty state -->
+                <div id="settlementEmpty" class="settlement-empty">
+                    <div class="settlement-empty-icon">
+                        <i class="fas fa-file-search"></i>
+                    </div>
+                    <h3>请搜索客户名称</h3>
+                    <p>输入客户名称可查看该客户的完整结算信息</p>
+                </div>
+
+                <!-- Settlement content (shown after search) -->
+                <div id="settlementContent" style="display:none;">
+
+                    <!-- Customer Info Banner -->
+                    <div class="settlement-banner">
+                        <div class="settlement-banner-left">
+                            <div class="settlement-customer-avatar" id="stlAvatar">客</div>
+                            <div>
+                                <div class="settlement-customer-name" id="stlCustomerName">—</div>
+                                <div class="settlement-customer-sub" id="stlCustomerSub">结算单 · 汇润翔ERP</div>
+                            </div>
+                        </div>
+                        <div class="settlement-banner-date" id="stlPrintDate"></div>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="stl-kpi-grid">
+                        <div class="stl-kpi-card stl-kpi-blue">
+                            <div class="stl-kpi-label"><i class="fas fa-boxes"></i> 发货笔数</div>
+                            <div class="stl-kpi-value" id="stlDeliveryCount">0</div>
+                            <div class="stl-kpi-sub">单</div>
+                        </div>
+                        <div class="stl-kpi-card stl-kpi-cyan">
+                            <div class="stl-kpi-label"><i class="fas fa-truck"></i> 销售金额</div>
+                            <div class="stl-kpi-value" id="stlSalesAmount">¥0</div>
+                            <div class="stl-kpi-sub">元</div>
+                        </div>
+                        <div class="stl-kpi-card stl-kpi-green">
+                            <div class="stl-kpi-label"><i class="fas fa-check-circle"></i> 回款金额</div>
+                            <div class="stl-kpi-value" id="stlPaymentAmount">¥0</div>
+                            <div class="stl-kpi-sub">元</div>
+                        </div>
+                        <div class="stl-kpi-card stl-kpi-purple">
+                            <div class="stl-kpi-label"><i class="fas fa-percentage"></i> 回款比例</div>
+                            <div class="stl-kpi-value" id="stlPaymentRate">0%</div>
+                            <div class="stl-kpi-sub">
+                                <div class="stl-progress-bar"><div class="stl-progress-fill" id="stlProgressFill" style="width:0%"></div></div>
+                            </div>
+                        </div>
+                        <div class="stl-kpi-card stl-kpi-debt">
+                            <div class="stl-kpi-debt-badge"><i class="fas fa-exclamation-triangle"></i> 待收欠款</div>
+                            <div class="stl-kpi-debt-amount" id="stlDebtAmount">¥0</div>
+                            <div class="stl-kpi-debt-hint">请及时跟进回款</div>
+                        </div>
+                    </div>
+
+                    <!-- Tables Row -->
+                    <div class="stl-tables-row">
+                        <!-- Delivery Table -->
+                        <div class="card stl-table-card">
+                            <div class="card-header">
+                                <h2 class="card-title">
+                                    <i class="fas fa-truck-loading"></i> 发货记录
+                                </h2>
+                                <span class="stl-count-badge" id="stlDeliveryBadge">0 笔</span>
+                            </div>
+                            <div class="table-container">
+                                <table id="stlDeliveryTable">
+                                    <thead>
+                                        <tr>
+                                            <th>序号</th>
+                                            <th>发货日期</th>
+                                            <th>产品型号</th>
+                                            <th>数量</th>
+                                            <th style="text-align:right">金额 (元)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="stlDeliveryTableBody"></tbody>
+                                    <tfoot id="stlDeliveryFoot">
+                                        <tr class="stl-tfoot-row">
+                                            <td colspan="3" style="text-align:right;font-weight:700;">合计</td>
+                                            <td id="stlDeliveryTotalQty" style="font-weight:700;">0</td>
+                                            <td style="text-align:right;font-weight:700;color:var(--primary);" id="stlDeliveryTotalAmt">¥0.00</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Payment Table -->
+                        <div class="card stl-table-card">
+                            <div class="card-header">
+                                <h2 class="card-title">
+                                    <i class="fas fa-money-bill-wave"></i> 收款记录
+                                </h2>
+                                <span class="stl-count-badge stl-count-green" id="stlPaymentBadge">0 笔</span>
+                            </div>
+                            <div class="table-container">
+                                <table id="stlPaymentTable">
+                                    <thead>
+                                        <tr>
+                                            <th>序号</th>
+                                            <th>收款日期</th>
+                                            <th>回款方式</th>
+                                            <th style="text-align:right">金额 (元)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="stlPaymentTableBody"></tbody>
+                                    <tfoot id="stlPaymentFoot">
+                                        <tr class="stl-tfoot-row">
+                                            <td colspan="3" style="text-align:right;font-weight:700;">合计</td>
+                                            <td style="text-align:right;font-weight:700;color:var(--success);" id="stlPaymentTotalAmt">¥0.00</td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Signature area (visible on print) -->
+                    <div class="stl-signature-area">
+                        <div class="stl-sign-block">
+                            <div class="stl-sign-label">制表人：</div>
+                            <div class="stl-sign-line"></div>
+                        </div>
+                        <div class="stl-sign-block">
+                            <div class="stl-sign-label">客户确认：</div>
+                            <div class="stl-sign-line"></div>
+                        </div>
+                        <div class="stl-sign-block">
+                            <div class="stl-sign-label">日期：</div>
+                            <div class="stl-sign-line"></div>
+                        </div>
+                    </div>
+
+                </div><!-- /settlementContent -->
+            </div><!-- /settlement tab -->
         </main>
     </div>
 
@@ -1652,11 +2853,11 @@ select:focus option:checked {
             <div class="form-row">
                 <div class="form-group">
                     <label class="form-label">开始日期</label>
-                    <input type="date" class="form-control" id="exportStartDate">
+                    <div class="datepicker-wrapper"><div class="datepicker-input-wrap"><input type="text" class="form-control dp-input" id="exportStartDate" data-datepicker="true" placeholder="选择日期" autocomplete="off" readonly><i class="fas fa-calendar-alt calendar-icon"></i></div><div class="datepicker-popup" data-for="exportStartDate"><div class="dp-my-picker"><button class="dp-my-close" onclick="dpClosePicker(this)"><i class="fas fa-arrow-left"></i> 返回</button><h4>选择月份</h4><div class="dp-months-grid"></div><h4>选择年份</h4><div class="dp-years-grid"></div></div><div class="dp-header"><button class="dp-nav-btn dp-prev"><i class="fas fa-chevron-left"></i></button><div class="dp-month-year"></div><button class="dp-nav-btn dp-next"><i class="fas fa-chevron-right"></i></button></div><div class="dp-weekdays"><div class="dp-weekday">日</div><div class="dp-weekday">一</div><div class="dp-weekday">二</div><div class="dp-weekday">三</div><div class="dp-weekday">四</div><div class="dp-weekday">五</div><div class="dp-weekday weekend">六</div></div><div class="dp-days"></div><div class="dp-footer"><button class="dp-today-btn">今天</button><button class="dp-clear-btn">清除</button></div></div><div class="dp-overlay"></div></div>
                 </div>
                 <div class="form-group">
                     <label class="form-label">结束日期</label>
-                    <input type="date" class="form-control" id="exportEndDate">
+                    <div class="datepicker-wrapper"><div class="datepicker-input-wrap"><input type="text" class="form-control dp-input" id="exportEndDate" data-datepicker="true" placeholder="选择日期" autocomplete="off" readonly><i class="fas fa-calendar-alt calendar-icon"></i></div><div class="datepicker-popup" data-for="exportEndDate"><div class="dp-my-picker"><button class="dp-my-close" onclick="dpClosePicker(this)"><i class="fas fa-arrow-left"></i> 返回</button><h4>选择月份</h4><div class="dp-months-grid"></div><h4>选择年份</h4><div class="dp-years-grid"></div></div><div class="dp-header"><button class="dp-nav-btn dp-prev"><i class="fas fa-chevron-left"></i></button><div class="dp-month-year"></div><button class="dp-nav-btn dp-next"><i class="fas fa-chevron-right"></i></button></div><div class="dp-weekdays"><div class="dp-weekday">日</div><div class="dp-weekday">一</div><div class="dp-weekday">二</div><div class="dp-weekday">三</div><div class="dp-weekday">四</div><div class="dp-weekday">五</div><div class="dp-weekday weekend">六</div></div><div class="dp-days"></div><div class="dp-footer"><button class="dp-today-btn">今天</button><button class="dp-clear-btn">清除</button></div></div><div class="dp-overlay"></div></div>
                 </div>
             </div>
             
@@ -1677,39 +2878,39 @@ select:focus option:checked {
     </div>
 
     <div class="modal-overlay" id="presetManagementModal">
-    <div class="modal modal-wide">
-        <div class="modal-header" style="position: sticky; top: 0; background: var(--card-bg); z-index: 10;">
-            <h2 class="modal-title"><i class="fas fa-list-check"></i> 预设选项管理</h2>
-            <button class="close-modal" id="closePresetManagementModal">&times;</button>
-        </div>
-        
-        <div class="preset-categories" style="padding: 0 1rem 1rem 1rem;">
-            <!-- 预设选项将动态加载 -->
+        <div class="modal modal-wide">
+            <div class="modal-header" style="position: sticky; top: 0; background: white; z-index: 10;">
+                <h2 class="modal-title"><i class="fas fa-list-check"></i> 预设选项管理</h2>
+                <button class="close-modal" id="closePresetManagementModal">&times;</button>
+            </div>
+            
+            <div class="preset-categories" style="padding: 0 1rem 1rem 1rem;">
+                <!-- 预设选项将动态加载 -->
+            </div>
         </div>
     </div>
-</div>
 
-   <div class="modal-overlay" id="detailModal">
-    <div class="modal modal-wide">
-        <div class="modal-header" style="position: sticky; top: 0; background: var(--card-bg); z-index: 10;">
-            <h2 class="modal-title"><i class="fas fa-edit"></i> 记录详情</h2>
-            <button class="close-modal" id="closeDetailModal">&times;</button>
-        </div>
-        
-        <div id="detailContent" style="padding: 0 1rem;">
-            <!-- 详情内容将动态加载 -->
-        </div>
-        
-        <div style="display: flex; gap: 10px; margin-top: 1.5rem; justify-content: flex-end; padding: 1rem; border-top: 1px solid rgba(255,255,255,0.05); position: sticky; bottom: 0; background: var(--card-bg);">
-            <button class="btn btn-secondary" id="closeDetailBtn">
-                关闭
-            </button>
-            <button class="btn btn-primary" id="saveDetailBtn" style="display: none;">
-                <i class="fas fa-save"></i> 保存修改
-            </button>
+    <div class="modal-overlay" id="detailModal">
+        <div class="modal modal-wide">
+            <div class="modal-header" style="position: sticky; top: 0; background: white; z-index: 10;">
+                <h2 class="modal-title"><i class="fas fa-edit"></i> 记录详情</h2>
+                <button class="close-modal" id="closeDetailModal">&times;</button>
+            </div>
+            
+            <div id="detailContent" style="padding: 0 1rem;">
+                <!-- 详情内容将动态加载 -->
+            </div>
+            
+            <div style="display: flex; gap: 10px; margin-top: 1.5rem; justify-content: flex-end; padding: 1rem; border-top: 1px solid rgba(255,255,255,0.05); position: sticky; bottom: 0; background: white;">
+                <button class="btn btn-secondary" id="closeDetailBtn">
+                    关闭
+                </button>
+                <button class="btn btn-primary" id="saveDetailBtn" style="display: none;">
+                    <i class="fas fa-save"></i> 保存修改
+                </button>
+            </div>
         </div>
     </div>
-</div>
 
     <!-- 通知 -->
     <div id="notification" class="notification">
@@ -1723,34 +2924,40 @@ select:focus option:checked {
         // 权限配置
         const PERMISSIONS = {
             '老板': {
-                canView: ['dashboard', 'customer', 'delivery', 'payment', 'expense'],
+                canView: ['dashboard', 'customer', 'delivery', 'payment', 'expense', 'settlement'],
                 canEdit: ['customer', 'delivery', 'payment', 'expense'],
                 canDelete: ['customer', 'delivery', 'payment', 'expense'],
                 canExport: true,
                 canImport: true,
                 canChangeDeliveryStatus: true,
                 canViewAllData: true,
-                canManagePresets: true
+                canManagePresets: true,
+                canViewPriceFields: true,
+                canEditPriceFields: true
             },
             '调度': {
-                canView: ['dashboard', 'customer', 'delivery'],
+                canView: ['customer', 'delivery'],  // 移除仪表盘
                 canEdit: ['delivery'],
                 canDelete: [],
                 canExport: true,
                 canImport: false,
                 canChangeDeliveryStatus: true,
                 canViewAllData: false,
-                canManagePresets: true
+                canManagePresets: true,
+                canViewPriceFields: false,
+                canEditPriceFields: false
             },
             '会计': {
-                canView: ['dashboard', 'customer', 'payment', 'expense'],
-                canEdit: ['customer', 'payment', 'expense'],
+                canView: ['dashboard', 'customer', 'delivery', 'payment', 'expense', 'settlement'],
+                canEdit: ['customer', 'delivery', 'payment', 'expense'],
                 canDelete: ['payment', 'expense'],
                 canExport: true,
                 canImport: false,
                 canChangeDeliveryStatus: false,
                 canViewAllData: true,
-                canManagePresets: false
+                canManagePresets: false,
+                canViewPriceFields: true,
+                canEditPriceFields: true
             }
         };
 
@@ -2008,13 +3215,6 @@ select:focus option:checked {
                 
                 // 初始化预设选项
                 PresetStore.init();
-                
-                console.log('数据加载完成:', {
-                    客户数: this.customers.length,
-                    发货单数: this.deliveries.length,
-                    回款数: this.payments.length,
-                    付款数: this.expenses.length
-                });
             },
             
             save() {
@@ -2072,7 +3272,7 @@ select:focus option:checked {
                 delivery.id = Date.now().toString();
                 delivery.createdAt = new Date().toISOString();
                 delivery.updatedAt = new Date().toISOString();
-                delivery.status = '未发货'; // 默认状态为未发货
+                delivery.status = '未发货';
                 this.deliveries.push(delivery);
                 this.save();
                 return delivery;
@@ -2365,7 +3565,7 @@ select:focus option:checked {
                 if (debtCustomers.length === 0) {
                     tbody.innerHTML = `
                         <tr>
-                            <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-gray);">
+                            <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">
                                 <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 1rem; display: block; color: var(--success);"></i>
                                 恭喜！当前时间范围内没有客户欠款
                             </td>
@@ -2461,10 +3661,14 @@ select:focus option:checked {
             updateDeliveryTable() {
                 const tbody = document.getElementById('deliveryTableBody');
                 tbody.innerHTML = '';
-                
+
+                const showPrice = currentUser && PERMISSIONS[currentUser.role]?.canViewPriceFields;
+                const priceColumns = document.querySelectorAll('#delivery .price-column');
+                priceColumns.forEach(col => col.style.display = showPrice ? 'table-cell' : 'none');
+
                 const searchTerm = document.getElementById('searchDelivery')?.value.toLowerCase() || '';
                 const filteredDeliveries = this.getFilteredData('delivery', dateRange.startDate, dateRange.endDate);
-                
+
                 filteredDeliveries.filter(delivery => {
                     return delivery.orderId.toLowerCase().includes(searchTerm) || 
                            delivery.customerName.toLowerCase().includes(searchTerm) ||
@@ -2476,7 +3680,11 @@ select:focus option:checked {
                         <td>${delivery.deliveryDate}</td>
                         <td>${delivery.customerName}</td>
                         <td>${delivery.productModel}</td>
-                        <td>¥${parseFloat(delivery.productAmount || 0).toFixed(2)}</td>
+                        <td class="price-column" style="display: ${showPrice ? 'table-cell' : 'none'}">¥${parseFloat(delivery.productPrice || 0).toFixed(2)}</td>
+                        <td>${delivery.productQuantity}</td>
+                        <td class="price-column" style="display: ${showPrice ? 'table-cell' : 'none'}">¥${parseFloat(delivery.productAmount || 0).toFixed(2)}</td>
+                        <td class="price-column" style="display: ${showPrice ? 'table-cell' : 'none'}">¥${parseFloat(delivery.shippingPrice || 0).toFixed(2)}</td>
+                        <td class="price-column" style="display: ${showPrice ? 'table-cell' : 'none'}">¥${parseFloat(delivery.shippingAmount || 0).toFixed(2)}</td>
                         <td>
                             <span style="
                                 padding: 4px 8px;
@@ -2669,13 +3877,14 @@ select:focus option:checked {
                 if (type === 'error') icon = 'fas fa-exclamation-circle';
                 if (type === 'warning') icon = 'fas fa-exclamation-triangle';
                 
-                content.innerHTML = `<i class="${icon}" style="margin-right: 10px; color: var(--primary-gold);"></i> ${message}`;
+                content.innerHTML = `<i class="${icon}" style="margin-right: 10px; color: var(--primary);"></i> ${message}`;
+
                 
-                notification.classList.add('show');
+                notification.className = 'notification show ' + type;
                 
                 setTimeout(() => {
                     notification.classList.remove('show');
-                }, 3000);
+                }, 3500);
             },
             
             formatDate(dateStr) {
@@ -2747,7 +3956,7 @@ select:focus option:checked {
                 switch(type) {
                     case 'customer':
                         html = `
-                            <h3 style="margin-bottom: 1.5rem; color: var(--primary-gold);">客户详情</h3>
+                            <h3 style="margin-bottom: 1.5rem; color: var(--primary);">客户详情</h3>
                             <div class="form-row">
                                 <div class="form-group">
                                     <label class="form-label">客户编号</label>
@@ -2777,7 +3986,7 @@ select:focus option:checked {
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">对账日期</label>
-                                    <input type="date" class="form-control" id="detail-statementDate" value="${record.statementDate || ''}" ${isEditable ? '' : 'readonly'}>
+                                    <div class="datepicker-wrapper"><div class="datepicker-input-wrap"><input type="text" class="form-control dp-input" id="detail-statementDate" value="${record.statementDate || ''}" ${isEditable ? '' : 'readonly'} data-datepicker="true" placeholder="选择日期" autocomplete="off" readonly><i class="fas fa-calendar-alt calendar-icon"></i></div><div class="datepicker-popup" data-for="detail-statementDate"><div class="dp-my-picker"><button class="dp-my-close" onclick="dpClosePicker(this)"><i class="fas fa-arrow-left"></i> 返回</button><h4>选择月份</h4><div class="dp-months-grid"></div><h4>选择年份</h4><div class="dp-years-grid"></div></div><div class="dp-header"><button class="dp-nav-btn dp-prev"><i class="fas fa-chevron-left"></i></button><div class="dp-month-year"></div><button class="dp-nav-btn dp-next"><i class="fas fa-chevron-right"></i></button></div><div class="dp-weekdays"><div class="dp-weekday">日</div><div class="dp-weekday">一</div><div class="dp-weekday">二</div><div class="dp-weekday">三</div><div class="dp-weekday">四</div><div class="dp-weekday">五</div><div class="dp-weekday weekend">六</div></div><div class="dp-days"></div><div class="dp-footer"><button class="dp-today-btn">今天</button><button class="dp-clear-btn">清除</button></div></div><div class="dp-overlay"></div></div>
                                 </div>
                             </div>
                             
@@ -2788,19 +3997,22 @@ select:focus option:checked {
                             
                             <div class="form-group" style="margin-top: 1.5rem;">
                                 <label class="form-label">创建时间</label>
-                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.createdAt)}</div>
+                                <div class="form-control" style="background: var(--bg);">${UI.formatDate(record.createdAt)}</div>
                             </div>
                             
                             <div class="form-group">
                                 <label class="form-label">更新时间</label>
-                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.updatedAt)}</div>
+                                <div class="form-control" style="background: var(--bg);">${UI.formatDate(record.updatedAt)}</div>
                             </div>
                         `;
                         break;
                         
                     case 'delivery':
+                        const canViewPrice = currentUser && PERMISSIONS[currentUser.role]?.canViewPriceFields;
+                        const canEditPrice = currentUser && PERMISSIONS[currentUser.role]?.canEditPriceFields;
+                        
                         html = `
-                            <h3 style="margin-bottom: 1.5rem; color: var(--primary-gold);">发货单详情</h3>
+                            <h3 style="margin-bottom: 1.5rem; color: var(--primary);">发货单详情</h3>
                             <div class="form-row">
                                 <div class="form-group">
                                     <label class="form-label">订单编号</label>
@@ -2808,7 +4020,7 @@ select:focus option:checked {
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">发货日期</label>
-                                    <input type="date" class="form-control" id="detail-deliveryDate" value="${record.deliveryDate || ''}" ${isEditable ? '' : 'readonly'}>
+                                    <div class="datepicker-wrapper"><div class="datepicker-input-wrap"><input type="text" class="form-control dp-input" id="detail-deliveryDate" value="${record.deliveryDate || ''}" ${isEditable ? '' : 'readonly'} data-datepicker="true" placeholder="选择日期" autocomplete="off" readonly><i class="fas fa-calendar-alt calendar-icon"></i></div><div class="datepicker-popup" data-for="detail-deliveryDate"><div class="dp-my-picker"><button class="dp-my-close" onclick="dpClosePicker(this)"><i class="fas fa-arrow-left"></i> 返回</button><h4>选择月份</h4><div class="dp-months-grid"></div><h4>选择年份</h4><div class="dp-years-grid"></div></div><div class="dp-header"><button class="dp-nav-btn dp-prev"><i class="fas fa-chevron-left"></i></button><div class="dp-month-year"></div><button class="dp-nav-btn dp-next"><i class="fas fa-chevron-right"></i></button></div><div class="dp-weekdays"><div class="dp-weekday">日</div><div class="dp-weekday">一</div><div class="dp-weekday">二</div><div class="dp-weekday">三</div><div class="dp-weekday">四</div><div class="dp-weekday">五</div><div class="dp-weekday weekend">六</div></div><div class="dp-days"></div><div class="dp-footer"><button class="dp-today-btn">今天</button><button class="dp-clear-btn">清除</button></div></div><div class="dp-overlay"></div></div>
                                 </div>
                             </div>
                             
@@ -2836,38 +4048,8 @@ select:focus option:checked {
                             
                             <div class="form-row">
                                 <div class="form-group">
-                                    <label class="form-label">货物单价 (元)</label>
-                                    <input type="number" class="form-control" id="detail-productPrice" value="${record.productPrice || ''}" step="0.01" ${isEditable ? '' : 'readonly'}>
-                                </div>
-                                <div class="form-group">
                                     <label class="form-label">货物数量</label>
                                     <input type="number" class="form-control" id="detail-productQuantity" value="${record.productQuantity || ''}" ${isEditable ? '' : 'readonly'}>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">货物金额 (元)</label>
-                                    <input type="number" class="form-control" id="detail-productAmount" value="${record.productAmount || ''}" step="0.01" readonly>
-                                </div>
-                            </div>
-                            
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label class="form-label">驾驶员</label>
-                                    <input type="text" class="form-control" id="detail-driver" value="${record.driver || ''}" ${isEditable ? '' : 'readonly'}>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">车牌号</label>
-                                    <input type="text" class="form-control" id="detail-plateNumber" value="${record.plateNumber || ''}" ${isEditable ? '' : 'readonly'}>
-                                </div>
-                            </div>
-                            
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label class="form-label">运费单价 (元)</label>
-                                    <input type="number" class="form-control" id="detail-shippingPrice" value="${record.shippingPrice || ''}" step="0.01" ${isEditable ? '' : 'readonly'}>
-                                </div>
-                                <div class="form-group">
-                                    <label class="form-label">运费金额 (元)</label>
-                                    <input type="number" class="form-control" id="detail-shippingAmount" value="${record.shippingAmount || ''}" step="0.01" readonly>
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">是否外雇车辆</label>
@@ -2877,7 +4059,57 @@ select:focus option:checked {
                                     </select>
                                 </div>
                             </div>
-                            
+                        `;
+                        
+                        if (canViewPrice) {
+                            html += `
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">货物单价 (元)</label>
+                                        <input type="number" class="form-control" id="detail-productPrice" value="${record.productPrice || ''}" step="0.01" ${isEditable && canEditPrice ? '' : 'readonly'}>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">货物金额 (元)</label>
+                                        <input type="number" class="form-control" id="detail-productAmount" value="${record.productAmount || ''}" step="0.01" readonly>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">驾驶员</label>
+                                        <input type="text" class="form-control" id="detail-driver" value="${record.driver || ''}" ${isEditable ? '' : 'readonly'}>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">车牌号</label>
+                                        <input type="text" class="form-control" id="detail-plateNumber" value="${record.plateNumber || ''}" ${isEditable ? '' : 'readonly'}>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">运费单价 (元)</label>
+                                        <input type="number" class="form-control" id="detail-shippingPrice" value="${record.shippingPrice || ''}" step="0.01" ${isEditable && canEditPrice ? '' : 'readonly'}>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">运费金额 (元)</label>
+                                        <input type="number" class="form-control" id="detail-shippingAmount" value="${record.shippingAmount || ''}" step="0.01" readonly>
+                                    </div>
+                                </div>
+                            `;
+                        } else {
+                            html += `
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">驾驶员</label>
+                                        <input type="text" class="form-control" id="detail-driver" value="${record.driver || ''}" ${isEditable ? '' : 'readonly'}>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">车牌号</label>
+                                        <input type="text" class="form-control" id="detail-plateNumber" value="${record.plateNumber || ''}" ${isEditable ? '' : 'readonly'}>
+                                    </div>
+                                </div>
+                            `;
+                        }
+                        
+                        html += `
                             <div class="form-group">
                                 <label class="form-label">备注信息</label>
                                 <textarea class="form-control" id="detail-notes" rows="2" ${isEditable ? '' : 'readonly'}>${record.notes || ''}</textarea>
@@ -2893,19 +4125,19 @@ select:focus option:checked {
                             
                             <div class="form-group" style="margin-top: 1.5rem;">
                                 <label class="form-label">创建时间</label>
-                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.createdAt)}</div>
+                                <div class="form-control" style="background: var(--bg);">${UI.formatDate(record.createdAt)}</div>
                             </div>
                             
                             <div class="form-group">
                                 <label class="form-label">更新时间</label>
-                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.updatedAt)}</div>
+                                <div class="form-control" style="background: var(--bg);">${UI.formatDate(record.updatedAt)}</div>
                             </div>
                         `;
                         break;
                         
                     case 'payment':
                         html = `
-                            <h3 style="margin-bottom: 1.5rem; color: var(--primary-gold);">回款记录详情</h3>
+                            <h3 style="margin-bottom: 1.5rem; color: var(--primary);">回款记录详情</h3>
                             <div class="form-row">
                                 <div class="form-group">
                                     <label class="form-label">客户名称</label>
@@ -2913,7 +4145,7 @@ select:focus option:checked {
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">回款日期</label>
-                                    <input type="date" class="form-control" id="detail-paymentDate" value="${record.paymentDate || ''}" ${isEditable ? '' : 'readonly'}>
+                                    <div class="datepicker-wrapper"><div class="datepicker-input-wrap"><input type="text" class="form-control dp-input" id="detail-paymentDate" value="${record.paymentDate || ''}" ${isEditable ? '' : 'readonly'} data-datepicker="true" placeholder="选择日期" autocomplete="off" readonly><i class="fas fa-calendar-alt calendar-icon"></i></div><div class="datepicker-popup" data-for="detail-paymentDate"><div class="dp-my-picker"><button class="dp-my-close" onclick="dpClosePicker(this)"><i class="fas fa-arrow-left"></i> 返回</button><h4>选择月份</h4><div class="dp-months-grid"></div><h4>选择年份</h4><div class="dp-years-grid"></div></div><div class="dp-header"><button class="dp-nav-btn dp-prev"><i class="fas fa-chevron-left"></i></button><div class="dp-month-year"></div><button class="dp-nav-btn dp-next"><i class="fas fa-chevron-right"></i></button></div><div class="dp-weekdays"><div class="dp-weekday">日</div><div class="dp-weekday">一</div><div class="dp-weekday">二</div><div class="dp-weekday">三</div><div class="dp-weekday">四</div><div class="dp-weekday">五</div><div class="dp-weekday weekend">六</div></div><div class="dp-days"></div><div class="dp-footer"><button class="dp-today-btn">今天</button><button class="dp-clear-btn">清除</button></div></div><div class="dp-overlay"></div></div>
                                 </div>
                             </div>
                             
@@ -2941,19 +4173,19 @@ select:focus option:checked {
                             
                             <div class="form-group" style="margin-top: 1.5rem;">
                                 <label class="form-label">创建时间</label>
-                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.createdAt)}</div>
+                                <div class="form-control" style="background: var(--bg);">${UI.formatDate(record.createdAt)}</div>
                             </div>
                             
                             <div class="form-group">
                                 <label class="form-label">更新时间</label>
-                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.updatedAt)}</div>
+                                <div class="form-control" style="background: var(--bg);">${UI.formatDate(record.updatedAt)}</div>
                             </div>
                         `;
                         break;
                         
                     case 'expense':
                         html = `
-                            <h3 style="margin-bottom: 1.5rem; color: var(--primary-gold);">付款记录详情</h3>
+                            <h3 style="margin-bottom: 1.5rem; color: var(--primary);">付款记录详情</h3>
                             <div class="form-row">
                                 <div class="form-group">
                                     <label class="form-label">被付款人</label>
@@ -2961,7 +4193,7 @@ select:focus option:checked {
                                 </div>
                                 <div class="form-group">
                                     <label class="form-label">付款日期</label>
-                                    <input type="date" class="form-control" id="detail-expenseDate" value="${record.expenseDate || ''}" ${isEditable ? '' : 'readonly'}>
+                                    <div class="datepicker-wrapper"><div class="datepicker-input-wrap"><input type="text" class="form-control dp-input" id="detail-expenseDate" value="${record.expenseDate || ''}" ${isEditable ? '' : 'readonly'} data-datepicker="true" placeholder="选择日期" autocomplete="off" readonly><i class="fas fa-calendar-alt calendar-icon"></i></div><div class="datepicker-popup" data-for="detail-expenseDate"><div class="dp-my-picker"><button class="dp-my-close" onclick="dpClosePicker(this)"><i class="fas fa-arrow-left"></i> 返回</button><h4>选择月份</h4><div class="dp-months-grid"></div><h4>选择年份</h4><div class="dp-years-grid"></div></div><div class="dp-header"><button class="dp-nav-btn dp-prev"><i class="fas fa-chevron-left"></i></button><div class="dp-month-year"></div><button class="dp-nav-btn dp-next"><i class="fas fa-chevron-right"></i></button></div><div class="dp-weekdays"><div class="dp-weekday">日</div><div class="dp-weekday">一</div><div class="dp-weekday">二</div><div class="dp-weekday">三</div><div class="dp-weekday">四</div><div class="dp-weekday">五</div><div class="dp-weekday weekend">六</div></div><div class="dp-days"></div><div class="dp-footer"><button class="dp-today-btn">今天</button><button class="dp-clear-btn">清除</button></div></div><div class="dp-overlay"></div></div>
                                 </div>
                             </div>
                             
@@ -2989,12 +4221,12 @@ select:focus option:checked {
                             
                             <div class="form-group" style="margin-top: 1.5rem;">
                                 <label class="form-label">创建时间</label>
-                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.createdAt)}</div>
+                                <div class="form-control" style="background: var(--bg);">${UI.formatDate(record.createdAt)}</div>
                             </div>
                             
                             <div class="form-group">
                                 <label class="form-label">更新时间</label>
-                                <div class="form-control" style="background: rgba(255,255,255,0.02);">${UI.formatDate(record.updatedAt)}</div>
+                                <div class="form-control" style="background: var(--bg);">${UI.formatDate(record.updatedAt)}</div>
                             </div>
                         `;
                         break;
@@ -3003,34 +4235,34 @@ select:focus option:checked {
                 content.innerHTML = html;
                 modal.classList.add('show');
                 
-                // 如果可编辑，添加金额自动计算
+                // 如果可编辑，添加金额自动计算（仅当价格字段存在时）
                 if (isEditable && type === 'delivery') {
-                    // 货物金额自动计算
                     const productPriceInput = document.getElementById('detail-productPrice');
                     const productQuantityInput = document.getElementById('detail-productQuantity');
                     const productAmountInput = document.getElementById('detail-productAmount');
                     
-                    const updateProductAmount = () => {
-                        const price = parseFloat(productPriceInput.value) || 0;
-                        const quantity = parseFloat(productQuantityInput.value) || 0;
-                        productAmountInput.value = (price * quantity).toFixed(2);
-                    };
+                    if (productPriceInput && productQuantityInput && productAmountInput) {
+                        const updateProductAmount = () => {
+                            const price = parseFloat(productPriceInput.value) || 0;
+                            const quantity = parseFloat(productQuantityInput.value) || 0;
+                            productAmountInput.value = (price * quantity).toFixed(2);
+                        };
+                        productPriceInput.addEventListener('input', updateProductAmount);
+                        productQuantityInput.addEventListener('input', updateProductAmount);
+                    }
                     
-                    productPriceInput.addEventListener('input', updateProductAmount);
-                    productQuantityInput.addEventListener('input', updateProductAmount);
-                    
-                    // 运费金额自动计算
                     const shippingPriceInput = document.getElementById('detail-shippingPrice');
                     const shippingAmountInput = document.getElementById('detail-shippingAmount');
                     
-                    const updateShippingAmount = () => {
-                        const price = parseFloat(shippingPriceInput.value) || 0;
-                        const quantity = parseFloat(productQuantityInput.value) || 0;
-                        shippingAmountInput.value = (price * quantity).toFixed(2);
-                    };
-                    
-                    shippingPriceInput.addEventListener('input', updateShippingAmount);
-                    productQuantityInput.addEventListener('input', updateShippingAmount);
+                    if (shippingPriceInput && productQuantityInput && shippingAmountInput) {
+                        const updateShippingAmount = () => {
+                            const price = parseFloat(shippingPriceInput.value) || 0;
+                            const quantity = parseFloat(productQuantityInput.value) || 0;
+                            shippingAmountInput.value = (price * quantity).toFixed(2);
+                        };
+                        shippingPriceInput.addEventListener('input', updateShippingAmount);
+                        productQuantityInput.addEventListener('input', updateShippingAmount);
+                    }
                 }
             },
             
@@ -3054,14 +4286,25 @@ select:focus option:checked {
                         break;
                         
                     case 'delivery':
-                        // 计算货物金额
-                        const productPrice = parseFloat(document.getElementById('detail-productPrice').value) || 0;
-                        const productQuantity = parseFloat(document.getElementById('detail-productQuantity').value) || 0;
-                        const productAmount = productPrice * productQuantity;
+                        const canEditPrice = currentUser && PERMISSIONS[currentUser.role]?.canEditPriceFields;
+                        const originalRecord = DataStore.getRecord('delivery', editingRecordId);
                         
-                        // 计算运费金额
-                        const shippingPrice = parseFloat(document.getElementById('detail-shippingPrice').value) || 0;
-                        const shippingAmount = shippingPrice * productQuantity;
+                        const productQuantity = parseFloat(document.getElementById('detail-productQuantity').value) || 0;
+                        
+                        let productPrice, productAmount, shippingPrice, shippingAmount;
+                        
+                        if (canEditPrice) {
+                            productPrice = parseFloat(document.getElementById('detail-productPrice')?.value) || 0;
+                            productAmount = productPrice * productQuantity;
+                            shippingPrice = parseFloat(document.getElementById('detail-shippingPrice')?.value) || 0;
+                            shippingAmount = shippingPrice * productQuantity;
+                        } else {
+                            // 没有价格编辑权限，保留原值
+                            productPrice = originalRecord.productPrice || 0;
+                            productAmount = originalRecord.productAmount || 0;
+                            shippingPrice = originalRecord.shippingPrice || 0;
+                            shippingAmount = originalRecord.shippingAmount || 0;
+                        }
                         
                         data = {
                             orderId: document.getElementById('detail-orderId').value,
@@ -3124,6 +4367,194 @@ select:focus option:checked {
         };
 
         // 初始化应用
+
+        // ══════════════════════════════════════════════════════════
+        //  SETTLEMENT DASHBOARD MODULE
+        // ══════════════════════════════════════════════════════════
+        const Settlement = {
+            currentCustomer: null,
+            searchTimer: null,
+
+            init() {
+                const searchInput = document.getElementById('settlementSearch');
+                const clearBtn    = document.getElementById('settlementClearBtn');
+                const printBtn    = document.getElementById('settlementPrintBtn');
+
+                if (!searchInput) return;
+
+                // Live search with debounce
+                searchInput.addEventListener('input', () => {
+                    const val = searchInput.value.trim();
+                    clearBtn.style.display = val ? 'flex' : 'none';
+                    clearTimeout(this.searchTimer);
+                    this.searchTimer = setTimeout(() => this.search(val), 280);
+                });
+
+                clearBtn.addEventListener('click', () => {
+                    searchInput.value = '';
+                    clearBtn.style.display = 'none';
+                    this.reset();
+                });
+
+                printBtn.addEventListener('click', () => this.print());
+            },
+
+            reset() {
+                document.getElementById('settlementEmpty').style.display   = '';
+                document.getElementById('settlementContent').style.display = 'none';
+                this.currentCustomer = null;
+            },
+
+            search(query) {
+                if (!query) { this.reset(); return; }
+
+                // Find best match customer
+                const customers = DataStore.customers;
+                const match = customers.find(c =>
+                    c.customerName.toLowerCase().includes(query.toLowerCase())
+                );
+
+                if (!match) {
+                    // Show empty with "not found" state
+                    const empty = document.getElementById('settlementEmpty');
+                    empty.style.display   = '';
+                    empty.innerHTML       = `
+                        <div class="settlement-empty-icon">
+                            <i class="fas fa-user-slash"></i>
+                        </div>
+                        <h3>未找到客户「${query}」</h3>
+                        <p>请确认客户名称是否正确，或先在客户管理中添加该客户</p>
+                    `;
+                    document.getElementById('settlementContent').style.display = 'none';
+                    return;
+                }
+
+                this.currentCustomer = match;
+                this.render(match.customerName);
+            },
+
+            render(customerName) {
+                document.getElementById('settlementEmpty').style.display   = 'none';
+                document.getElementById('settlementContent').style.display = '';
+
+                // ── Banner ──────────────────────────────────────────────
+                const avatar = customerName.charAt(0);
+                document.getElementById('stlAvatar').textContent         = avatar;
+                document.getElementById('stlCustomerName').textContent   = customerName;
+                document.getElementById('stlCustomerSub').textContent    = '结算单  ·  汇润翔ERP系统';
+                document.getElementById('stlPrintDate').textContent      =
+                    '打印时间：' + new Date().toLocaleDateString('zh-CN', {year:'numeric',month:'long',day:'numeric'});
+
+                // ── Data ─────────────────────────────────────────────────
+                const deliveries = DataStore.deliveries.filter(d => d.customerName === customerName);
+                const payments   = DataStore.payments.filter(p => p.customerName === customerName);
+
+                const salesAmt   = deliveries.reduce((s,d) => s + (parseFloat(d.productAmount) || 0), 0);
+                const paidAmt    = payments.reduce((s,p)   => s + (parseFloat(p.paymentAmount)  || 0), 0);
+                const debtAmt    = Math.max(salesAmt - paidAmt, 0);
+                const rate       = salesAmt > 0 ? (paidAmt / salesAmt * 100) : 0;
+                const totalQty   = deliveries.reduce((s,d) => s + (parseFloat(d.productQuantity) || 0), 0);
+
+                // ── KPI Cards ────────────────────────────────────────────
+                document.getElementById('stlDeliveryCount').textContent  = deliveries.length;
+                document.getElementById('stlSalesAmount').textContent    = '¥' + salesAmt.toLocaleString('zh-CN', {minimumFractionDigits:2,maximumFractionDigits:2});
+                document.getElementById('stlPaymentAmount').textContent  = '¥' + paidAmt.toLocaleString('zh-CN', {minimumFractionDigits:2,maximumFractionDigits:2});
+                document.getElementById('stlDebtAmount').textContent     = '¥' + debtAmt.toLocaleString('zh-CN', {minimumFractionDigits:2,maximumFractionDigits:2});
+                document.getElementById('stlPaymentRate').textContent    = rate.toFixed(1) + '%';
+                setTimeout(() => {
+                    document.getElementById('stlProgressFill').style.width = Math.min(rate, 100) + '%';
+                }, 100);
+
+                // ── Delivery Table ───────────────────────────────────────
+                const dBody    = document.getElementById('stlDeliveryTableBody');
+                const dBadge   = document.getElementById('stlDeliveryBadge');
+                const dTotQty  = document.getElementById('stlDeliveryTotalQty');
+                const dTotAmt  = document.getElementById('stlDeliveryTotalAmt');
+
+                dBody.innerHTML = '';
+                let dTotalQty = 0, dTotalAmt = 0;
+
+                const sortedDeliveries = [...deliveries].sort((a,b) => new Date(a.deliveryDate) - new Date(b.deliveryDate));
+
+                if (sortedDeliveries.length === 0) {
+                    dBody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-muted);">
+                        <i class="fas fa-inbox" style="font-size:1.5rem;display:block;margin-bottom:8px;opacity:0.4"></i>暂无发货记录</td></tr>`;
+                } else {
+                    sortedDeliveries.forEach((d, i) => {
+                        const qty = parseFloat(d.productQuantity) || 0;
+                        const amt = parseFloat(d.productAmount)   || 0;
+                        dTotalQty += qty;
+                        dTotalAmt += amt;
+                        const tr = document.createElement('tr');
+                        tr.style.animation = `fadeInUp 0.25s ease ${i * 0.03}s both`;
+                        tr.innerHTML = `
+                            <td style="color:var(--text-muted);font-size:0.8rem;">${i+1}</td>
+                            <td>${d.deliveryDate || ''}</td>
+                            <td>${d.productModel || '—'}</td>
+                            <td><span style="font-weight:600;">${qty}</span></td>
+                            <td style="text-align:right;font-weight:600;color:var(--primary);">
+                                ${amt > 0 ? '¥' + amt.toLocaleString('zh-CN',{minimumFractionDigits:2}) : '<span style="color:var(--text-light)">—</span>'}
+                            </td>
+                        `;
+                        dBody.appendChild(tr);
+                    });
+                }
+
+                dBadge.textContent  = sortedDeliveries.length + ' 笔';
+                dTotQty.textContent = dTotalQty;
+                dTotAmt.textContent = '¥' + dTotalAmt.toLocaleString('zh-CN',{minimumFractionDigits:2});
+
+                // ── Payment Table ────────────────────────────────────────
+                const pBody   = document.getElementById('stlPaymentTableBody');
+                const pBadge  = document.getElementById('stlPaymentBadge');
+                const pTotAmt = document.getElementById('stlPaymentTotalAmt');
+
+                pBody.innerHTML = '';
+                let pTotal = 0;
+
+                const sortedPayments = [...payments].sort((a,b) => new Date(a.paymentDate) - new Date(b.paymentDate));
+
+                if (sortedPayments.length === 0) {
+                    pBody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:2rem;color:var(--text-muted);">
+                        <i class="fas fa-inbox" style="font-size:1.5rem;display:block;margin-bottom:8px;opacity:0.4"></i>暂无收款记录</td></tr>`;
+                } else {
+                    sortedPayments.forEach((p, i) => {
+                        const amt = parseFloat(p.paymentAmount) || 0;
+                        pTotal += amt;
+                        const tr = document.createElement('tr');
+                        tr.style.animation = `fadeInUp 0.25s ease ${i * 0.03}s both`;
+                        tr.innerHTML = `
+                            <td style="color:var(--text-muted);font-size:0.8rem;">${i+1}</td>
+                            <td>${p.paymentDate || ''}</td>
+                            <td>
+                                <span style="background:rgba(16,185,129,0.1);color:#059669;padding:2px 8px;border-radius:12px;font-size:0.8rem;font-weight:600;">
+                                    ${p.paymentMethod || '—'}
+                                </span>
+                            </td>
+                            <td style="text-align:right;font-weight:700;color:var(--success);">
+                                ¥${amt.toLocaleString('zh-CN',{minimumFractionDigits:2})}
+                            </td>
+                        `;
+                        pBody.appendChild(tr);
+                    });
+                }
+
+                pBadge.textContent  = sortedPayments.length + ' 笔';
+                pTotAmt.textContent = '¥' + pTotal.toLocaleString('zh-CN',{minimumFractionDigits:2});
+            },
+
+            print() {
+                if (!this.currentCustomer) {
+                    UI.showNotification('请先搜索客户再打印', 'warning');
+                    return;
+                }
+                // Update print date
+                document.getElementById('stlPrintDate').textContent =
+                    '打印时间：' + new Date().toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
+                window.print();
+            }
+        };
+
         document.addEventListener('DOMContentLoaded', function() {
             // 初始化数据存储
             DataStore.init();
@@ -3159,9 +4590,6 @@ select:focus option:checked {
                 });
             });
             
-            // 设置默认选中老板角色
-            document.querySelector('.role-option[data-role="老板"]').classList.add('active');
-            
             // 登录表单提交
             document.getElementById('loginForm').addEventListener('submit', function(e) {
                 e.preventDefault();
@@ -3170,9 +4598,7 @@ select:focus option:checked {
                 const password = document.getElementById('password').value;
                 const role = document.getElementById('selectedRole').value;
                 
-                // 简单验证（实际应用中应该从服务器验证）
                 if (username && password) {
-                    // 登录成功
                     currentUser = {
                         name: username,
                         role: role,
@@ -3181,7 +4607,6 @@ select:focus option:checked {
                     
                     UI.updateUIForUserRole();
                     
-                    // 更新所有表格
                     DataStore.updateDashboard();
                     DataStore.updateTables();
                     DataStore.updateCustomerSearchSelects();
@@ -3192,20 +4617,17 @@ select:focus option:checked {
                 }
             });
             
-            // 设置按钮点击
+            // 设置按钮
             document.getElementById('settingsBtn').addEventListener('click', function() {
-                const dropdown = document.getElementById('settingsDropdown');
-                dropdown.classList.toggle('show');
+                document.getElementById('settingsDropdown').classList.toggle('show');
             });
             
-            // 点击其他地方关闭设置下拉菜单
             document.addEventListener('click', function(e) {
                 if (!e.target.closest('#settingsBtn') && !e.target.closest('#settingsDropdown')) {
                     document.getElementById('settingsDropdown').classList.remove('show');
                 }
             });
             
-            // 退出登录
             document.getElementById('logoutBtn').addEventListener('click', function() {
                 currentUser = null;
                 document.getElementById('loginPage').style.display = 'flex';
@@ -3215,7 +4637,6 @@ select:focus option:checked {
                 UI.showNotification('已退出登录', 'info');
             });
             
-            // 预设选项管理
             document.getElementById('presetManagementBtn').addEventListener('click', function() {
                 document.getElementById('settingsDropdown').classList.remove('show');
                 
@@ -3233,12 +4654,10 @@ select:focus option:checked {
                 document.getElementById('presetManagementModal').classList.add('show');
             });
             
-            // 关闭预设管理模态框
             document.getElementById('closePresetManagementModal').addEventListener('click', function() {
                 document.getElementById('presetManagementModal').classList.remove('show');
             });
             
-            // 添加预设选项
             document.addEventListener('submit', function(e) {
                 if (e.target.closest('.add-preset-form')) {
                     e.preventDefault();
@@ -3261,7 +4680,6 @@ select:focus option:checked {
                 }
             });
             
-            // 删除预设选项
             document.addEventListener('click', function(e) {
                 if (e.target.closest('.delete-preset')) {
                     const button = e.target.closest('.delete-preset');
@@ -3276,25 +4694,21 @@ select:focus option:checked {
                 }
             });
             
-            // 导入数据
             document.getElementById('importDataBtn').addEventListener('click', function() {
                 document.getElementById('settingsDropdown').classList.remove('show');
                 document.getElementById('fileInput').click();
             });
             
-            // 导出Excel
             document.getElementById('exportExcelBtn').addEventListener('click', function() {
                 document.getElementById('settingsDropdown').classList.remove('show');
                 document.getElementById('exportExcelModal').classList.add('show');
                 
-                // 设置默认文件名
                 const today = new Date().toISOString().split('T')[0];
                 const module = document.getElementById('exportModule').value;
                 const moduleName = DataStore.getModuleName(module);
                 document.getElementById('exportFileName').value = `${moduleName}_${today}`;
             });
             
-            // 关闭导出Excel模态框
             document.getElementById('closeExportExcelModal').addEventListener('click', function() {
                 document.getElementById('exportExcelModal').classList.remove('show');
             });
@@ -3303,7 +4717,6 @@ select:focus option:checked {
                 document.getElementById('exportExcelModal').classList.remove('show');
             });
             
-            // 确认导出Excel
             document.getElementById('confirmExportExcel').addEventListener('click', function() {
                 const module = document.getElementById('exportModule').value;
                 const startDate = document.getElementById('exportStartDate').value;
@@ -3325,37 +4738,38 @@ select:focus option:checked {
                 }
             });
             
-            // 模块导出Excel按钮
             document.getElementById('exportCustomerExcelBtn').addEventListener('click', function() {
+                const today = new Date().toISOString().split('T')[0];
                 document.getElementById('exportModule').value = 'customer';
                 document.getElementById('exportFileName').value = `客户管理_${today}`;
                 document.getElementById('exportExcelModal').classList.add('show');
             });
             
             document.getElementById('exportDeliveryExcelBtn').addEventListener('click', function() {
+                const today = new Date().toISOString().split('T')[0];
                 document.getElementById('exportModule').value = 'delivery';
                 document.getElementById('exportFileName').value = `发货管理_${today}`;
                 document.getElementById('exportExcelModal').classList.add('show');
             });
             
             document.getElementById('exportPaymentExcelBtn').addEventListener('click', function() {
+                const today = new Date().toISOString().split('T')[0];
                 document.getElementById('exportModule').value = 'payment';
                 document.getElementById('exportFileName').value = `回款管理_${today}`;
                 document.getElementById('exportExcelModal').classList.add('show');
             });
             
             document.getElementById('exportExpenseExcelBtn').addEventListener('click', function() {
+                const today = new Date().toISOString().split('T')[0];
                 document.getElementById('exportModule').value = 'expense';
                 document.getElementById('exportFileName').value = `付款管理_${today}`;
                 document.getElementById('exportExcelModal').classList.add('show');
             });
             
-            // 导出仪表盘报表
             document.getElementById('exportDashboardBtn').addEventListener('click', function() {
-                // 导出仪表盘数据
+                const today = new Date().toISOString().split('T')[0];
                 const wb = XLSX.utils.book_new();
                 
-                // 创建欠款单工作表
                 const debtCustomers = DataStore.calculateDebtCustomers();
                 const debtData = [
                     ['客户/工地名称', '发货总金额', '已回款金额', '欠款金额', '欠款状态', '最近发货日期']
@@ -3375,7 +4789,6 @@ select:focus option:checked {
                 const debtWs = XLSX.utils.aoa_to_sheet(debtData);
                 XLSX.utils.book_append_sheet(wb, debtWs, '欠款单');
                 
-                // 创建统计数据工作表
                 const statsData = [
                     ['统计项目', '数值'],
                     ['总发货金额', document.getElementById('totalDeliveryAmount').textContent],
@@ -3390,14 +4803,12 @@ select:focus option:checked {
                 const statsWs = XLSX.utils.aoa_to_sheet(statsData);
                 XLSX.utils.book_append_sheet(wb, statsWs, '统计数据');
                 
-                // 导出Excel文件
                 const fileName = `仪表盘报表_${today}.xlsx`;
                 XLSX.writeFile(wb, fileName);
                 
                 UI.showNotification('仪表盘报表导出成功', 'success');
             });
             
-            // 文件导入
             document.getElementById('fileInput').addEventListener('change', function(e) {
                 const file = e.target.files[0];
                 if (!file) return;
@@ -3416,12 +4827,11 @@ select:focus option:checked {
                         UI.showNotification('数据导入成功', 'success');
                     } catch (error) {
                         UI.showNotification('导入失败：文件格式不正确', 'error');
-                        console.error('导入错误:', error);
                     }
                 };
                 
                 reader.readAsText(file);
-                this.value = ''; // 重置文件输入
+                this.value = '';
             });
             
             // 智能下拉选择框
@@ -3484,7 +4894,6 @@ select:focus option:checked {
                     }
                 });
                 
-                // 点击其他地方关闭下拉框
                 document.addEventListener('click', function(e) {
                     if (!e.target.closest('.smart-select-container')) {
                         document.querySelectorAll('.smart-select-dropdown').forEach(dropdown => {
@@ -3494,7 +4903,6 @@ select:focus option:checked {
                 });
             });
             
-            // 预设选项下拉框的"其他"选项处理
             document.querySelectorAll('select[id$="Model"], select[id$="Location"], select[id$="river"], select[id$="plateNumber"]').forEach(select => {
                 select.addEventListener('change', function() {
                     const containerId = this.id + 'OtherContainer';
@@ -3508,7 +4916,6 @@ select:focus option:checked {
                 });
             });
             
-            // 时间范围选择
             document.getElementById('applyDateRange').addEventListener('click', function() {
                 const startDate = document.getElementById('startDate').value;
                 const endDate = document.getElementById('endDate').value;
@@ -3538,7 +4945,6 @@ select:focus option:checked {
                 DataStore.updateDashboard();
                 DataStore.updateTables();
                 
-                // 重置快速日期按钮
                 document.querySelectorAll('.quick-date-btn').forEach(btn => {
                     btn.classList.remove('active');
                 });
@@ -3547,7 +4953,6 @@ select:focus option:checked {
                 UI.showNotification('时间范围已重置', 'info');
             });
             
-            // 快速日期按钮
             document.querySelectorAll('.quick-date-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     const days = this.dataset.days;
@@ -3559,12 +4964,10 @@ select:focus option:checked {
                         startDate.setDate(endDate.getDate() - parseInt(days));
                     } else if (months) {
                         if (parseInt(months) === 1) {
-                            // 本月
                             startDate = new Date(endDate.getFullYear(), endDate.getMonth(), 1);
                         } else if (parseInt(months) === 2) {
-                            // 上月
                             startDate = new Date(endDate.getFullYear(), endDate.getMonth() - 1, 1);
-                            endDate.setDate(0); // 上个月的最后一天
+                            endDate.setDate(0);
                         }
                     }
                     
@@ -3575,7 +4978,6 @@ select:focus option:checked {
                     DataStore.updateDashboard();
                     DataStore.updateTables();
                     
-                    // 更新快速日期按钮状态
                     document.querySelectorAll('.quick-date-btn').forEach(b => {
                         b.classList.remove('active');
                     });
@@ -3585,7 +4987,6 @@ select:focus option:checked {
                 });
             });
             
-            // 选项卡切换
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     if (!currentUser) {
@@ -3595,17 +4996,14 @@ select:focus option:checked {
                     
                     const tabId = this.getAttribute('data-tab');
                     
-                    // 检查权限
                     if (!PERMISSIONS[currentUser.role].canView.includes(tabId)) {
                         UI.showNotification('您没有权限查看此模块', 'error');
                         return;
                     }
                     
-                    // 更新活动选项卡
                     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                     this.classList.add('active');
                     
-                    // 显示对应内容
                     document.querySelectorAll('.tab-content').forEach(content => {
                         content.classList.remove('active');
                     });
@@ -3613,7 +5011,6 @@ select:focus option:checked {
                 });
             });
             
-            // 客户表单提交
             document.getElementById('customerForm').addEventListener('submit', function(e) {
                 e.preventDefault();
                 
@@ -3640,15 +5037,12 @@ select:focus option:checked {
                 DataStore.addCustomer(customer);
                 this.reset();
                 
-                // 自动生成客户编号
                 document.getElementById('customerId').value = DataStore.generateCustomerId();
                 
-                // 切换到客户列表
                 document.querySelector('.tab-btn[data-tab="customer"]').click();
                 UI.showNotification('客户添加成功', 'success');
             });
             
-            // 发货表单提交
             document.getElementById('deliveryForm').addEventListener('submit', function(e) {
                 e.preventDefault();
                 
@@ -3662,7 +5056,6 @@ select:focus option:checked {
                     return;
                 }
                 
-                // 处理预设选项
                 let productModel = document.getElementById('productModel').value;
                 if (productModel === 'other') {
                     productModel = document.getElementById('productModelOther').value;
@@ -3703,16 +5096,9 @@ select:focus option:checked {
                     }
                 }
                 
-                // 自动计算货物金额
-                const price = parseFloat(document.getElementById('productPrice').value) || 0;
                 const quantity = parseFloat(document.getElementById('productQuantity').value) || 0;
-                const productAmount = price * quantity;
-                document.getElementById('productAmount').value = productAmount.toFixed(2);
-                
-                // 自动计算运费金额（运费单价 * 货物数量）
+                const price = parseFloat(document.getElementById('productPrice').value) || 0;
                 const shippingPrice = parseFloat(document.getElementById('shippingPrice').value) || 0;
-                const shippingAmount = shippingPrice * quantity;
-                document.getElementById('shippingAmount').value = shippingAmount.toFixed(2);
                 
                 const delivery = {
                     orderId: document.getElementById('orderId').value,
@@ -3723,11 +5109,11 @@ select:focus option:checked {
                     toLocation: toLocation,
                     productPrice: price,
                     productQuantity: quantity,
-                    productAmount: productAmount,
+                    productAmount: price * quantity,
                     driver: driver,
                     plateNumber: plateNumber,
                     shippingPrice: shippingPrice,
-                    shippingAmount: shippingAmount,
+                    shippingAmount: shippingPrice * quantity,
                     externalVehicle: document.getElementById('externalVehicle').value,
                     notes: document.getElementById('deliveryNotes').value
                 };
@@ -3745,21 +5131,17 @@ select:focus option:checked {
                 DataStore.addDelivery(delivery);
                 this.reset();
                 
-                // 重置日期为今天
-                document.getElementById('deliveryDate').value = today;
+                document.getElementById('deliveryDate').value = new Date().toISOString().split('T')[0]; if(typeof window.dpReinit==='function') window.dpReinit();
+                document.getElementById('productQuantity').value = 1;
                 
-                // 重置预设选项下拉框
                 PresetStore.updatePresetSelects();
                 
-                // 自动生成订单编号
                 document.getElementById('orderId').value = DataStore.generateOrderId();
                 
-                // 切换到发货记录
                 document.querySelector('.tab-btn[data-tab="delivery"]').click();
                 UI.showNotification('发货单添加成功', 'success');
             });
             
-            // 回款表单提交
             document.getElementById('paymentForm').addEventListener('submit', function(e) {
                 e.preventDefault();
                 
@@ -3789,15 +5171,12 @@ select:focus option:checked {
                 DataStore.addPayment(payment);
                 this.reset();
                 
-                // 重置日期为今天
-                document.getElementById('paymentDate').value = today;
+                document.getElementById('paymentDate').value = new Date().toISOString().split('T')[0];
                 
-                // 切换到回款记录
                 document.querySelector('.tab-btn[data-tab="payment"]').click();
                 UI.showNotification('回款记录添加成功', 'success');
             });
             
-            // 付款表单提交
             document.getElementById('expenseForm').addEventListener('submit', function(e) {
                 e.preventDefault();
                 
@@ -3822,62 +5201,23 @@ select:focus option:checked {
                 DataStore.addExpense(expense);
                 this.reset();
                 
-                // 重置日期为今天
-                document.getElementById('expenseDate').value = today;
+                document.getElementById('expenseDate').value = new Date().toISOString().split('T')[0];
                 
-                // 切换到付款记录
                 document.querySelector('.tab-btn[data-tab="expense"]').click();
                 UI.showNotification('付款记录添加成功', 'success');
             });
             
-            // 自动计算货物金额
-            document.getElementById('productPrice').addEventListener('input', function() {
-                const price = parseFloat(this.value) || 0;
-                const quantity = parseFloat(document.getElementById('productQuantity').value) || 0;
-                document.getElementById('productAmount').value = (price * quantity).toFixed(2);
-            });
-            
-            document.getElementById('productQuantity').addEventListener('input', function() {
-                const quantity = parseFloat(this.value) || 0;
-                const price = parseFloat(document.getElementById('productPrice').value) || 0;
-                document.getElementById('productAmount').value = (price * quantity).toFixed(2);
-                
-                // 同时更新运费金额
-                const shippingPrice = parseFloat(document.getElementById('shippingPrice').value) || 0;
-                document.getElementById('shippingAmount').value = (shippingPrice * quantity).toFixed(2);
-            });
-            
-            // 自动计算运费金额
-            document.getElementById('shippingPrice').addEventListener('input', function() {
-                const price = parseFloat(this.value) || 0;
-                const quantity = parseFloat(document.getElementById('productQuantity').value) || 0;
-                document.getElementById('shippingAmount').value = (price * quantity).toFixed(2);
-            });
-            
             // 搜索功能
-            document.getElementById('searchCustomer').addEventListener('input', function() {
-                DataStore.updateCustomerTable();
-            });
+            document.getElementById('searchCustomer').addEventListener('input', () => DataStore.updateCustomerTable());
+            document.getElementById('searchDelivery').addEventListener('input', () => DataStore.updateDeliveryTable());
+            document.getElementById('searchPayment').addEventListener('input', () => DataStore.updatePaymentTable());
+            document.getElementById('searchExpense').addEventListener('input', () => DataStore.updateExpenseTable());
             
-            document.getElementById('searchDelivery').addEventListener('input', function() {
-                DataStore.updateDeliveryTable();
-            });
-            
-            document.getElementById('searchPayment').addEventListener('input', function() {
-                DataStore.updatePaymentTable();
-            });
-            
-            document.getElementById('searchExpense').addEventListener('input', function() {
-                DataStore.updateExpenseTable();
-            });
-            
-            // 刷新仪表盘
             document.getElementById('refreshDashboard').addEventListener('click', function() {
                 DataStore.updateDashboard();
                 UI.showNotification('仪表盘数据已刷新', 'success');
             });
             
-            // 重置表单按钮
             document.getElementById('resetCustomerForm').addEventListener('click', function() {
                 document.getElementById('customerForm').reset();
                 document.getElementById('customerId').value = DataStore.generateCustomerId();
@@ -3885,24 +5225,22 @@ select:focus option:checked {
             
             document.getElementById('resetDeliveryForm').addEventListener('click', function() {
                 document.getElementById('deliveryForm').reset();
-                document.getElementById('deliveryDate').value = today;
+                document.getElementById('deliveryDate').value = new Date().toISOString().split('T')[0]; if(typeof window.dpReinit==='function') window.dpReinit();
+                document.getElementById('productQuantity').value = 1;
                 document.getElementById('orderId').value = DataStore.generateOrderId();
-                
-                // 重置预设选项下拉框
                 PresetStore.updatePresetSelects();
             });
             
             document.getElementById('resetPaymentForm').addEventListener('click', function() {
                 document.getElementById('paymentForm').reset();
-                document.getElementById('paymentDate').value = today;
+                document.getElementById('paymentDate').value = new Date().toISOString().split('T')[0];
             });
             
             document.getElementById('resetExpenseForm').addEventListener('click', function() {
                 document.getElementById('expenseForm').reset();
-                document.getElementById('expenseDate').value = today;
+                document.getElementById('expenseDate').value = new Date().toISOString().split('T')[0];
             });
             
-            // 查看详情功能
             document.addEventListener('click', function(e) {
                 if (e.target.closest('.view-detail')) {
                     const button = e.target.closest('.view-detail');
@@ -3913,7 +5251,6 @@ select:focus option:checked {
                 }
             });
             
-            // 关闭详情模态框
             document.getElementById('closeDetailModal').addEventListener('click', function() {
                 document.getElementById('detailModal').classList.remove('show');
             });
@@ -3922,16 +5259,13 @@ select:focus option:checked {
                 document.getElementById('detailModal').classList.remove('show');
             });
             
-            // 保存详情修改
             document.getElementById('saveDetailBtn').addEventListener('click', function() {
                 UI.saveRecordDetail();
             });
             
-            // 删除功能和标记发货功能（事件委托）
             document.addEventListener('click', function(e) {
                 if (!currentUser) return;
                 
-                // 删除客户
                 if (e.target.closest('.delete-customer')) {
                     const id = e.target.closest('.delete-customer').getAttribute('data-id');
                     if (confirm('确定要删除这个客户吗？')) {
@@ -3940,7 +5274,6 @@ select:focus option:checked {
                     }
                 }
                 
-                // 删除发货单
                 if (e.target.closest('.delete-delivery')) {
                     const id = e.target.closest('.delete-delivery').getAttribute('data-id');
                     if (confirm('确定要删除这个发货单吗？')) {
@@ -3949,7 +5282,6 @@ select:focus option:checked {
                     }
                 }
                 
-                // 标记已发货
                 if (e.target.closest('.mark-delivered')) {
                     const id = e.target.closest('.mark-delivered').getAttribute('data-id');
                     if (confirm('确定要标记为已发货吗？')) {
@@ -3958,7 +5290,6 @@ select:focus option:checked {
                     }
                 }
                 
-                // 删除回款记录
                 if (e.target.closest('.delete-payment')) {
                     const id = e.target.closest('.delete-payment').getAttribute('data-id');
                     if (confirm('确定要删除这个回款记录吗？')) {
@@ -3967,7 +5298,6 @@ select:focus option:checked {
                     }
                 }
                 
-                // 删除付款记录
                 if (e.target.closest('.delete-expense')) {
                     const id = e.target.closest('.delete-expense').getAttribute('data-id');
                     if (confirm('确定要删除这个付款记录吗？')) {
@@ -3978,7 +5308,341 @@ select:focus option:checked {
             });
             
             console.log('ERP系统初始化完成');
+            Settlement.init();
         });
     </script>
+
+    <!-- ════════════════════════════════════════════════════
+         CUSTOM DATE PICKER ENGINE
+    ════════════════════════════════════════════════════ -->
+    <script>
+    (function() {
+        'use strict';
+
+        const MONTHS_CN = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+
+        // Registry of all datepicker instances
+        const dpInstances = new Map();
+
+        function formatDate(y, m, d) {
+            return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        }
+
+        function parseDate(str) {
+            if (!str) return null;
+            const m = str.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!m) return null;
+            return { y: +m[1], m: +m[2], d: +m[3] };
+        }
+
+        function getDaysInMonth(y, m) {
+            return new Date(y, m, 0).getDate();
+        }
+
+        function getFirstDayOfMonth(y, m) {
+            return new Date(y, m - 1, 1).getDay(); // 0=Sun
+        }
+
+        function createInstance(wrapper) {
+            const input = wrapper.querySelector('.dp-input');
+            const popup = wrapper.querySelector('.datepicker-popup');
+            const overlay = wrapper.querySelector('.dp-overlay');
+            if (!input || !popup) return;
+
+            const fieldId = input.id;
+            const today = new Date();
+            let curY = today.getFullYear();
+            let curM = today.getMonth() + 1;
+            let selectedDate = null; // {y,m,d}
+
+            // Parse initial value
+            if (input.value) {
+                selectedDate = parseDate(input.value);
+                if (selectedDate) { curY = selectedDate.y; curM = selectedDate.m; }
+            }
+
+            function openPopup() {
+                // Close all other popups first
+                dpInstances.forEach((inst, id) => { if (id !== fieldId) inst.close(); });
+                popup.classList.add('open');
+                overlay.classList.add('open');
+                renderCalendar();
+            }
+
+            function closePopup() {
+                popup.classList.remove('open');
+                overlay.classList.remove('open');
+                const myPicker = popup.querySelector('.dp-my-picker');
+                if (myPicker) myPicker.classList.remove('open');
+            }
+
+            function renderCalendar() {
+                const headerEl = popup.querySelector('.dp-month-year');
+                if (headerEl) {
+                    headerEl.innerHTML = `<span>${MONTHS_CN[curM-1]}</span> <span>${curY}</span> <i class="fas fa-caret-down" style="font-size:0.7rem;opacity:0.5"></i>`;
+                }
+
+                const daysContainer = popup.querySelector('.dp-days');
+                if (!daysContainer) return;
+                daysContainer.innerHTML = '';
+
+                const firstDay = getFirstDayOfMonth(curY, curM);
+                const daysInMonth = getDaysInMonth(curY, curM);
+                const todayStr = formatDate(today.getFullYear(), today.getMonth()+1, today.getDate());
+
+                // Previous month padding
+                const prevDays = getDaysInMonth(curY, curM === 1 ? 12 : curM - 1);
+                for (let i = firstDay - 1; i >= 0; i--) {
+                    const btn = document.createElement('button');
+                    btn.className = 'dp-day dp-other-month dp-empty';
+                    btn.textContent = prevDays - i;
+                    daysContainer.appendChild(btn);
+                }
+
+                // Current month days
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const btn = document.createElement('button');
+                    const dateStr = formatDate(curY, curM, d);
+                    const dow = new Date(curY, curM-1, d).getDay();
+                    let cls = 'dp-day';
+                    if (dow === 0 || dow === 6) cls += ' dp-weekend';
+                    if (dateStr === todayStr) cls += ' dp-today';
+                    if (selectedDate && selectedDate.y === curY && selectedDate.m === curM && selectedDate.d === d) {
+                        cls += ' dp-selected';
+                    }
+                    btn.className = cls;
+                    btn.textContent = d;
+                    btn.addEventListener('click', () => selectDay(d));
+                    daysContainer.appendChild(btn);
+                }
+
+                // Fill remainder
+                const total = daysContainer.children.length;
+                const remaining = total % 7 === 0 ? 0 : 7 - (total % 7);
+                for (let d = 1; d <= remaining; d++) {
+                    const btn = document.createElement('button');
+                    btn.className = 'dp-day dp-other-month dp-empty';
+                    btn.textContent = d;
+                    daysContainer.appendChild(btn);
+                }
+            }
+
+            function selectDay(d) {
+                selectedDate = { y: curY, m: curM, d };
+                const str = formatDate(curY, curM, d);
+                input.value = str;
+                // Trigger change event so existing JS logic picks it up
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+                closePopup();
+                renderCalendar();
+            }
+
+            function prevMonth() {
+                curM--;
+                if (curM < 1) { curM = 12; curY--; }
+                renderCalendar();
+            }
+
+            function nextMonth() {
+                curM++;
+                if (curM > 12) { curM = 1; curY++; }
+                renderCalendar();
+            }
+
+            function setToday() {
+                curY = today.getFullYear();
+                curM = today.getMonth() + 1;
+                selectDay(today.getDate());
+            }
+
+            function clearDate() {
+                selectedDate = null;
+                input.value = '';
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+                closePopup();
+            }
+
+            // Month/Year picker
+            function openMyPicker() {
+                const myPicker = popup.querySelector('.dp-my-picker');
+                if (!myPicker) return;
+                myPicker.classList.add('open');
+
+                // Populate months
+                const monthsGrid = myPicker.querySelector('.dp-months-grid');
+                monthsGrid.innerHTML = '';
+                MONTHS_CN.forEach((name, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'dp-my-btn' + (i+1 === curM ? ' active' : '');
+                    btn.textContent = name.replace('月','');
+                    btn.addEventListener('click', () => {
+                        curM = i + 1;
+                        myPicker.classList.remove('open');
+                        renderCalendar();
+                    });
+                    monthsGrid.appendChild(btn);
+                });
+
+                // Populate years (20 years around current)
+                const yearsGrid = myPicker.querySelector('.dp-years-grid');
+                yearsGrid.innerHTML = '';
+                const startY = curY - 10;
+                for (let y = startY; y <= startY + 20; y++) {
+                    const btn = document.createElement('button');
+                    btn.className = 'dp-my-btn' + (y === curY ? ' active' : '');
+                    btn.textContent = y;
+                    btn.addEventListener('click', () => {
+                        curY = y;
+                        myPicker.classList.remove('open');
+                        renderCalendar();
+                    });
+                    yearsGrid.appendChild(btn);
+                }
+            }
+
+            // Wire up events
+            const inputWrap = wrapper.querySelector('.datepicker-input-wrap');
+            if (inputWrap) {
+                inputWrap.addEventListener('click', openPopup);
+            }
+
+            overlay.addEventListener('click', closePopup);
+
+            const prevBtn = popup.querySelector('.dp-prev');
+            const nextBtn = popup.querySelector('.dp-next');
+            const monthYearEl = popup.querySelector('.dp-month-year');
+            const todayBtn = popup.querySelector('.dp-today-btn');
+            const clearBtn = popup.querySelector('.dp-clear-btn');
+
+            if (prevBtn)     prevBtn.addEventListener('click', (e) => { e.stopPropagation(); prevMonth(); });
+            if (nextBtn)     nextBtn.addEventListener('click', (e) => { e.stopPropagation(); nextMonth(); });
+            if (monthYearEl) monthYearEl.addEventListener('click', (e) => { e.stopPropagation(); openMyPicker(); });
+            if (todayBtn)    todayBtn.addEventListener('click', (e) => { e.stopPropagation(); setToday(); });
+            if (clearBtn)    clearBtn.addEventListener('click', (e) => { e.stopPropagation(); clearDate(); });
+
+            // External setValue method (called by JS initialization)
+            function setValue(str) {
+                if (!str) return;
+                const p = parseDate(str);
+                if (p) {
+                    selectedDate = p;
+                    curY = p.y; curM = p.m;
+                    input.value = str;
+                }
+            }
+
+            // getValue
+            function getValue() {
+                return input.value;
+            }
+
+            const instance = { open: openPopup, close: closePopup, setValue, getValue, fieldId };
+            dpInstances.set(fieldId, instance);
+            return instance;
+        }
+
+        // Initialize all datepicker wrappers
+        function initAll() {
+            document.querySelectorAll('.datepicker-wrapper').forEach(wrapper => {
+                createInstance(wrapper);
+            });
+        }
+
+        // Expose global functions
+        window.dpClosePicker = function(btn) {
+            const myPicker = btn.closest('.dp-my-picker');
+            if (myPicker) myPicker.classList.remove('open');
+        };
+
+        window.dpSetValue = function(fieldId, value) {
+            const inst = dpInstances.get(fieldId);
+            if (inst) inst.setValue(value);
+            else {
+                // fallback: directly set input value
+                const el = document.getElementById(fieldId);
+                if (el && el.classList.contains('dp-input')) el.value = value;
+            }
+        };
+
+        window.dpGetValue = function(fieldId) {
+            const inst = dpInstances.get(fieldId);
+            if (inst) return inst.getValue();
+            const el = document.getElementById(fieldId);
+            return el ? el.value : '';
+        };
+
+        // Patch document.getElementById to intercept date field gets/sets
+        // (The existing ERP JS uses .value directly on input elements)
+        // Since we replaced type="date" with type="text" with class dp-input,
+        // it will work naturally via input.value
+
+        // Init on DOM ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initAll);
+        } else {
+            initAll();
+        }
+
+        // Re-init after dynamic content (for modal date fields)
+        window.dpReinit = initAll;
+    })();
+    </script>
+
+    <!-- ════════════════════════════════════════════════════
+         UI ENHANCEMENTS
+    ════════════════════════════════════════════════════ -->
+    <script>
+    // Ripple effect for buttons
+    document.addEventListener('click', function(e) {
+        const btn = e.target.closest('.btn, .login-btn');
+        if (!btn) return;
+        const rect = btn.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple-effect';
+        const size = Math.max(rect.width, rect.height);
+        ripple.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-rect.left-size/2}px;top:${e.clientY-rect.top-size/2}px`;
+        btn.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+    });
+
+    // Re-init datepickers whenever a modal opens
+    const origModalShow = MutationObserver;
+    const modalObs = new MutationObserver(mutations => {
+        mutations.forEach(m => {
+            m.addedNodes.forEach(n => {
+                if (n.nodeType === 1) {
+                    if (typeof window.dpReinit === 'function') {
+                        setTimeout(window.dpReinit, 50);
+                    }
+                }
+            });
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+        modalObs.observe(document.body, { childList: true, subtree: true });
+
+        // Animate table rows on tab switch
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                setTimeout(() => {
+                    document.querySelectorAll('.tab-content.active tbody tr').forEach((tr, i) => {
+                        tr.style.animation = 'none';
+                        tr.offsetHeight;
+                        tr.style.animation = `fadeInUp 0.3s ease ${i * 0.03}s both`;
+                    });
+                }, 50);
+            });
+        });
+
+        // Notification type
+        const notif = document.getElementById('notification');
+        if (notif) {
+            const origAdd = notif.classList.add.bind(notif.classList);
+            // handled inline in showNotification patch
+        }
+    });
+    </script>
+
 </body>
-</html>
